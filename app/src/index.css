@@ -38,8 +38,8 @@ body,
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--bg-canvas);
-  color: var(--fg-default);
+  background: var(--app-bg);
+  color: var(--app-fg);
 }
 
 /* Chrome press feedback (issue #284): every viewer control — not the

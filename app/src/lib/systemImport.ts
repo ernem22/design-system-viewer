@@ -143,7 +143,10 @@ export function readSystemJson(text: string): ImportedSystem {
   const obj = parsed as Record<string, unknown>;
   const slug = typeof obj.slug === "string" ? obj.slug : undefined;
   const rawName = typeof obj.name === "string" ? obj.name.trim() : "";
-  return { name: rawName || slug || "Untitled", css: obj.css as string, slug };
+  const dna = obj.dna && typeof obj.dna === "object" && !Array.isArray(obj.dna)
+    ? (obj.dna as Record<string, unknown>)
+    : undefined;
+  return { name: rawName || slug || "Untitled", css: obj.css as string, slug, ...(dna ? { dna } : {}) };
 }
 
 /** Vendor prefixes in the block that the schema does not know: the first

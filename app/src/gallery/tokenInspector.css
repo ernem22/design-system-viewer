@@ -1,32 +1,53 @@
-/* Preview-tab token inspector — ported from preview/src/styles/components.css's
-   token drawer block. Class names keep their dsv-* prefix (gallery scope);
-   rules stay on bare var(--token) with no fallbacks, like the rest of the
-   gallery. The mobile dialog shell (.dsv-drawer-overlay/.dsv-drawer) lives
-   here too — the shell is in preview/PreviewProps.tsx but it only renders
-   these classes. */
+/* Preview-tab token inspector — viewer-private --app-* tokens for all inspector
+   chrome; .dsv-token-drawer-trigger stays on inspected-theme tokens because it
+   sits inside the live gallery canvas. Bare var() only, no fallbacks. */
+
 .dsv-props-empty {
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-  text-align: center; color: var(--fg-muted);
-  padding: 2rem 0.5rem; font-size: var(--text-sm);
+  text-align: center; color: var(--app-fg-muted);
+  padding: 2rem 0.5rem; font-size: var(--app-font-size-sm);
 }
 .dsv-props-empty p { margin: 0; }
-.dsv-props-empty b { color: var(--fg-default); font-weight: 600; }
-/* Compact hint kept under the In view offer — the roomy empty state above
-   applies only when there is no section to offer. */
-.dsv-props-empty--hint { padding: 1rem 0.5rem; font-size: var(--text-xs); }
+.dsv-props-empty b { color: var(--app-fg); font-weight: 600; }
+.dsv-props-empty--hint { padding: 1rem 0.5rem; font-size: var(--app-font-size-xs); }
 
-/* ── "In view" offer in the empty properties panel (issue #318) ── */
 .dsv-inview {
   display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem;
-  background: var(--bg-surface); color: var(--fg-default);
-  border: var(--border-width) solid var(--border-subtle);
-  border-radius: var(--radius-surface); padding: 1rem; margin-top: 1rem;
+  background: var(--app-surface-subtle); color: var(--app-fg);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md); padding: 0.875rem; margin-top: 0.5rem;
 }
 .dsv-inview .dsv-drawer-group-label { margin-bottom: 0; }
-.dsv-inview-title { font-size: var(--text-sm); font-weight: 600; }
-.dsv-inview-count { margin: 0; font-size: var(--text-xs); }
+.dsv-inview-title { font-size: var(--app-font-size-sm); font-weight: 600; }
+.dsv-inview-count { margin: 0; font-size: var(--app-font-size-xs); color: var(--app-fg-muted); }
 
-/* ── token count badge in each Demo header ── */
+/* Studio-isolated action button inside inspector empty state */
+.app-chrome-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.app-chrome-btn:hover {
+  background: var(--app-surface-hover);
+}
+.app-chrome-btn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+/* ── token count badge in each Demo header (lives on the stage) ── */
 .dsv-token-drawer-trigger {
   appearance: none; flex: none; display: inline-flex; align-items: center; gap: 0.25rem;
   font: inherit; font-size: var(--text-xs); font-family: var(--font-mono);
@@ -39,33 +60,55 @@
 .dsv-token-drawer-trigger.has-edits {
   background: var(--accent-subtle); color: var(--accent-text); border-color: var(--accent-border);
 }
-/* selected trigger reads as pressed */
 .dsv-token-drawer-trigger.is-active {
   background: var(--accent-subtle); color: var(--accent-text); border-color: var(--accent-border);
 }
+
+/* 16x16 rounded swatch with checkerboard behind translucent colors */
 .dsv-token-swatch {
-  width: 9px; height: 9px; border-radius: 9999px; flex: none;
-  box-shadow: inset 0 0 0 var(--border-width) var(--bg-scrim);
+  position: relative;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex: none;
+  overflow: clip;
+  background-color: var(--app-surface);
+  background-image: repeating-conic-gradient(
+    var(--app-border) 0% 25%,
+    var(--app-surface) 0% 50%
+  );
+  background-size: 6px 6px;
+}
+.dsv-token-swatch--sm {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.dsv-token-swatch-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--app-border-strong);
 }
 
 /* ── mobile overlay dialog shell (small screens only — desktop docks) ── */
 .dsv-drawer-overlay {
-  position: fixed; inset: 0; background: var(--bg-scrim); z-index: var(--z-modal);
-  animation: dsv-fade var(--duration-normal) var(--ease-default);
+  position: fixed; inset: 0; background: var(--app-scrim); z-index: var(--z-modal);
+  animation: dsv-fade var(--app-duration-normal) var(--app-ease-out);
   overscroll-behavior: contain;
 }
 .dsv-drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: var(--z-modal);
-  width: min(420px, 100vw); max-width: 100vw; background: var(--bg-surface); color: var(--fg-default);
-  border-left: var(--border-width) solid var(--border-subtle);
-  box-shadow: var(--shadow-modal); display: flex; flex-direction: column;
-  animation: dsv-drawer-in var(--duration-overlay) var(--ease-overlay);
+  width: min(420px, 100vw); max-width: 100vw; background: var(--app-surface); color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  border-left: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-md); display: flex; flex-direction: column;
+  animation: dsv-drawer-in var(--app-duration-normal) var(--app-ease-out);
   overscroll-behavior: contain;
 }
 @keyframes dsv-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
-/* Entrance motion drops out for reduced-motion users — the drawer and its
-   scrim appear without sliding or fading. */
 @media (prefers-reduced-motion: reduce) {
   .dsv-drawer-overlay,
   .dsv-drawer {
@@ -73,104 +116,277 @@
   }
 }
 
-/* ── shared panel head/body (docked props panel + mobile dialog) ── */
 .dsv-drawer-head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;
-  padding: 1rem 1rem 0.75rem;
-  border-bottom: var(--border-width) solid var(--border-subtle);
+  padding: 0.875rem 0.875rem 0.625rem;
+  border-bottom: 1px solid var(--app-border-subtle);
 }
-.dsv-drawer-head h3 { margin: 0; font-size: var(--text-lg); font-weight: 600; }
-.dsv-drawer-head p { margin: 0.125rem 0 0; font-size: var(--text-xs); }
+.dsv-drawer-head h3 { margin: 0; font-size: var(--app-font-size-sm); font-weight: 600; color: var(--app-fg); }
+.dsv-drawer-head p { margin: 0.125rem 0 0; font-size: var(--app-font-size-xs); color: var(--app-fg-muted); }
+
+/* Inspector filter bar */
+.dsv-drawer-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0.625rem 0.875rem 0;
+  padding: 0 8px;
+  height: 28px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg-subtle);
+}
+.dsv-drawer-filter:focus-within {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+  background: var(--app-surface);
+  border-color: var(--app-focus);
+}
+.dsv-drawer-filter input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+}
+.dsv-drawer-filter input::placeholder {
+  color: var(--app-fg-subtle);
+}
+.dsv-drawer-filter-clear {
+  appearance: none;
+  border: none;
+  background: none;
+  color: var(--app-fg-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.dsv-drawer-filter-clear:hover {
+  color: var(--app-fg);
+  background: var(--app-surface-hover);
+}
+
 .dsv-drawer-reset {
-  appearance: none; display: block; width: calc(100% - 2 * 1rem); margin: 0.75rem 1rem 0;
-  padding: 0.375rem 0.625rem; background: var(--accent-subtle); color: var(--accent-text);
-  border: var(--border-width) solid var(--accent-border); border-radius: var(--radius-surface);
-  font: inherit; font-size: var(--text-xs); font-weight: 500; cursor: pointer; text-align: left;
+  appearance: none; display: block; width: calc(100% - 1.75rem); margin: 0.625rem 0.875rem 0;
+  padding: 0.375rem 0.625rem; background: var(--app-accent-subtle); color: var(--app-fg);
+  border: 1px solid var(--app-border-strong); border-radius: var(--app-radius-sm);
+  font: inherit; font-size: var(--app-font-size-xs); font-weight: 500; cursor: pointer; text-align: left;
 }
-/* reset button rendered inside the padded body (empty state) rather than
-   between head and body — full-bleed margins don't apply there. */
 .dsv-drawer-reset--inline { width: 100%; margin: 0.75rem 0 0; }
-.dsv-drawer-body { flex: 1; overflow-y: auto; padding: 0.5rem 1rem 1rem; overscroll-behavior: contain; }
-.dsv-drawer-group { margin-top: 1rem; }
+.dsv-drawer-body { flex: 1; overflow-y: auto; padding: 0.375rem 0.875rem 1rem; overscroll-behavior: contain; }
+.dsv-drawer-group { margin-top: 0.875rem; }
+.dsv-drawer-group:first-child { margin-top: 0.375rem; }
 .dsv-drawer-group-label {
-  font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--label-tracking);
-  color: var(--fg-muted); margin-bottom: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--app-fg-subtle); margin-bottom: 0.375rem;
 }
+.dsv-drawer-group-count {
+  font-family: var(--app-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* 2-line structural property row */
 .dsv-token-row {
-  padding: 0.5rem 0; border-bottom: var(--border-width) solid var(--border-subtle);
+  position: relative;
+  padding: 0.45rem 0.25rem;
+  border-bottom: 1px solid var(--app-border-subtle);
+  border-radius: 4px;
+}
+.dsv-token-row:hover {
+  background: var(--app-surface-subtle);
 }
 .dsv-token-row:last-child { border-bottom: none; }
-.dsv-token-row-main { display: flex; align-items: center; flex-wrap: wrap; gap: 0.375rem; font-size: var(--text-xs); }
-.dsv-token-row-name { font-family: var(--font-mono); color: var(--fg-default); }
-.dsv-token-row-value { font-family: var(--font-mono); color: var(--fg-muted); max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dsv-token-row[data-modified="swap"] {
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--app-accent);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.dsv-token-row[data-modified="edit"] {
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--app-status-warn);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.dsv-token-row-main {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: var(--app-font-size-xs);
+}
+.dsv-token-row-name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--app-font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--app-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsv-token-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  flex: none;
+  opacity: 0.65;
+  transition: opacity var(--app-duration-fast) var(--app-ease-out);
+}
+.dsv-token-row:hover .dsv-token-row-actions,
+.dsv-token-row:focus-within .dsv-token-row-actions {
+  opacity: 1;
+}
+.dsv-token-row-actions button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--app-fg-muted);
+  cursor: pointer;
+  text-decoration: none;
+}
+.dsv-token-row-actions button:hover,
+.dsv-token-row-actions button.is-active {
+  color: var(--app-fg);
+  background: var(--app-surface-hover);
+}
+.dsv-token-row-actions button:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+}
+
+.dsv-token-row-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 11px;
+}
+.dsv-token-row-sub--indent {
+  padding-left: 23px;
+}
+.dsv-token-row-value,
+.dsv-token-row-resolved {
+  font-family: var(--app-font-mono);
+  color: var(--app-fg-muted);
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dsv-token-row-alias {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  height: 17px;
+  border-radius: 4px;
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  color: var(--app-fg-muted);
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .dsv-token-row-swap {
-  display: inline-flex; align-items: center; gap: 0.25rem;
-  background: var(--accent-subtle); color: var(--accent-text);
-  border-radius: var(--radius-control); padding: 1px 0.25rem 1px 0.375rem; font-family: var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
 }
 .dsv-token-row-undo {
   appearance: none; display: inline-flex; align-items: center; justify-content: center;
-  background: none; border: none; color: inherit; opacity: 0.7; cursor: pointer; padding: 1px;
+  width: 16px; height: 16px;
+  background: none; border: none; border-radius: 3px;
+  color: inherit; opacity: 0.75; cursor: pointer; padding: 0;
 }
-.dsv-token-row-undo:hover { opacity: 1; color: var(--danger-text); }
+.dsv-token-row-undo:hover { opacity: 1; color: var(--app-status-err); background: var(--app-surface-hover); }
 .dsv-token-row-undo:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
   opacity: 1;
 }
 .dsv-token-row-edited {
-  display: inline-flex; align-items: center; gap: 0.25rem;
-  background: var(--warning-surface); color: var(--warning-text);
-  border-radius: var(--radius-control); padding: 1px 0.25rem 1px 0.375rem;
-  font-size: var(--text-xs); font-weight: 600; text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--app-status-warn-bg); color: var(--app-status-warn);
+  border: 1px solid var(--app-status-warn-border);
+  border-radius: 4px; padding: 0 3px 0 5px;
+  height: 17px;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-.dsv-token-row-actions { display: flex; gap: 0.5rem; margin-left: auto; flex: none; }
-.dsv-token-row-actions button {
-  appearance: none; background: none; border: none; color: var(--fg-muted); cursor: pointer;
-  font: inherit; font-size: var(--text-xs); font-weight: 500;
-  padding: 0.125rem 0.25rem; border-radius: var(--radius-control);
-  text-decoration: underline; text-underline-offset: 2px;
-}
-.dsv-token-row-actions button:hover, .dsv-token-row-actions button.is-active { color: var(--accent-text); background: var(--accent-subtle); text-decoration: none; }
-.dsv-token-editor { width: 100%; margin-top: 0.5rem; }
+
+.dsv-token-editor { width: 100%; margin-top: 0.45rem; }
 .dsv-token-value-editor { display: flex; align-items: center; gap: 0.375rem; }
 .dsv-token-color-input {
-  width: var(--control-h-sm); height: var(--control-h-sm); padding: 2px; flex: none;
-  border: var(--border-width) solid var(--border-default); border-radius: var(--radius-control); cursor: pointer; background: none;
+  width: 28px; height: 28px; padding: 2px; flex: none;
+  border: 1px solid var(--app-border); border-radius: 4px; cursor: pointer; background: var(--app-surface);
 }
-/* text field reuses the gallery .dsv-input base — size/type treatment only. */
-.dsv-token-value-input { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: var(--text-xs); }
+.dsv-token-value-input {
+  flex: 1; min-width: 0; height: 28px; padding: 0 8px;
+  border: 1px solid var(--app-border); border-radius: var(--app-radius-sm);
+  background: var(--app-surface); color: var(--app-fg);
+  font-family: var(--app-font-mono); font-size: var(--app-font-size-xs);
+}
+.dsv-token-value-input:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+}
+
 .dsv-token-picker-search {
   display: flex; align-items: center; gap: 0.375rem;
-  border: var(--border-width) solid var(--border-default); border-radius: var(--radius-surface);
-  padding: 0 0.5rem; margin-bottom: 0.5rem; color: var(--fg-muted);
+  border: 1px solid var(--app-border); border-radius: var(--app-radius-sm);
+  padding: 0 0.5rem; margin-bottom: 0.5rem; color: var(--app-fg-muted);
+  background: var(--app-surface-subtle);
 }
 .dsv-token-picker-search input {
-  flex: 1; min-width: 0; border: none; background: none; font: inherit; color: var(--fg-default);
-  height: var(--control-h-sm); outline: none;
+  flex: 1; min-width: 0; border: none; background: none; font: inherit; color: var(--app-fg);
+  height: 28px; outline: none;
 }
-/* The input itself carries outline: none, so the visible focus ring lives on
-   the wrapping search box while focus is inside it. */
 .dsv-token-picker-search:focus-within {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
-.dsv-token-picker-search input::placeholder { color: var(--fg-disabled); }
+.dsv-token-picker-search input::placeholder { color: var(--app-fg-subtle); }
 .dsv-token-picker-list { display: flex; flex-direction: column; gap: 1px; max-height: 13rem; overflow-y: auto; overscroll-behavior: contain; }
 .dsv-token-picker-item {
   appearance: none; display: flex; align-items: center; gap: 0.5rem;
-  background: none; border: none; border-radius: var(--radius-control); cursor: pointer;
-  padding: 0.375rem 0.5rem; text-align: left; color: var(--fg-muted); font-size: var(--text-xs);
+  background: none; border: none; border-radius: 4px; cursor: pointer;
+  padding: 0.375rem 0.5rem; text-align: left; color: var(--app-fg-muted); font-size: var(--app-font-size-xs);
 }
-.dsv-token-picker-item:hover, .dsv-token-picker-item:focus-visible { background: var(--bg-interactive); color: var(--fg-default); }
+.dsv-token-picker-item:hover, .dsv-token-picker-item:focus-visible { background: var(--app-surface-hover); color: var(--app-fg); }
 .dsv-token-picker-name {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   flex: 1;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.dsv-token-picker-group { margin-left: auto; font-size: 10.5px; flex: none; }
-.dsv-token-picker-empty, .dsv-token-picker-more { padding: 0.5rem; font-size: var(--text-xs); text-align: center; }
+.dsv-token-picker-group { margin-left: auto; font-size: 10.5px; flex: none; color: var(--app-fg-subtle); }
+.dsv-token-picker-empty, .dsv-token-picker-more { padding: 0.5rem; font-size: var(--app-font-size-xs); text-align: center; color: var(--app-fg-muted); }

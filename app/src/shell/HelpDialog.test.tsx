@@ -18,13 +18,13 @@ import HelpDialog from "./HelpDialog.tsx";
 let root: Root | null = null;
 let host: HTMLDivElement | null = null;
 
-async function renderBrand(): Promise<HTMLDivElement> {
+async function renderHelpTrigger(): Promise<HTMLDivElement> {
   const { createRoot } = await import("react-dom/client");
   host = document.createElement("div");
   document.body.appendChild(host);
   root = createRoot(host);
   await act(async () => {
-    root!.render(<Brand />);
+    root!.render(<HelpDialog />);
   });
   return host;
 }
@@ -46,15 +46,25 @@ afterEach(() => {
 });
 
 describe("Help dialog (legacy kbdDlg parity)", () => {
-  it("restores the 'How to use' topbar affordance the port dropped", async () => {
-    const el = await renderBrand();
+  it("restores the 'How to use' topbar affordance and keeps Brand free of help chrome", async () => {
+    const el = await renderHelpTrigger();
     const trigger = el.querySelector<HTMLButtonElement>(".app-help-trigger");
     expect(trigger).not.toBeNull();
     expect(trigger!.getAttribute("aria-label")).toBe("How to use");
+
+    // Brand is identity-only; HelpDialog now lives in the right action cluster.
+    const { createRoot } = await import("react-dom/client");
+    const brandHost = document.createElement("div");
+    const brandRoot = createRoot(brandHost);
+    await act(async () => {
+      brandRoot.render(<Brand />);
+    });
+    expect(brandHost.querySelector(".app-help-trigger")).toBeNull();
+    act(() => brandRoot.unmount());
   });
 
   it("opens from the trigger and states the canonical schema-name rule", async () => {
-    const el = await renderBrand();
+    const el = await renderHelpTrigger();
     await openHelp(el);
     const dialog = document.querySelector('[role="dialog"]');
     expect(dialog).not.toBeNull();
@@ -63,7 +73,7 @@ describe("Help dialog (legacy kbdDlg parity)", () => {
   });
 
   it("closes on Escape", async () => {
-    const el = await renderBrand();
+    const el = await renderHelpTrigger();
     await openHelp(el);
     expect(document.querySelector('[role="dialog"]')).not.toBeNull();
     await act(async () => {
@@ -73,7 +83,7 @@ describe("Help dialog (legacy kbdDlg parity)", () => {
   });
 
   it("closes from the 'Got it' action", async () => {
-    const el = await renderBrand();
+    const el = await renderHelpTrigger();
     await openHelp(el);
     const done = document.querySelector<HTMLButtonElement>(".app-help-done")!;
     await act(async () => done.click());

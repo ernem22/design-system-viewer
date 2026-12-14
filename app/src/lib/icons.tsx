@@ -186,6 +186,14 @@ const PATHS = {
     </>
   ),
   moon: <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />,
+  swap: (
+    <>
+      <polyline points="17 2 21 6 17 10" />
+      <path d="M3 6h18" />
+      <polyline points="7 22 3 18 7 14" />
+      <path d="M21 18H3" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof PATHS;

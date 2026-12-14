@@ -23,10 +23,16 @@ const ratioFormat = new Intl.NumberFormat("en-US", {
  * `tokenValueMap`'s css -> groups order — so the audit measures the
  * palette the user is actually shown.
  */
-export function ContrastSection({ values }: { values: Map<string, string> }) {
+export function ContrastSection({
+  values,
+  enabled = true,
+}: {
+  values: Map<string, string>;
+  enabled?: boolean;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const appliedRef = useRef<string[]>([]);
-  const { rows, pairs } = useContrastRows(values);
+  const { rows, pairs } = useContrastRows(values, enabled);
 
   const names = useMemo(() => new Set(values.keys()), [values]);
 

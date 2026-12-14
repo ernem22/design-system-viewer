@@ -25,6 +25,7 @@ export function CompareColumn({
   pct,
   option,
   reference = false,
+  traits,
 }: {
   slug: string;
   name: string;
@@ -32,6 +33,7 @@ export function CompareColumn({
   pct: number | null;
   option: ComparableOption;
   reference?: boolean;
+  traits?: string[];
 }) {
   const [portalHost] = useState(() => document.createElement("div"));
   const { Render } = option;
@@ -59,8 +61,15 @@ export function CompareColumn({
     <section className="cmp-col" style={columnStyle}>
       <h3 className="cmp-col-head">
         <span className="cmp-swatch" aria-hidden="true" style={{ background: "var(--accent-solid)" }} />
-        {name}
-        {reference && <span className="cmp-ref-marker">Reference</span>}
+        <span className="cmp-col-head-main">
+          <span className="cmp-col-head-title">
+            {name}
+            {reference && <span className="cmp-ref-marker">Reference</span>}
+          </span>
+          {traits && traits.length > 0 && (
+            <span className="cmp-col-traits">{traits.join(" · ")}</span>
+          )}
+        </span>
         {pct != null && pct < 100 && (
           <span
             className="cmp-cov"

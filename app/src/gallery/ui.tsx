@@ -15,6 +15,7 @@ import {
   createContext,
   forwardRef,
   isValidElement,
+  memo,
   useContext,
   useId,
   useLayoutEffect,
@@ -182,7 +183,7 @@ function BodyFallback() {
   return <div className="dsv-section-loading" aria-hidden="true" />;
 }
 
-export function GallerySection({
+export const GallerySection = memo(function GallerySection({
   id,
   label,
   desc,
@@ -259,4 +260,4 @@ export function GallerySection({
       </SectionIdContext.Provider>
     </section>
   );
-}
+});

@@ -129,13 +129,11 @@ export default function Shell({
             <h1>Design System Viewer</h1>
           </VisuallyHidden.Root>
           <div className="app-topbar-left">
-            {leadingNav ? (
-              <>
-                <div className="app-topbar-nav">{leadingNav}</div>
-                <span className="app-topbar-divider" aria-hidden="true" />
-              </>
-            ) : null}
-            {brand}
+            <div className="app-topbar-nav">
+              {brand}
+              {leadingNav}
+            </div>
+            {leadingNav ? <span className="app-topbar-divider" aria-hidden="true" /> : null}
             {systemSwitcher}
           </div>
           <Tabs.List className="app-tabs" aria-label="Views">

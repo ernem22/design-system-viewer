@@ -172,6 +172,6 @@ describe("token row column contract (issue #118)", () => {
 
   it("draws the value at one muted emphasis, not full-strength in flat rows", () => {
     const value = declarationsFor(".tok-row-value").join("\n");
-    expect(value).toMatch(/color:\s*var\(--fg-muted\)/);
+    expect(value).toMatch(/color:\s*var\(--(app-fg-muted|fg-muted)\)/);
   });
 });

@@ -61,6 +61,9 @@ export function useCompareView(systems: DesignSystem[]) {
   // initialiser above runs before the async systems fetch resolves, so an
   // empty list at mount is not a choice. An empty list after a toggle is.
   const userPickedRef = useRef(false);
+  // Single-system Light vs Dark comparison mode: when set to a system slug that
+  // has `themes.dark`, Compare renders [Light, Dark] columns for that system.
+  const [lightVsDarkSlug, setLightVsDarkSlug] = useState<string | null>(null);
 
   // Systems can be added/removed elsewhere (SystemSwitcher, Tokens tab) while
   // Compare sits inactive-but-mounted (Shell forceMounts every tab) — drop
@@ -80,6 +83,9 @@ export function useCompareView(systems: DesignSystem[]) {
       if (valid.length) return valid;
       return systems.slice(0, 2).map((s) => s.slug);
     });
+    setLightVsDarkSlug((cur) =>
+      cur && systems.some((s) => s.slug === cur && (s.themes?.dark?.length ?? 0) > 0) ? cur : null,
+    );
   }, [systems]);
 
   const optionGroups = useMemo<OptionGroup[]>(
@@ -95,26 +101,53 @@ export function useCompareView(systems: DesignSystem[]) {
   const allOptions = useMemo(() => optionGroups.flatMap((g) => g.items), [optionGroups]);
   const active = allOptions.find((o) => o.id === componentId) ?? allOptions[0] ?? null;
 
+  const lvdTarget = useMemo(
+    () =>
+      lightVsDarkSlug
+        ? systems.find((s) => s.slug === lightVsDarkSlug && (s.themes?.dark?.length ?? 0) > 0) ?? null
+        : null,
+    [systems, lightVsDarkSlug],
+  );
+
   // Picked systems in selection order — CompareColumn's `styleFor` scope and
   // the diff table's group reads both derive from these. Driven by `picked`,
   // not `systems` (catalogue order), so a column keeps the position the user
   // picked it in, matching the rail's chip order.
   const cols = useMemo(() => {
+    if (lvdTarget) {
+      const darkSlug = `${lvdTarget.slug}--dark`;
+      const darkSystem: DesignSystem = {
+        ...lvdTarget,
+        slug: darkSlug,
+        name: `${lvdTarget.name} (Dark)`,
+      };
+      const lightSystem: DesignSystem = {
+        ...lvdTarget,
+        name: `${lvdTarget.name} (Light)`,
+      };
+      return [lightSystem, darkSystem];
+    }
     const bySlug = new Map(systems.map((s) => [s.slug, s]));
     return picked.flatMap((slug) => {
       const system = bySlug.get(slug);
       return system ? [system] : [];
     });
-  }, [systems, picked]);
+  }, [systems, picked, lvdTarget]);
 
   const toggle = (slug: string) => {
     userPickedRef.current = true;
+    setLightVsDarkSlug(null);
     setPicked((cur) => (cur.includes(slug) ? cur.filter((s) => s !== slug) : [...cur, slug].slice(-MAX_COLUMNS)));
   };
 
   const setReference = (slug: string) => {
     userPickedRef.current = true;
+    setLightVsDarkSlug(null);
     setPicked((cur) => (cur.includes(slug) ? [slug, ...cur.filter((s) => s !== slug)] : cur));
+  };
+
+  const toggleLightVsDark = (slug: string) => {
+    setLightVsDarkSlug((cur) => (cur === slug ? null : slug));
   };
 
   // One CSS-variable map per system — CompareColumn spreads this as inline
@@ -132,6 +165,13 @@ export function useCompareView(systems: DesignSystem[]) {
         if (!Object.prototype.hasOwnProperty.call(scope, name)) scope[name] = "initial";
       }
       map.set(s.slug, scope);
+      if (s.themes?.dark?.length) {
+        const darkScope: Record<string, string> = { ...scope };
+        for (const t of s.themes.dark) {
+          if (!t.name.startsWith("--app-")) darkScope[t.name] = t.value;
+        }
+        map.set(`${s.slug}--dark`, darkScope);
+      }
     }
     return map;
   }, [systems]);
@@ -140,6 +180,8 @@ export function useCompareView(systems: DesignSystem[]) {
     picked,
     toggle,
     setReference,
+    lightVsDarkSlug,
+    toggleLightVsDark,
     mode,
     setMode,
     componentId,

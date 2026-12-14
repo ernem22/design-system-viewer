@@ -18,42 +18,43 @@
   align-items: center;
   column-gap: 1rem;
   padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-surface);
+  border-radius: var(--app-radius-sm);
   cursor: pointer;
 }
 
 .tok-row:hover {
-  background: var(--bg-interactive);
+  background: var(--app-surface-hover);
 }
 
 .tok-row[aria-selected="true"] {
-  background: var(--accent-subtle);
-  outline: 2px solid var(--border-focus);
+  background: var(--app-accent-subtle);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .tok-row-name {
   min-width: 0;
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-weight: 500;
   font-size: var(--app-font-size-sm);
+  color: var(--app-fg);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* The one value treatment: muted in a demo row and in a flat row alike. */
 .tok-row-value {
   min-width: 0;
   font-size: var(--app-font-size-sm);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .tok-ref {
-  color: var(--accent-text);
+  margin-left: 6px;
+  color: var(--app-focus);
   font-size: var(--app-font-size-xs);
   font-weight: 600;
   white-space: nowrap;
@@ -73,34 +74,35 @@
 }
 
 .tok-swatch {
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
   padding: 0.75rem;
   cursor: pointer;
-  background: var(--bg-surface);
+  background: var(--app-surface);
 }
 
 .tok-swatch:hover {
-  border-color: var(--border-strong);
+  border-color: var(--app-border-strong);
 }
 
 .tok-swatch[aria-selected="true"] {
-  border-color: var(--border-focus);
-  outline: 2px solid var(--border-focus);
+  border-color: var(--app-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .tok-chip {
   height: 2.5rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
   background: var(--val);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--app-border);
   margin-bottom: 0.5rem;
 }
 
 .tok-swatch-name {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
+  color: var(--app-fg);
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -112,7 +114,7 @@
 
 .tok-swatch-value {
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -133,9 +135,9 @@
 .tok-ramp-scroll {
   overflow-x: auto;
   max-width: 100%;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
 }
 
 .tok-ramp {
@@ -152,20 +154,18 @@
 }
 
 .tok-ramp-cell:hover .tok-ramp-meta {
-  background: var(--bg-interactive);
+  background: var(--app-surface-hover);
 }
 
 .tok-ramp-cell[aria-selected="true"] {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .tok-ramp-cell[aria-selected="true"] .tok-ramp-meta {
-  background: var(--accent-subtle);
+  background: var(--app-accent-subtle);
 }
 
-/* Full-bleed swatch: no margin, radius or border, so neighbouring chips meet
-   into one unbroken color strip. */
 .tok-ramp-chip {
   height: 2.5rem;
   background: var(--val);
@@ -180,10 +180,10 @@
 }
 
 .tok-ramp-step {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
   font-weight: 600;
-  color: var(--fg-default);
+  color: var(--app-fg);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -191,7 +191,7 @@
 
 .tok-ramp-value {
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -200,14 +200,14 @@
 .tok-ramp-ratio {
   font-size: var(--app-font-size-xs);
   font-variant-numeric: tabular-nums;
-  color: var(--fg-muted);
+  color: var(--app-fg-subtle);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .tok-ramp-ratio[data-pass="true"] {
-  color: var(--accent-text);
+  color: var(--app-status-ok);
   font-weight: 600;
 }
 
@@ -291,27 +291,27 @@
 
 .tok-shadowcaption {
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .tok-shadowtoggle button {
   font-size: var(--app-font-size-xs);
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  border: 1px solid var(--border-default);
-  background: var(--bg-surface);
-  color: var(--fg-muted);
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-fg-muted);
   cursor: pointer;
 }
 
 .tok-shadowtoggle button[aria-pressed="true"] {
-  background: var(--accent-subtle);
-  color: var(--accent-text);
-  border-color: var(--accent-border);
+  background: var(--app-accent);
+  color: var(--app-accent-fg);
+  border-color: var(--app-accent);
 }
 
 .tok-shadowtoggle button:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -370,29 +370,23 @@
 }
 
 .tok-typespec {
-  font-size: var(--text-base);
-  color: var(--fg-default);
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: var(--app-font-size-base);
+  line-height: 1.25;
+  color: var(--app-fg);
+  overflow: visible;
   white-space: nowrap;
 }
 
-/* TypeRow specimen (issue #309): never ellipsizes — the row falls back to the
-   short "Ag" pair (picked by measuring scrollWidth against clientWidth) before
-   a large size could cut to "Aa B…" or "A…", so overflow only ever clips
-   cleanly on the first paint before the measure runs. */
 .tok-typespec-fit {
   min-width: 0;
   max-width: 100%;
-  color: var(--fg-default);
-  overflow: hidden;
+  line-height: 1.25;
+  color: var(--app-fg);
+  overflow-x: hidden;
+  overflow-y: visible;
   white-space: nowrap;
 }
 
-/* TypeRow value stack (issue #309): the raw value keeps the single-line muted
-   ellipsis treatment on its own line (the full value stays on `title`), and
-   the resolved px size sits below it. Every size and ink resolves from the
-   token layer — no literals. */
 .tok-typevalue {
   white-space: normal;
   text-overflow: clip;
@@ -409,7 +403,7 @@
 .tok-typeresolved {
   display: block;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
@@ -418,27 +412,26 @@
 
 .tok-lineheight {
   white-space: normal;
-  background: var(--bg-surface);
+  background: var(--app-surface);
   padding: 0.5rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
 }
 
 .tok-num {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-sm);
   font-variant-numeric: tabular-nums;
-  background: var(--bg-surface);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  border: 1px solid var(--app-border-subtle);
   padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
 }
 
-/* Keyboard focus must be visible without changing the resting look: the
-   shared focus ring (not the accent border, which is too low-contrast on the
-   row surface) for rows, swatches, ramp cells and schema rows. */
 .tok-row:focus-visible,
 .tok-swatch:focus-visible,
 .tok-ramp-cell:focus-visible,
 .tok-raw tr[data-token]:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }

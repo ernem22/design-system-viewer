@@ -30,11 +30,9 @@
      scrollable, so a rail fragment link (#id) would scroll the shell itself
      and shift the whole layout; clip forbids scrolling entirely. */
   overflow: clip;
-  background: var(--bg-canvas);
-  color: var(--fg-default);
-  /* The chrome is part of the design system it displays: every shell rule
-     resolves type from the token root, never the platform stack. */
-  font-family: var(--font-body);
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
   font-size: var(--app-font-size-base);
 }
 
@@ -47,9 +45,9 @@
   left: 8px;
   z-index: 100;
   padding: 6px 12px;
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
-  color: var(--fg-default);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
   font-size: var(--app-font-size-sm);
   font-weight: 600;
   text-decoration: none;
@@ -58,7 +56,7 @@
 
 .app-skip-link:focus-visible {
   transform: none;
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -82,14 +80,8 @@
   align-items: center;
   gap: 12px;
   padding: 0 var(--app-topbar-padding-inline);
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-@media (min-width: 1280px) {
-  .app-topbar {
-    grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
-  }
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
 }
 
 .app-topbar-left,
@@ -119,7 +111,9 @@
   flex: none;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
   width: calc(var(--app-rail-width) - var(--app-topbar-padding-inline));
 }
 
@@ -127,9 +121,9 @@
    as a control rather than part of the wordmark. */
 .app-topbar-divider {
   flex: none;
-  width: var(--border-width);
+  width: 1px;
   height: 1rem;
-  background: var(--border-subtle);
+  background: var(--app-border);
 }
 
 .app-brand {
@@ -169,13 +163,13 @@
   font-family: inherit;
   font-size: var(--app-font-size-xs);
   font-weight: 600;
-  color: var(--fg-muted);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-surface);
-  height: 30px;
-  padding: 0 6px 0 8px;
-  max-width: 170px;
+  color: var(--app-fg);
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  height: 28px;
+  padding: 0 7px 0 8px;
+  max-width: 196px;
   cursor: pointer;
   /* Shrinkable so a narrow topbar ellipsises the name rather than overflowing
      its track; the full name stays available via the trigger's `title`. */
@@ -184,17 +178,153 @@
 }
 
 .app-sysbtn:hover {
-  border-color: var(--border-default);
-  color: var(--fg-default);
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .app-sysbtn[data-state="open"] {
-  border-color: var(--accent-border);
-  color: var(--fg-default);
+  border-color: var(--app-focus);
+  color: var(--app-fg);
 }
 
 .app-sysbtn:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+}
+
+.app-sys-swatch {
+  flex: none;
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  overflow: clip;
+  border: 1px solid var(--app-border-strong);
+}
+
+.app-sys-swatch-half {
+  width: 50%;
+  height: 100%;
+}
+
+.app-sys-mode-pill {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-sys-mode-pill:hover {
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
+}
+
+.app-sys-mode-pill[data-state="on"] {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-fg);
+}
+
+.app-sys-mode-pill:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+}
+
+/* Unified system control capsule: [Swatch Name ▾ | ☀ Light | ⚙] */
+.app-sys-group {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+  overflow: clip;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.app-sys-group .app-syswrap {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.app-sys-group .app-sysbtn {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.app-sys-group .app-sysbtn:hover {
+  background: var(--app-surface-hover);
+}
+
+.app-sys-group .app-sys-mode-pill {
+  height: 100%;
+  border: none;
+  border-left: 1px solid var(--app-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.app-sys-group .app-sys-mode-pill:hover {
+  background: var(--app-surface-hover);
+}
+
+.app-sys-group .app-sys-mode-pill[data-state="on"] {
+  background: var(--app-accent);
+  color: var(--app-accent-fg);
+}
+
+.app-sys-group .app-iconbtn {
+  width: 28px;
+  height: 100%;
+  border-left: 1px solid var(--app-border);
+  border-radius: 0;
+}
+
+.app-new-btn {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-accent-subtle);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-new-btn:hover {
+  background: var(--app-surface-hover);
+}
+
+.app-new-btn:focus-visible {
+  outline: 2px solid var(--app-focus);
   outline-offset: 1px;
 }
 
@@ -207,45 +337,36 @@
 .app-sysbtn-chev {
   flex: none;
   display: inline-flex;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-select-content {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-overlay);
-  box-shadow: var(--shadow-popover);
-  padding: 6px;
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-md);
+  padding: 4px;
   z-index: var(--z-popover);
 }
 
 .app-sysmenu {
-  min-width: 220px;
-  /* Issue #334: with ~29+ systems the menu grew to its full height (measured
-     top 43, bottom 927 at 1440x900) and nothing scrolled — the Radix viewport
-     reported scrollHeight === clientHeight. Cap the menu to the space Radix
-     reports for the popper; the Radix viewport (a flex column child with its
-     own vertical scroll) then scrolls inside the cap for wheel, touch and
-     keyboard, and the highlighted item scrolls into view. */
+  min-width: 224px;
   max-height: var(--radix-select-content-available-height);
 }
 
-/* Scroll affordances for the switcher menu (issue #334): Radix only mounts
-   these while the viewport can scroll in that direction, so mouse users see
-   that there is more. Token surface/type only — no literal sizes. */
 .app-sysmenu-scroll {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
   padding-block: 0.25rem;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   background: transparent;
   cursor: default;
 }
 
-/* lib/icons has no chevron-up glyph, so the up button reuses chevron-down
-   rotated rather than adding one (only the issue's files may change). */
 .app-sysmenu-scroll-up > svg {
   transform: rotate(180deg);
 }
@@ -256,8 +377,8 @@
   gap: 8px;
   font-size: var(--app-font-size-xs);
   padding: 6px 8px 6px 24px;
-  border-radius: var(--radius-surface);
-  color: var(--fg-muted);
+  border-radius: var(--app-radius-sm);
+  color: var(--app-fg-muted);
   cursor: pointer;
   outline: none;
   user-select: none;
@@ -265,13 +386,13 @@
 }
 
 .app-select-item[data-highlighted] {
-  background: var(--accent-subtle);
-  color: var(--accent-text);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .app-select-item[data-state="checked"] {
-  color: var(--fg-default);
-  font-weight: 500;
+  color: var(--app-fg);
+  font-weight: 600;
 }
 
 .app-select-item-indicator {
@@ -283,19 +404,19 @@
 .app-sysmenu-pct {
   margin-left: auto;
   padding-left: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
-  color: var(--warning-text);
+  color: var(--app-status-warn);
   flex: none;
 }
 
 .app-topbar-cov {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
   font-weight: 500;
-  color: var(--warning-text);
-  background: var(--warning-surface);
-  border: 1px solid var(--warning-border);
+  color: var(--app-status-warn);
+  background: var(--app-status-warn-bg);
+  border: 1px solid var(--app-status-warn-border);
   border-radius: 99px;
   padding: 1px 7px;
   flex: none;
@@ -316,17 +437,17 @@
 .app-rail-search > svg {
   position: absolute;
   left: 0.625rem;
-  color: var(--fg-muted);
+  color: var(--app-fg-subtle);
   pointer-events: none;
 }
 
 .app-rail-search input {
   font: inherit;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-default);
-  background: var(--bg-sunken);
-  border: 1px solid transparent;
-  border-radius: var(--radius-surface);
+  color: var(--app-fg);
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
   height: 30px;
   padding: 0 30px 0 32px;
   width: 100%;
@@ -337,21 +458,18 @@
 }
 
 .app-rail-search input:hover {
-  border-color: var(--border-default);
+  border-color: var(--app-border-strong);
 }
 
 .app-rail-search input:focus-visible {
-  /* The border/background tint alone is too subtle to read as focus (the
-     audit measured outline-width 0px on :focus-visible). Give the input the
-     same token ring every other control uses. */
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
-  background: var(--bg-surface);
-  border-color: var(--accent-border);
+  background: var(--app-surface);
+  border-color: var(--app-focus);
 }
 
 .app-rail-search input::placeholder {
-  color: var(--fg-disabled);
+  color: var(--app-fg-subtle);
 }
 
 .app-rail-search input::-webkit-search-cancel-button {
@@ -370,24 +488,21 @@
   line-height: 1;
   background: none;
   border: none;
-  border-radius: var(--radius-control);
-  color: var(--fg-muted);
+  border-radius: var(--app-radius-sm);
+  color: var(--app-fg-muted);
   cursor: pointer;
 }
 
 .app-rail-search button:hover {
-  color: var(--fg-default);
-  background: var(--bg-interactive);
+  color: var(--app-fg);
+  background: var(--app-surface-hover);
 }
 
 .app-rail-search button:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 1px;
 }
 
-/* Shared button reset. Only the icon button resets its type here: a
-   `font: inherit` on `.app-sysbtn` would clobber the token font-size its own
-   rule sets (the audit measured the switcher at 16px, not `--font-size-xs`). */
 .app-sysbtn,
 .app-iconbtn {
   cursor: pointer;
@@ -401,15 +516,15 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: var(--radius-surface);
+  border-radius: var(--app-radius-sm);
   background: none;
   border: none;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-iconbtn:not(:disabled):hover {
-  background: var(--bg-interactive);
-  color: var(--fg-default);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .app-iconbtn:disabled {
@@ -418,16 +533,13 @@
 }
 
 .app-iconbtn:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 1px;
 }
 
-/* Panel toggle buttons (IconToggleButton, a Radix Toggle) reflect their
-   state via Radix's own data-state — lit while the panel is open, same
-   treatment as a hover. */
 .app-iconbtn[data-state="on"] {
-  background: var(--bg-interactive);
-  color: var(--fg-default);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .app-tabs {
@@ -435,8 +547,8 @@
   gap: 2px;
   padding: 2px;
   border-radius: 99px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
   justify-self: center;
 }
 
@@ -444,30 +556,36 @@
   appearance: none;
   border: 0;
   background: none;
-  font-family: var(--font-body);
+  font-family: var(--app-font-sans);
   font-size: var(--app-font-size-xs);
   font-weight: 600;
   padding: 3px 12px;
   border-radius: 99px;
   cursor: pointer;
   white-space: nowrap;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
+}
+
+.app-tabs button:hover {
+  color: var(--app-fg);
 }
 
 .app-tabs button[data-state="active"] {
-  background: var(--bg-surface);
-  color: var(--fg-default);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .app-tabs button:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 1px;
 }
 
 .app-rail {
   grid-area: rail;
   min-height: 0;
-  border-right: 1px solid var(--border-subtle);
+  background: var(--app-surface);
+  border-right: 1px solid var(--app-border);
 }
 
 /* Each tab's props content lives inside the single PropsFrame scroller
@@ -515,19 +633,15 @@
 .app-rail-inner,
 .app-main,
 .app-props-inner {
-  /* Themed scrollbar (same tokens as the ScrollArea demo's thumb/track —
-     gallery/components/layout.css) instead of the browser default, so it
-     resolves from the active system like everything else in the shell. The
-     props panel scrolls inside its own frame too, so its bar takes the same
-     treatment as the rail and main. */
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: var(--app-scrollbar) transparent;
 }
 
 .app-rail-inner::-webkit-scrollbar,
 .app-main::-webkit-scrollbar,
 .app-props-inner::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 .app-rail-inner::-webkit-scrollbar-track,
@@ -539,14 +653,14 @@
 .app-rail-inner::-webkit-scrollbar-thumb,
 .app-main::-webkit-scrollbar-thumb,
 .app-props-inner::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: var(--app-scrollbar);
   border-radius: 9999px;
 }
 
 .app-rail-inner::-webkit-scrollbar-thumb:hover,
 .app-main::-webkit-scrollbar-thumb:hover,
 .app-props-inner::-webkit-scrollbar-thumb:hover {
-  background: var(--fg-muted);
+  background: var(--app-scrollbar-hover);
 }
 
 .app-rail-clip[data-open="false"] .app-rail-inner {
@@ -560,6 +674,13 @@
   min-height: 0;
   padding: 24px;
   overflow-y: auto;
+  background: var(--app-bg);
+}
+
+.app-shell[data-tab="preview"] .app-main {
+  background-color: var(--app-stage-bg);
+  background-image: radial-gradient(var(--app-stage-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 /* Slack below the last section so its top can reach the shared landing line
@@ -596,7 +717,8 @@
 .app-props {
   grid-area: props;
   min-height: 0;
-  border-left: 1px solid var(--border-subtle);
+  background: var(--app-surface);
+  border-left: 1px solid var(--app-border);
 }
 
 .app-props-clip {
@@ -655,31 +777,23 @@
 .app-placeholder {
   margin: 0;
   font-size: var(--app-font-size-sm);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
-/* The group header is an <h2> so the outline does not jump h1 → h3 (the rail
-   sits before main in the DOM). Without a size it falls back to the UA default
-   (18.72px/700); the label button/static label inside owns the visual scale,
-   so the heading box just carries the token size. */
 .app-rail-group > h2 {
-  /* Sticky current-family cue: the header pins to the top of the rail's own
-     frame while its rows scroll, so the active family stays readable even
-     when its rows are offstage. The opaque background is what keeps the rows
-     from showing through while pinned. */
   position: sticky;
   top: 0;
   z-index: 2;
   margin: 0;
   padding: 6px 0 2px;
-  background: var(--bg-canvas);
-  font-family: var(--font-body);
+  background: var(--app-surface);
+  font-family: var(--app-font-sans);
   font-size: var(--app-font-size-xs);
   font-weight: 600;
 }
 
 .app-rail-group + .app-rail-group {
-  margin-top: 4px;
+  margin-top: 10px;
 }
 
 .app-rail-group-label {
@@ -695,19 +809,19 @@
   font-size: var(--app-font-size-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
-  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  color: var(--app-fg-subtle);
   margin: 0;
   padding: 2px 8px;
-  border-radius: var(--radius-surface);
+  border-radius: var(--app-radius-sm);
   transition:
     color var(--app-duration-fast) var(--app-ease-out),
     background var(--app-duration-fast) var(--app-ease-out);
 }
 
 .app-rail-group-label:hover {
-  color: var(--fg-default);
-  background: var(--bg-interactive);
+  color: var(--app-fg);
+  background: var(--app-surface-hover);
 }
 
 .app-rail-group-text {
@@ -719,8 +833,6 @@
   white-space: nowrap;
 }
 
-/* Search active: the header is a static label, not a toggle. Same type as the
-   toggle so the two states do not jump, minus the hover/pointer affordances. */
 .app-rail-group-static {
   display: flex;
   align-items: center;
@@ -729,13 +841,13 @@
   font-size: var(--app-font-size-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
-  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+  color: var(--app-fg-subtle);
 }
 
 .app-rail-group-chevron {
   flex: none;
-  color: var(--fg-muted);
+  color: var(--app-fg-subtle);
   transition: transform var(--app-duration-normal) var(--app-ease-out);
 }
 
@@ -743,20 +855,16 @@
   transform: rotate(-90deg);
 }
 
-/* Counts share ONE meaning and one treatment: a group count is its child
-   rows, a row count is the items that row represents ("Component / Button 11").
-   Both render inline, mono, tabular and muted — the pill/vs-plain split the
-   redesign removed. */
 .app-rail-count,
 .app-rail-item-count {
   flex: none;
   margin-left: auto;
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
-  color: var(--fg-muted);
+  color: var(--app-fg-subtle);
   white-space: nowrap;
 }
 
@@ -774,21 +882,16 @@
   min-width: 0;
   white-space: nowrap;
   padding: 0.375rem 0.625rem;
-  border-radius: var(--radius-overlay);
-  color: var(--fg-muted);
+  border-radius: var(--app-radius-sm);
+  color: var(--app-fg-muted);
   text-decoration: none;
   font-size: var(--app-font-size-sm);
   font-weight: 500;
-  /* Only the row's color/background settle (~100ms) — position never animates. */
   transition:
     color var(--app-duration-fast) var(--app-ease-out),
     background var(--app-duration-fast) var(--app-ease-out);
 }
 
-/* Rail names stay on one line (issue #286): the row never wraps, the name
-   truncates with an ellipsis inside its own span, and the count rides in a
-   separate right-aligned tabular-nums column the ellipsis never cuts off.
-   Sizes resolve from viewer tokens — no literal sizes here. */
 .app-rail-label {
   flex: 1;
   min-width: 0;
@@ -798,33 +901,37 @@
 }
 
 .app-rail-link:hover {
-  color: var(--fg-default);
-  background: var(--bg-interactive);
+  color: var(--app-fg);
+  background: var(--app-surface-hover);
 }
 
 .app-rail-link:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 1px;
 }
 
-/* Active row = per-row background + a thin inset accent bar + weight/color
-   shift. There is no sliding indicator element and no position animation:
-   the shared landing offset (lib/scrollspy.ts) makes the clicked row the
-   geometry winner, so the highlight needs no pin and never glides. */
 .app-rail-link[aria-current="location"],
 .app-rail-link[aria-current="true"] {
-  color: var(--accent-text);
+  color: var(--app-fg);
   font-weight: 600;
-  background: var(--accent-subtle);
-  box-shadow: inset var(--border-width-strong) 0 0 var(--accent-solid);
+  background: var(--app-accent-subtle);
 }
 
-/* Current-family cue: when a family holds the active section its header reads
-   a step stronger than the other collapsed families, even when the rows are
-   offstage (the sticky header stays pinned). */
+.app-rail-link[aria-current="location"]::before,
+.app-rail-link[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  bottom: 5px;
+  width: 2.5px;
+  border-radius: 9999px;
+  background: var(--app-accent);
+}
+
 .app-rail-group[data-active] .app-rail-group-label,
 .app-rail-group[data-active] .app-rail-group-static {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-rail-nav {
@@ -835,14 +942,13 @@
 .app-rail-empty {
   margin: 0.5rem;
   font-size: var(--app-font-size-sm);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-loading {
   padding: 1.25rem;
 }
 
-/* Scoped-swap counter (legacy dsv-topbar-pill): click resets them all. */
 .app-pill {
   display: inline-flex;
   align-items: center;
@@ -850,10 +956,10 @@
   flex: none;
   height: 26px;
   padding: 0 4px 0 10px;
-  border: 1px solid var(--accent-border);
+  border: 1px solid var(--app-border-strong);
   border-radius: 9999px;
-  background: var(--accent-subtle);
-  color: var(--fg-default);
+  background: var(--app-accent-subtle);
+  color: var(--app-fg);
   font: inherit;
   font-size: var(--app-font-size-xs);
   cursor: pointer;
@@ -862,15 +968,13 @@
 .app-pill-reset {
   padding: 1px 8px;
   border-radius: 9999px;
-  background: var(--accent-solid);
-  color: var(--accent-on-solid);
+  background: var(--app-accent);
+  color: var(--app-accent-fg);
   font-size: var(--app-font-size-xs);
 }
 
-/* Topbar controls sit tight against their neighbours, so this pill uses the
-   same 1px offset as the other chrome rings instead of the full token gap. */
 .app-pill:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 1px;
 }
 
@@ -911,20 +1015,20 @@
 
   .app-rail-clip,
   .app-props-clip {
-    background: var(--bg-canvas);
+    background: var(--app-surface);
     pointer-events: auto;
   }
 
   .app-rail-clip {
     max-width: 85vw;
-    border-right: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-popover);
+    border-right: 1px solid var(--app-border);
+    box-shadow: var(--app-shadow-md);
   }
 
   .app-props-clip {
     max-width: 85vw;
-    border-left: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-popover);
+    border-left: 1px solid var(--app-border);
+    box-shadow: var(--app-shadow-md);
   }
 
   .app-rail-inner,
@@ -971,11 +1075,8 @@
   .app-topbar {
     display: flex;
     overflow-x: auto;
-    /* A thin, themed bar like the rail/main scrollers: small enough to sit
-       inside the fixed 44px row without compressing the controls enough to
-       spring a second (vertical) scrollbar. */
     scrollbar-width: thin;
-    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-color: var(--app-scrollbar) transparent;
   }
 
   /* The text cluster gives up width first (its labels ellipsise) but never
@@ -1099,8 +1200,9 @@
   gap: 0.5rem;
   max-width: min(320px, calc(100vw - 16px));
   padding: 10px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-overlay);
-  box-shadow: var(--shadow-popover);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-md);
 }

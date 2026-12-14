@@ -31,16 +31,15 @@
   align-items: center;
   gap: 0.25rem;
   font-size: var(--app-font-size-sm);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   white-space: nowrap;
 }
 
 .app-fill-check input:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
-/* Single expand/collapse toggle: never split across rows on its own. */
 .app-fill-expand {
   flex: none;
   white-space: nowrap;
@@ -50,27 +49,25 @@
   margin: 0;
 }
 
-/* `.ok`/`.warn` are scoped to `.tok-dialog-preview` in TokenToolbar.css; this
-   summary is not inside one, so it carries its own tone colours. */
 .app-fill-summary .ok {
-  color: var(--success-solid);
+  color: var(--app-status-ok);
 }
 
 .app-fill-summary .warn {
-  color: var(--warning-solid);
+  color: var(--app-status-warn);
 }
 
 .app-fill-sections {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
   padding: 0.5rem;
 }
 
 .app-fill-group {
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
 }
 
 .app-fill-head {
@@ -80,31 +77,29 @@
   width: 100%;
   padding: 0.5rem;
   border: 0;
-  border-radius: var(--radius-control);
-  background: var(--bg-surface);
-  color: var(--fg-default);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  /* Sticky inside the dialog's single scroller (.app-import-body), so the
-     heading you are filling under stays readable in a 432-row surface. */
   position: sticky;
   top: 0;
   z-index: 1;
 }
 
 .app-fill-head:hover {
-  background: var(--bg-interactive);
+  background: var(--app-surface-hover);
 }
 
 .app-fill-head:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .app-fill-caret {
   width: 10px;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-fill-label {
@@ -115,12 +110,12 @@
 .app-fill-prog,
 .app-fill-miss {
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .app-fill-miss {
-  color: var(--warning-solid);
+  color: var(--app-status-warn);
 }
 
 .app-fill-rows {
@@ -130,8 +125,6 @@
   padding: 0.25rem 0 0.5rem 1rem;
 }
 
-/* One row per token, on a grid so names, values and the clear affordance line
-   up across every group instead of drifting with the content. */
 .app-fill-row {
   display: grid;
   grid-template-columns: 8px minmax(150px, 240px) minmax(120px, 1fr) 24px;
@@ -142,10 +135,9 @@
 }
 
 .app-fill-row:hover .app-fill-name {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
-/* The extras list is a different shape (name + actions), not a token row. */
 .app-fill-extra-row {
   display: flex;
   align-items: center;
@@ -164,30 +156,30 @@
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: var(--border-strong);
+  background: var(--app-border-strong);
 }
 
 .app-fill-dot.is-present {
-  background: var(--success-solid);
+  background: var(--app-status-ok);
 }
 
 .app-fill-dot.is-warn {
-  background: var(--warning-solid);
+  background: var(--app-status-warn);
 }
 
 .app-fill-swatch {
   flex: none;
   width: 12px;
   height: 12px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border-default);
+  border-radius: 3px;
+  border: 1px solid var(--app-border);
 }
 
 .app-fill-name {
   min-width: 0;
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   overflow-wrap: anywhere;
 }
 
@@ -203,26 +195,25 @@
   width: 22px;
   height: 22px;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: 4px;
   background: transparent;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   cursor: pointer;
 }
 
 .app-fill-clear:hover {
-  background: var(--bg-interactive);
-  color: var(--fg-default);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
-/* Compact clear control in a clipped schema row: keep the ring inside. */
 .app-fill-clear:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: calc(-1 * 2px);
 }
 
 .app-fill-extras {
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-control);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
   padding: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -231,5 +222,5 @@
 
 .app-fill-head-static {
   font-size: var(--app-font-size-sm);
-  color: var(--warning-solid);
+  color: var(--app-status-warn);
 }

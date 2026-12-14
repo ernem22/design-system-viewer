@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { CompareColumn } from "./CompareColumn.tsx";
 import { DiffTable } from "./DiffTable.tsx";
 import { systemCoveragePercent } from "../systems/store.ts";
@@ -14,7 +15,13 @@ import "./compare.css";
  * lib/urlState.ts: useCompareView inits picked/mode/componentId from it and
  * App's sync effect writes them back.
  */
-export function CompareView({ view, loading = false }: { view: CompareViewModel; loading?: boolean }) {
+export const CompareView = memo(function CompareView({
+  view,
+  loading = false,
+}: {
+  view: CompareViewModel;
+  loading?: boolean;
+}) {
   const { mode, cols, active, styleFor } = view;
   const reference = cols[0];
 
@@ -52,17 +59,24 @@ export function CompareView({ view, loading = false }: { view: CompareViewModel;
         <DiffTable cols={cols} />
       ) : active ? (
         <div className="cmp-cols" data-count={cols.length}>
-          {cols.map((s, i) => (
-            <CompareColumn
-              key={s.slug}
-              slug={s.slug}
-              name={s.name}
-              style={styleFor.get(s.slug) ?? {}}
-              pct={systemCoveragePercent(s)}
-              option={active}
-              reference={i === 0}
-            />
-          ))}
+          {cols.map((s, i) => {
+            const tr = s.dna?.traits;
+            const traits = tr
+              ? [tr.surface, tr.corners, tr.navStyle].filter((v): v is string => Boolean(v))
+              : undefined;
+            return (
+              <CompareColumn
+                key={s.slug}
+                slug={s.slug}
+                name={s.name}
+                style={styleFor.get(s.slug) ?? {}}
+                pct={systemCoveragePercent(s)}
+                option={active}
+                reference={i === 0}
+                traits={traits}
+              />
+            );
+          })}
         </div>
       ) : (
         <p className="app-placeholder" style={{ padding: "1.25rem" }}>
@@ -71,4 +85,4 @@ export function CompareView({ view, loading = false }: { view: CompareViewModel;
       )}
     </div>
   );
-}
+});

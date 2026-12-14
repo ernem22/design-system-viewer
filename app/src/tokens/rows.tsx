@@ -488,9 +488,106 @@ export const FontFamilyRow = memo(function FontFamilyRow(props: RendererProps) {
       {...props}
       render={(t) => (
         <div className="tok-typespec" style={{ fontFamily: varOf(t.name) }}>
-          Aa Bb Cc — {t.value}
+          Aa Bb — Design systems
         </div>
       )}
+    />
+  );
+});
+
+/** Mixed geometry group (v2 `semantic-geometry`): radius tokens render 40×40
+    corner specimens; spacing and control-geometry tokens render ruler bars. */
+export const GeometryRow = memo(function GeometryRow(props: RendererProps) {
+  return (
+    <TokenRows
+      {...props}
+      render={(t) =>
+        t.name.startsWith("--radius-") ? (
+          <div className="tok-radiusbox" style={{ borderRadius: varOf(t.name) }} />
+        ) : (
+          <div className="tok-bar" style={{ width: varOf(t.name) }} />
+        )
+      }
+    />
+  );
+});
+
+/** Mixed typography group (v2 `semantic-typography`): each role renders a live
+    specimen applying its own CSS property (`font-family`, `font-size`,
+    `font-weight`, `letter-spacing`, `line-height`, `text-transform`). */
+export const TypographyMixedRow = memo(function TypographyMixedRow(props: RendererProps) {
+  return (
+    <TokenRows
+      {...props}
+      render={(t) => {
+        if (t.name.startsWith("--font-") || t.name === "--label-font") {
+          return (
+            <div className="tok-typespec" style={{ fontFamily: varOf(t.name) }}>
+              Aa Bb — Design systems
+            </div>
+          );
+        }
+        if (t.name.startsWith("--text-")) {
+          return (
+            <div className="tok-typespec" style={{ fontSize: varOf(t.name) }}>
+              Aa Bb — Design systems
+            </div>
+          );
+        }
+        if (t.name.endsWith("-weight")) {
+          return (
+            <div className="tok-typespec" style={{ fontWeight: varOf(t.name) } as CSSProperties}>
+              Aa Bb — weight {t.value}
+            </div>
+          );
+        }
+        if (t.name.endsWith("-tracking")) {
+          return (
+            <div className="tok-typespec" style={{ letterSpacing: varOf(t.name) }}>
+              Aa Bb — tracking {t.value}
+            </div>
+          );
+        }
+        if (t.name.startsWith("--leading-")) {
+          return (
+            <div className="tok-typespec tok-lineheight" style={{ lineHeight: varOf(t.name) }}>
+              Line one<br />
+              Line two — {t.value}
+            </div>
+          );
+        }
+        if (t.name === "--label-transform") {
+          return (
+            <div className="tok-typespec" style={{ textTransform: varOf(t.name) } as CSSProperties}>
+              Section label
+            </div>
+          );
+        }
+        return <span className="tok-num">{t.value}</span>;
+      }}
+    />
+  );
+});
+
+/** Mixed motion group (v2 `semantic-motion`). */
+export const MotionMixedRow = memo(function MotionMixedRow(props: RendererProps) {
+  return (
+    <TokenRows
+      {...props}
+      render={(t) => {
+        if (t.name.startsWith("--duration-")) {
+          return <div className="tok-motionbox" style={{ transitionDuration: varOf(t.name) }} />;
+        }
+        if (t.name.startsWith("--ease-")) {
+          return (
+            <div
+              className="tok-motionbox"
+              style={{ transitionTimingFunction: varOf(t.name), transitionDuration: "420ms" }}
+            />
+          );
+        }
+        return <span className="tok-num">{t.value}</span>;
+      }}
     />
   );
 });

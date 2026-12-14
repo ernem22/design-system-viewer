@@ -16,21 +16,24 @@
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
-  font-size: var(--text-2xl);
+  font-size: var(--app-font-size-base);
   font-weight: 600;
+  color: var(--app-fg);
   margin: 0 0 0.75rem;
 }
 
 .tok-group > h2 span {
-  font-size: var(--app-font-size-sm);
-  font-weight: 400;
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-xs);
+  font-family: var(--app-font-mono);
+  font-weight: 500;
+  color: var(--app-fg-subtle);
 }
 
 .tok-tablewrap {
   overflow-x: auto;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
 }
 
 .tok-raw {
@@ -41,7 +44,7 @@
 
 .tok-raw td {
   padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--app-border-subtle);
   vertical-align: top;
 }
 
@@ -54,34 +57,34 @@
 }
 
 .tok-raw tbody tr[data-token]:hover {
-  background: var(--bg-interactive);
+  background: var(--app-surface-hover);
 }
 
 .tok-raw tbody tr[aria-selected="true"] {
-  background: var(--accent-subtle);
+  background: var(--app-accent-subtle);
 }
 
 .tok-raw td:first-child {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   white-space: nowrap;
 }
 
 .tok-missing {
   margin-top: 0.5rem;
   font-size: var(--app-font-size-sm);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .tok-missing code {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
-  color: var(--warning-text);
+  color: var(--app-status-warn);
   margin-inline-end: 0.5rem;
 }
 
 .tok-empty {
   padding: 2rem;
   text-align: center;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   font-size: var(--app-font-size-sm);
 }

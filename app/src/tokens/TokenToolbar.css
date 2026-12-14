@@ -22,7 +22,7 @@
 .tok-search-ico {
   position: absolute;
   left: 0.75rem;
-  color: var(--fg-muted);
+  color: var(--app-fg-subtle);
   pointer-events: none;
 }
 
@@ -30,26 +30,24 @@
   height: 2rem;
   padding-left: 2rem;
   padding-right: 2rem;
-  border: 1px solid var(--input-border);
-  border-radius: var(--radius-surface);
-  background: var(--input-bg);
-  color: var(--input-fg);
-  font-size: var(--text-sm);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-size: var(--app-font-size-sm);
   min-width: 220px;
 }
 
 .tok-filter::placeholder {
-  color: var(--input-placeholder);
+  color: var(--app-fg-subtle);
 }
 
-/* Only the custom × clears the filter; hide the native search cancel so the
-   two affordances never overlap (same as the rail search in shell.css). */
 .tok-filter::-webkit-search-cancel-button {
   display: none;
 }
 
 .tok-filter:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -58,15 +56,15 @@
   right: 0.5rem;
   border: none;
   background: none;
-  color: var(--fg-muted);
-  font-size: var(--text-lg);
+  color: var(--app-fg-muted);
+  font-size: var(--app-font-size-base);
   cursor: pointer;
   line-height: 1;
   padding: 0 0.25rem;
 }
 
 .tok-filter-clear:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -74,8 +72,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: var(--text-sm);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg-muted);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -85,9 +83,9 @@
   margin: 0;
   width: 1rem;
   height: 1rem;
-  border: 1px solid var(--input-border);
-  border-radius: var(--radius-control);
-  background: var(--input-bg);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 4px;
+  background: var(--app-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,18 +94,18 @@
 }
 
 .tok-check[data-state="checked"] {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
+  background: var(--app-accent);
+  border-color: var(--app-accent);
 }
 
 .tok-check:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .tok-check-indicator {
   display: flex;
-  color: var(--accent-on-solid);
+  color: var(--app-accent-fg);
 }
 
 .tok-actions {
@@ -120,21 +118,21 @@
 .tok-btn {
   height: 2rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
-  color: var(--fg-default);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-sm);
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  /* No double-tap zoom delay on touch: the button fires on the first tap. */
   touch-action: manipulation;
 }
 
 .tok-btn:hover {
-  border-color: var(--border-strong);
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-subtle);
 }
 
 .tok-btn:disabled {
@@ -143,62 +141,57 @@
 }
 
 .tok-btn:disabled:hover {
-  border-color: var(--border-default);
+  border-color: var(--app-border);
+  background: var(--app-surface);
 }
 
 .tok-btn:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .tok-btn[data-state="on"] {
-  background: var(--accent-subtle);
-  border-color: var(--accent-border);
+  background: var(--app-accent-subtle);
+  border-color: var(--app-border-strong);
 }
 
-/* Segmented Gallery/Schema view switch (issue #312): a bordered container
-   holding both labels, so the control reads as a state picker rather than
-   one more action button. It leads .tok-actions with a trailing gap that
-   keeps it visually separate from Add tokens / Export / Delete. The active
-   item carries the same accent-subtle selected treatment as pressed
-   toolbar buttons. Every size resolves from the token layer — no literals. */
 .tok-view-switch {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
   margin-inline-end: 0.5rem;
 }
 
 .tok-view-item {
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
   background: none;
-  color: var(--fg-muted);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-sm);
   font-weight: 500;
   padding: 0.25rem 0.75rem;
   cursor: pointer;
   white-space: nowrap;
-  /* No double-tap zoom delay on touch: the item fires on the first tap. */
   touch-action: manipulation;
 }
 
 .tok-view-item:hover {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .tok-view-item[data-state="on"] {
-  background: var(--accent-subtle);
-  color: var(--fg-default);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .tok-view-item:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -212,13 +205,14 @@
 
 .tok-menu {
   min-width: 200px;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
   padding: 0.25rem;
-  box-shadow: var(--shadow-surface);
+  box-shadow: var(--app-shadow-md);
   z-index: var(--z-modal);
-  /* long previews (missing list, warnings) must scroll, not overflow */
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -228,29 +222,28 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-  color: var(--fg-default);
+  border-radius: var(--app-radius-sm);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg);
   cursor: pointer;
 }
 
 .tok-menu-item code {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--fg-muted);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
 }
 
 .tok-menu-item[data-highlighted] {
-  background: var(--accent-subtle);
+  background: var(--app-surface-hover);
 }
 
 .tok-dialog-overlay {
   position: fixed;
   inset: 0;
-  background: var(--bg-scrim);
+  background: var(--app-scrim);
   z-index: var(--z-overlay);
-  /* Wheel/touch chains must stop at the modal, not scroll the page behind. */
   overscroll-behavior: contain;
 }
 
@@ -260,15 +253,15 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: min(420px, 92vw);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-overlay);
-  background: var(--bg-surface);
-  /* Head / scrolling body / fixed foot. The frame clips (never scrolls), so
-     the title and the actions stay put while only the middle scrolls. */
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
   padding: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  box-shadow: var(--shadow-surface);
+  box-shadow: var(--app-shadow-md);
   z-index: var(--z-modal);
   max-height: 90vh;
   overflow: clip;
@@ -291,12 +284,10 @@
 
 .tok-dialog-title {
   margin: 0 0 0.25rem;
-  font-size: var(--text-base);
+  font-size: var(--app-font-size-base);
   font-weight: 600;
 }
 
-/* The close affordance sits outside the scrolling body, pinned to the
-   frame's top-right corner. */
 .tok-dialog-close {
   position: absolute;
   top: 0.75rem;
@@ -307,28 +298,28 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
   background: none;
-  color: var(--fg-muted);
-  font-size: var(--text-lg);
+  color: var(--app-fg-muted);
+  font-size: var(--app-font-size-base);
   line-height: 1;
   cursor: pointer;
 }
 
 .tok-dialog-close:hover {
-  background: var(--bg-interactive);
-  color: var(--fg-default);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .tok-dialog-close:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .tok-dialog-desc {
   margin: 0 0 1rem;
-  font-size: var(--text-sm);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg-muted);
 }
 
 .tok-dialog-actions {
@@ -337,13 +328,9 @@
   justify-content: flex-end;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  border-top: 1px solid var(--app-border-subtle);
+  background: var(--app-surface);
 }
-
-/* Shared dialog language: wide layout, name/css fields, live preview and
-   row/error helpers. The .tok-dialog + overlay/title/desc/actions primitives
-   above stay the single base; ImportSheet.css owns the sheet's proportions. */
 
 .tok-dialog-wide {
   width: min(560px, 94vw);
@@ -354,64 +341,70 @@
   flex-direction: column;
   gap: 0.25rem;
   margin-bottom: 0.75rem;
-  font-size: var(--text-sm);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg-muted);
 }
 
 .tok-input,
 .tok-textarea {
-  border: 1px solid var(--input-border);
-  border-radius: var(--radius-surface);
-  background: var(--input-bg);
-  color: var(--input-fg);
-  font-size: var(--text-sm);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-size: var(--app-font-size-sm);
   padding: 0.5rem 0.75rem;
   width: 100%;
   box-sizing: border-box;
 }
 
 .tok-textarea {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
   resize: vertical;
 }
 
 .tok-input:focus-visible,
 .tok-textarea:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .tok-dialog-meta {
   margin: 0 0 0.5rem;
-  font-size: var(--text-xs);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
 }
 
 .tok-dialog-error {
   margin: 0 0 0.75rem;
-  font-size: var(--text-sm);
-  color: var(--danger-solid);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-status-err);
 }
 
 .tok-btn-primary {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
-  color: var(--accent-on-solid);
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-fg);
+}
+
+.tok-btn-primary:hover {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  opacity: 0.9;
 }
 
 .tok-dialog-preview {
   margin: 0 0 0.75rem;
-  font-size: var(--text-sm);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg-muted);
 }
 
 .tok-dialog-preview .ok {
-  color: var(--success-text);
+  color: var(--app-status-ok);
 }
 
 .tok-dialog-preview .warn {
-  color: var(--warning-text);
+  color: var(--app-status-warn);
 }
 
 .tok-dialog-preview details {
@@ -424,9 +417,9 @@
 }
 
 .tok-dialog-preview code {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--warning-text);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-status-warn);
   margin-inline-end: 0.5rem;
 }
 
@@ -440,7 +433,7 @@
 .tok-dialog-grp {
   margin-top: 0.5rem;
   font-weight: 500;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .tok-source {
@@ -458,36 +451,37 @@
   align-items: center;
   gap: 0.5rem;
   margin-inline-end: auto;
-  font-size: var(--text-xs);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
 }
 
 .tok-seg {
   display: inline-flex;
   padding: 2px;
   gap: 2px;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
 }
 
 .tok-seg-item {
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
   background: none;
-  color: var(--fg-muted);
-  font-size: var(--text-xs);
+  color: var(--app-fg-muted);
+  font-size: var(--app-font-size-xs);
   padding: 0.25rem 0.5rem;
   cursor: pointer;
 }
 
 .tok-seg-item[data-state="on"] {
-  background: var(--accent-subtle);
-  color: var(--fg-default);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .tok-seg-item:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 

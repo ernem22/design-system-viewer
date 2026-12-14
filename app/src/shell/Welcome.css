@@ -3,13 +3,13 @@
   margin: 10vh auto 0;
   padding: 1.25rem;
   text-align: center;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-welcome h2 {
   margin: 0 0 0.5rem;
   font-size: var(--app-heading-section);
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-welcome p {
@@ -18,7 +18,7 @@
 }
 
 .app-welcome code {
-  font-family: var(--font-mono);
+  font-family: var(--app-font-mono);
 }
 
 .app-welcome-actions {
@@ -34,10 +34,10 @@
   align-items: center;
   gap: 0.25rem;
   padding: 1.25rem 1rem;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-overlay);
-  background: var(--bg-surface);
-  color: var(--fg-muted);
+  border: 1px dashed var(--app-border-strong);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  color: var(--app-fg-muted);
   font: inherit;
   font-size: var(--app-font-size-sm);
   cursor: pointer;
@@ -48,8 +48,8 @@
 }
 
 .app-welcome-card:hover {
-  border-color: var(--accent-solid);
-  color: var(--fg-default);
+  border-color: var(--app-accent);
+  color: var(--app-fg);
 }
 
 .app-welcome-card:not(:disabled):active {
@@ -57,7 +57,7 @@
 }
 
 .app-welcome-card:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -68,15 +68,15 @@
 }
 
 .app-welcome-card b {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-welcome-card svg {
-  color: var(--accent-solid);
+  color: var(--app-accent);
 }
 
 .app-welcome-hint {
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-drop {
@@ -84,16 +84,16 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: color-mix(in srgb, var(--bg-scrim) 60%, transparent);
+  background: var(--app-scrim);
   z-index: var(--z-overlay);
   pointer-events: none;
 }
 
 .app-drop-box {
   padding: 1.5rem 2rem;
-  border: 2px dashed var(--accent-solid);
-  border-radius: var(--radius-overlay);
-  background: var(--bg-surface);
-  color: var(--fg-default);
+  border: 2px dashed var(--app-accent);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  color: var(--app-fg);
   font-weight: 600;
 }

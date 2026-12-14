@@ -265,6 +265,39 @@
   --table-row-hover: var(--bg-interactive);
   --table-border: var(--border-subtle);
   /* Viewer chrome private tokens (--app-*) — never overwritten by systems. */
+  --app-bg: #f6f7f9;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #f1f3f6;
+  --app-surface-hover: #e9ecf1;
+  --app-fg: #111318;
+  --app-fg-muted: #5b616e;
+  --app-fg-subtle: #8b92a0;
+  --app-border: #e2e5ec;
+  --app-border-subtle: #eceff4;
+  --app-border-strong: #c8ceda;
+  --app-accent: #18181b;
+  --app-accent-fg: #ffffff;
+  --app-accent-subtle: #eef0f4;
+  --app-focus: #2563eb;
+  --app-scrim: rgba(15, 23, 42, 0.45);
+  --app-stage-bg: #eff1f5;
+  --app-stage-dot: rgba(17, 19, 24, 0.08);
+  --app-scrollbar: rgba(17, 19, 24, 0.16);
+  --app-scrollbar-hover: rgba(17, 19, 24, 0.34);
+  --app-radius-sm: 6px;
+  --app-radius-md: 8px;
+  --app-radius-lg: 12px;
+  --app-shadow-sm: 0 1px 2px rgba(17, 19, 24, 0.05);
+  --app-shadow-md: 0 6px 20px rgba(17, 19, 24, 0.10);
+  --app-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --app-status-ok: #15803d;
+  --app-status-warn: #b45309;
+  --app-status-warn-bg: #fef3c7;
+  --app-status-warn-border: #fcd34d;
+  --app-status-err: #b91c1c;
+  --app-status-err-bg: #fee2e2;
+  --app-status-err-border: #fca5a5;
   --app-duration-fast: 100ms;
   --app-duration-normal: 200ms;
   --app-motion-distance-sm: 4px;
@@ -286,6 +319,38 @@
   --app-error-button-bg: #1a1d21;
   --app-error-button-text: #ffffff;
   --app-error-focus: #4f46e5;
+}
+
+:root[data-studio="dark"],
+.app-shell[data-studio="dark"] {
+  --app-bg: #0d0e12;
+  --app-surface: #14161c;
+  --app-surface-subtle: #1b1e26;
+  --app-surface-hover: #232732;
+  --app-fg: #f1f3f7;
+  --app-fg-muted: #98a0b0;
+  --app-fg-subtle: #666e80;
+  --app-border: #252934;
+  --app-border-subtle: #1d202a;
+  --app-border-strong: #393f4f;
+  --app-accent: #f1f3f7;
+  --app-accent-fg: #0d0e12;
+  --app-accent-subtle: #20242f;
+  --app-focus: #60a5fa;
+  --app-scrim: rgba(0, 0, 0, 0.65);
+  --app-stage-bg: #090a0d;
+  --app-stage-dot: rgba(255, 255, 255, 0.07);
+  --app-scrollbar: rgba(255, 255, 255, 0.16);
+  --app-scrollbar-hover: rgba(255, 255, 255, 0.34);
+  --app-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --app-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --app-status-ok: #4ade80;
+  --app-status-warn: #fbbf24;
+  --app-status-warn-bg: rgba(251, 191, 36, 0.12);
+  --app-status-warn-border: rgba(251, 191, 36, 0.35);
+  --app-status-err: #f87171;
+  --app-status-err-bg: rgba(248, 113, 113, 0.12);
+  --app-status-err-border: rgba(248, 113, 113, 0.35);
 }
 
 .dark {

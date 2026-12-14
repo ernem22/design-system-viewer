@@ -37,15 +37,15 @@
 }
 
 .tok-yes {
-  color: var(--success-solid);
+  color: var(--app-status-ok);
 }
 
 .tok-no {
-  color: var(--danger-solid);
+  color: var(--app-status-err);
 }
 
 .tok-missing-inline {
-  color: var(--fg-muted);
-  font-size: var(--text-xs);
+  color: var(--app-fg-muted);
+  font-size: var(--app-font-size-xs);
   margin-left: 0.5rem;
 }

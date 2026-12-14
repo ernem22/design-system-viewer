@@ -48,15 +48,15 @@ function remPx(name: string): number {
 
 const HEADINGS: Array<[selector: string, css: string, token: string]> = [
   [".dsv-section-head h2", galleryCss, "--text-2xl"],
-  [".tok-group > h2", tokenGroupCss, "--text-2xl"],
+  [".tok-group > h2", tokenGroupCss, "--app-font-size-base"],
   [".app-welcome h2", welcomeCss, "--app-heading-section"],
   [".app-error-title", errorCss, "--text-2xl"],
   [".dsv-block-head h3", galleryCss, "--text-lg"],
   [".dsv-modal h3", galleryCss, "--text-lg"],
-  [".dsv-drawer-head h3", drawerCss, "--text-lg"],
+  [".dsv-drawer-head h3", drawerCss, "--app-font-size-base"],
   [".dsv-empty h4", galleryCss, "--text-lg"],
-  [".cmp-props-block h3", compareCss, "--text-xs"],
-  [".tok-props-block h3", tokensPropsCss, "--text-xs"],
+  [".cmp-props-block h3", compareCss, "--app-font-size-xs"],
+  [".tok-props-block h3", tokensPropsCss, "--app-font-size-xs"],
   [".dsv-kanban-col h4", screensCss, "--text-xs"],
   [".cmp-col-head", compareCss, "--text-lg"],
 ];

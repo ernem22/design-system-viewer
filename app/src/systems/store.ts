@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { buildSystem, mergeSystem, parseTokens } from "../../../src/core/parse.js";
 import { compileDnaToCss } from "../../../src/core/compiler.js";
 import { categorize } from "../../../src/core/taxonomy.js";
@@ -50,6 +50,7 @@ export interface DesignSystemDna {
   slug?: string;
   name?: string;
   mode?: "light" | "dark";
+  thesis?: { metaphor?: string; [key: string]: unknown };
   traits?: Record<string, string>;
   seeds?: Record<string, unknown>;
   typography?: Record<string, string>;
@@ -254,17 +255,50 @@ export function useSystems() {
     }
   }, []);
 
+  const persistTimerRef = useRef<number | null>(null);
+  useEffect(() => {
+    return () => {
+      if (persistTimerRef.current !== null) {
+        window.clearTimeout(persistTimerRef.current);
+      }
+    };
+  }, []);
+
+  const persistDebounced = useCallback(
+    (list: DesignSystem[], saveNow = false) => {
+      if (persistTimerRef.current !== null) {
+        window.clearTimeout(persistTimerRef.current);
+        persistTimerRef.current = null;
+      }
+      if (saveNow) {
+        persist(list);
+      } else {
+        persistTimerRef.current = window.setTimeout(() => {
+          persistTimerRef.current = null;
+          persist(list);
+        }, 200);
+      }
+    },
+    [persist],
+  );
+
   /** Every mutation rebuilds through buildSystem/mergeSystem (groups +
      coverage + warnings stay derived, never hand-edited) and persists. */
   /** A colliding slug is renamed (`-2`, `-3`…) rather than thrown: importing
       a name that already exists is a normal choice, not an error (issue #125).
       The dialog offers merge/replace instead; this is the rename fallback. */
   const addSystem = useCallback(
-    (name: string, css: string, source?: SourceProvenance): DesignSystem => {
+    (
+      name: string,
+      css: string,
+      source?: SourceProvenance,
+      dna?: DesignSystemDna,
+    ): DesignSystem => {
       const built = buildSystem({ name, css }) as DesignSystem;
       const slug = nextFreeSlug(built.slug, systems.map((s) => s.slug));
       const system: DesignSystem = slug === built.slug ? built : { ...built, slug };
       if (source) system.source = source;
+      if (dna) system.dna = dna;
       const next = [...systems, system];
       setSystems(next);
       persist(next);
@@ -291,7 +325,13 @@ export function useSystems() {
   /** Overwrite an existing system in place — the collision "replace" choice.
       Keeps its slug and createdAt; the tokens are rebuilt from `css`. */
   const replaceSystem = useCallback(
-    (slug: string, name: string, css: string, source?: SourceProvenance): DesignSystem => {
+    (
+      slug: string,
+      name: string,
+      css: string,
+      source?: SourceProvenance,
+      dna?: DesignSystemDna,
+    ): DesignSystem => {
       const existing = systems.find((s) => s.slug === slug);
       if (!existing) throw new Error("system to replace not found");
       const built = buildSystem({ name, css }) as DesignSystem;
@@ -302,6 +342,7 @@ export function useSystems() {
         updatedAt: new Date().toISOString(),
       };
       if (source) system.source = source;
+      if (dna) system.dna = dna;
       const next = systems.map((s) => (s.slug === slug ? system : s));
       setSystems(next);
       persist(next);
@@ -309,6 +350,38 @@ export function useSystems() {
       return system;
     },
     [systems, persist, setActiveSlug],
+  );
+
+  /** Live DNA Studio mutation: compiles `nextDna` immediately into CSS and
+      updates React state at 60fps; localStorage persistence is debounced
+      (200ms) unless `saveNow` is true. */
+  const updateSystemDna = useCallback(
+    (slug: string, nextDna: DesignSystemDna, opts?: { saveNow?: boolean }): void => {
+      const css = compileDnaToCss(nextDna);
+      setSystems((cur) => {
+        let changed = false;
+        const next = cur.map((existing) => {
+          if (existing.slug !== slug) return existing;
+          changed = true;
+          const built = buildSystem({
+            name: existing.name,
+            slug,
+            css,
+            createdAt: existing.createdAt,
+          }) as DesignSystem;
+          const updated: DesignSystem = {
+            ...built,
+            dna: nextDna,
+            updatedAt: new Date().toISOString(),
+          };
+          if (existing.source) updated.source = existing.source;
+          return updated;
+        });
+        if (changed) persistDebounced(next, opts?.saveNow);
+        return changed ? next : cur;
+      });
+    },
+    [persistDebounced],
   );
 
   /** Rename a system in place — the name changes, the slug is unchanged so
@@ -340,7 +413,7 @@ export function useSystems() {
     (slug: string): DesignSystem => {
       const existing = systems.find((s) => s.slug === slug);
       if (!existing) throw new Error("system to duplicate not found");
-      return addSystem(`${existing.name} copy`, existing.css, existing.source);
+      return addSystem(`${existing.name} copy`, existing.css, existing.source, existing.dna);
     },
     [systems, addSystem],
   );
@@ -374,6 +447,7 @@ export function useSystems() {
     addSystem,
     mergeCss,
     replaceSystem,
+    updateSystemDna,
     renameSystem,
     duplicateSystem,
     patchToken,

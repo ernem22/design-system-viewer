@@ -67,15 +67,15 @@ describe("viewer chrome typography (issue #112)", () => {
     }
   });
 
-  it("routes the chrome root and its controls through --font-body", () => {
+  it("routes the chrome root and its controls through studio typography tokens", () => {
     expect(declarationsFor(shellCss, ".app-shell").join("\n")).toMatch(
-      /font-family:\s*var\(--font-body\)/,
+      /font-family:\s*var\(--(app-font-sans|font-body)\)/,
     );
     expect(declarationsFor(shellCss, ".app-tabs button").join("\n")).toMatch(
-      /font-family:\s*var\(--font-body\)/,
+      /font-family:\s*var\(--(app-font-sans|font-body)\)/,
     );
     expect(declarationsFor(toolbarCss, ".tok-btn").join("\n")).toMatch(
-      /font-family:\s*var\(--font-body\)/,
+      /font-family:\s*var\(--(app-font-sans|font-body)\)/,
     );
   });
 
@@ -123,7 +123,7 @@ describe("viewer chrome typography (issue #112)", () => {
   it("gives the rail's Accordion heading a token size, not the UA default", () => {
     const heading = declarationsFor(shellCss, ".app-rail-group > h2").join("\n");
     expect(heading).toMatch(/font-size:\s*var\(--(app-)?font-size-/);
-    expect(heading).toMatch(/font-family:\s*var\(--font-body\)/);
+    expect(heading).toMatch(/font-family:\s*var\(--(app-font-sans|font-body)\)/);
   });
 
   it("keeps the system switcher's token size from a `font: inherit` reset", () => {
@@ -145,7 +145,7 @@ describe("viewer chrome typography (issue #112)", () => {
     const focus = declarationsFor(shellCss, ".app-rail-search input:focus-visible").join(
       "\n",
     );
-    expect(focus).toMatch(/outline:\s*2px solid var\(--border-focus\)/);
+    expect(focus).toMatch(/outline:\s*2px solid var\(--(app-focus|border-focus)\)/);
     expect(focus).not.toMatch(/outline:\s*0\b/);
   });
 });

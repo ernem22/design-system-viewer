@@ -31,7 +31,7 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1.25rem 1.25rem 1rem;
-  border-bottom: var(--border-width) solid var(--border-subtle);
+  border-bottom: 1px solid var(--app-border-subtle);
 }
 
 .app-import-headtext {
@@ -46,13 +46,13 @@
   font-size: var(--app-font-size-base);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-import-sub {
   margin: 0;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-close {
@@ -64,19 +64,19 @@
   width: 1.75rem;
   height: 1.75rem;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
   background: transparent;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   cursor: pointer;
 }
 
 .app-import-close:hover {
-  background: var(--bg-interactive);
-  color: var(--fg-default);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .app-import-close:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -109,7 +109,7 @@
 .app-import-sourcelabel {
   margin-right: 0.25rem;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-sourcebtn {
@@ -118,11 +118,11 @@
   gap: 0.25rem;
   height: 1.5rem;
   padding: 0 0.5rem;
-  border: var(--border-width) solid transparent;
-  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-sm);
   background: transparent;
-  color: var(--fg-muted);
-  font-family: var(--font-body);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
   font-size: var(--app-font-size-xs);
   font-weight: 500;
   cursor: pointer;
@@ -130,18 +130,18 @@
 }
 
 .app-import-sourcebtn:hover {
-  background: var(--bg-interactive);
-  color: var(--fg-default);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .app-import-sourcebtn[aria-expanded="true"] {
-  color: var(--fg-default);
-  background: var(--accent-subtle);
-  border-color: var(--accent-border);
+  color: var(--app-fg);
+  background: var(--app-accent-subtle);
+  border-color: var(--app-border-strong);
 }
 
 .app-import-sourcebtn:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -149,13 +149,13 @@
   flex: 1 1 100%;
   margin: 0;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   overflow-wrap: anywhere;
 }
 
 .app-import-source b {
   font-weight: 500;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-inline {
@@ -164,8 +164,8 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.5rem;
-  border-radius: var(--radius-surface);
-  background: var(--bg-sunken);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
 }
 
 .app-import-inline .tok-input {
@@ -186,22 +186,22 @@
   min-height: 7rem;
   max-height: 16rem;
   padding: 0.75rem;
-  border: var(--border-width) solid var(--input-border);
-  border-radius: var(--radius-surface);
-  background: var(--input-bg);
-  color: var(--input-fg);
-  font-family: var(--font-mono);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
-  line-height: var(--leading-normal);
+  line-height: 1.5;
   resize: vertical;
 }
 
 .app-import-textarea::placeholder {
-  color: var(--input-placeholder);
+  color: var(--app-fg-subtle);
 }
 
 .app-import-textarea:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -212,14 +212,12 @@
   gap: 0.5rem;
 }
 
-/* Live summary strip: a quiet, contained read of what the buffer will do.
-   CssPreview owns the wording; this file only frames it as one secondary row. */
 .app-import-editor .tok-dialog-preview {
   margin: 0;
   padding: 0.75rem;
-  border: var(--border-width) solid var(--border-subtle);
-  border-radius: var(--radius-surface);
-  background: var(--bg-sunken);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
   font-size: var(--app-font-size-xs);
 }
 
@@ -231,39 +229,36 @@
   font-size: var(--app-font-size-xs);
 }
 
-/* Empty state: one calm hint and a single first-token example, not a big
-   blank panel. It names the shape of a valid line without teaching a tutorial. */
 .app-import-empty {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 0.5rem;
   padding: 0.75rem;
-  border: var(--border-width) dashed var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px dashed var(--app-border-strong);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
 }
 
 .app-import-emptyhint {
   margin: 0;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-emptyexample {
   padding: 0.125rem 0.5rem;
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  color: var(--fg-muted);
-  font-family: var(--font-mono);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-mono);
   font-size: var(--app-font-size-xs);
 }
 
-/* ── Secondary schema disclosure ───────────────────────────────────────── */
 .app-import-schema {
-  border: var(--border-width) solid var(--border-subtle);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
 }
 
 .app-import-schemasummary {
@@ -273,7 +268,7 @@
   padding: 0.75rem 1rem;
   font-size: var(--app-font-size-sm);
   font-weight: 500;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   cursor: pointer;
   list-style: none;
 }
@@ -293,19 +288,18 @@
 }
 
 .app-import-schemasummary:hover {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-import-schemasummary:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
-  border-radius: var(--radius-surface);
+  border-radius: var(--app-radius-sm);
 }
 
-/* Disclosure chevron: one icon for both disclosures, rotated when open. */
 .app-import-disclosureicon {
   flex: none;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   transition: transform var(--app-duration-fast) var(--app-ease-out);
 }
 
@@ -314,22 +308,18 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   transform: rotate(90deg);
 }
 
-/* The fill surface can be 432 rows; it scrolls inside itself so opening it
-   never takes over the sheet. The sticky group heads in SchemaFill.css then
-   stay put within this scroller. */
 .app-import-schemabody {
   padding: 0.5rem 1rem 1rem;
-  border-top: var(--border-width) solid var(--border-subtle);
+  border-top: 1px solid var(--app-border-subtle);
   min-width: 0;
   max-height: 18rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-/* ── Identity / target (new-system mode only) ───────────────────────────── */
 .app-import-identity {
   padding-top: 1rem;
-  border-top: var(--border-width) solid var(--border-subtle);
+  border-top: 1px solid var(--app-border-subtle);
 }
 
 .app-import-identityrow {
@@ -344,17 +334,17 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem;
-  border: var(--border-width) solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
 }
 
 .app-import-modebtn {
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
   background: none;
-  color: var(--fg-muted);
-  font-family: var(--font-body);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
   font-size: var(--app-font-size-xs);
   font-weight: 500;
   padding: 0.25rem 0.75rem;
@@ -363,16 +353,17 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
 }
 
 .app-import-modebtn:hover {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-import-modebtn[aria-checked="true"] {
-  background: var(--accent-subtle);
-  color: var(--fg-default);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .app-import-modebtn:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
@@ -386,14 +377,13 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   min-width: 0;
 }
 
-/* ── Footer: one primary, a review disclosure, inline collision/error ───── */
 .app-import-sheet-foot {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem 1rem;
-  border-top: var(--border-width) solid var(--border-subtle);
-  background: var(--bg-surface);
+  border-top: 1px solid var(--app-border-subtle);
+  background: var(--app-surface);
 }
 
 .app-import-reviewsummary {
@@ -401,7 +391,7 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   align-items: center;
   gap: 0.5rem;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   cursor: pointer;
   list-style: none;
 }
@@ -411,20 +401,19 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
 }
 
 .app-import-reviewsummary:hover {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-import-reviewsummary:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
-  border-radius: var(--radius-control);
+  border-radius: var(--app-radius-sm);
 }
 
-/* "compares to <target>" sets the frame; the counts below are the diff. */
 .app-import-compare {
   margin: 0;
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   overflow-wrap: anywhere;
 }
 
@@ -435,15 +424,13 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   gap: 0.25rem 0.75rem;
   margin: 0.25rem 0 0;
   font-size: var(--app-font-size-sm);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-reviewbody {
   padding-top: 0.25rem;
 }
 
-/* Added / overridden / removed are the meaningful rows and take colour;
-   unchanged stays muted at every count so the eye lands on what changes. */
 .app-import-diffstat {
   white-space: nowrap;
 }
@@ -451,22 +438,22 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
 .app-import-diffstat b {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-diffstat.is-added,
 .app-import-diffstat.is-added b {
-  color: var(--accent-text);
+  color: var(--app-status-ok);
 }
 
 .app-import-diffstat.is-overridden,
 .app-import-diffstat.is-overridden b {
-  color: var(--warning-text);
+  color: var(--app-status-warn);
 }
 
 .app-import-diffstat.is-removed,
 .app-import-diffstat.is-removed b {
-  color: var(--danger-text);
+  color: var(--app-status-err);
 }
 
 .app-import-collision {
@@ -475,22 +462,22 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   flex-wrap: wrap;
   gap: 0.5rem;
   font-size: var(--app-font-size-sm);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-collision b {
-  color: var(--fg-default);
+  color: var(--app-fg);
 }
 
 .app-import-collision code {
-  font-family: var(--font-mono);
-  color: var(--fg-default);
+  font-family: var(--app-font-mono);
+  color: var(--app-fg);
 }
 
 .app-import-error {
   margin: 0;
   font-size: var(--app-font-size-sm);
-  color: var(--danger-text);
+  color: var(--app-status-err);
   overflow-wrap: anywhere;
 }
 
@@ -503,13 +490,13 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
 
 .app-import-targetnote {
   font-size: var(--app-font-size-xs);
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   overflow-wrap: anywhere;
 }
 
 .app-import-targetnote b {
   font-weight: 500;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .app-import-actions {

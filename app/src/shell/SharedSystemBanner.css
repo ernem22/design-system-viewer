@@ -10,10 +10,10 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: var(--bg-surface);
-  border-bottom: var(--border-width) solid var(--border-subtle);
-  color: var(--fg-default);
-  font-family: var(--font-body);
+  background: var(--app-surface);
+  border-bottom: 1px solid var(--app-border);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
   font-size: var(--app-font-size-sm);
 }
 
@@ -41,19 +41,19 @@
 
 .app-shared-banner-btn {
   padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-surface);
+  border-radius: var(--app-radius-sm);
   background: none;
-  border: var(--border-width) solid transparent;
-  color: var(--fg-muted);
-  font-family: var(--font-body);
+  border: 1px solid transparent;
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
   font-size: var(--app-font-size-sm);
   cursor: pointer;
   transition: transform var(--app-duration-fast) var(--app-ease-out);
 }
 
 .app-shared-banner-btn:hover {
-  background: var(--bg-interactive);
-  color: var(--fg-default);
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
 }
 
 .app-shared-banner-btn:active:not(:disabled) {
@@ -61,35 +61,36 @@
 }
 
 .app-shared-banner-btn:focus-visible {
-  outline: 2px solid var(--border-focus);
+  outline: 2px solid var(--app-focus);
   outline-offset: 2px;
 }
 
 .app-shared-banner-btn--primary {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
-  color: var(--accent-on-solid);
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-fg);
 }
 
 .app-shared-banner-btn--primary:hover {
-  background: var(--accent-solid-hover);
-  border-color: var(--accent-solid-hover);
-  color: var(--accent-on-solid);
+  opacity: 0.9;
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-fg);
 }
 
 .app-shared-banner-btn--primary:active:not(:disabled) {
-  background: var(--accent-solid-hover);
-  border-color: var(--accent-solid-hover);
+  background: var(--app-accent);
+  border-color: var(--app-accent);
 }
 
 .app-shared-banner-btn--secondary {
-  background: var(--bg-surface);
-  border-color: var(--border-default);
-  color: var(--fg-default);
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-fg);
 }
 
 .app-shared-banner-btn--secondary:hover {
-  background: var(--bg-interactive);
+  background: var(--app-surface-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

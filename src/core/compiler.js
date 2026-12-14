@@ -923,6 +923,19 @@ function buildModeTokens(dna, isDark) {
 }
 
 /**
+ * Compile a `dsv-dna-v2` JSON object directly into a raw token map without
+ * CSS string serialization, dark diffing, regex parsing, or linting (<0.2ms).
+ * Used by the 60fps Studio live preview path.
+ * @param {Record<string, any>} dna
+ * @param {boolean | null} [isDarkOverride=null]
+ * @returns {Record<string, string>}
+ */
+export function compileDnaTokens(dna, isDarkOverride = null) {
+  const isDark = typeof isDarkOverride === "boolean" ? isDarkOverride : dna?.mode === "dark";
+  return buildModeTokens(dna ?? {}, isDark);
+}
+
+/**
  * Compile a `dsv-dna-v2` JSON object into a complete v2 CSS stylesheet.
  * Primary `mode` is emitted in `:root`; for light-first systems, `.dark` holds
  * only the differing dark-mode overrides.
@@ -962,15 +975,121 @@ export function isDarkTokenMap(tokenMap) {
 }
 
 /**
+ * Extract a seed `dsv-dna-v2` object from any existing DesignSystem (even raw CSS).
+ * Lets the live DNA Studio initialize from imported CSS systems with one click.
+ * @param {Record<string, any>} system
+ * @returns {Record<string, any>}
+ */
+export function extractSeedDnaFromSystem(system) {
+  if (system?.dna && typeof system.dna === "object") {
+    return {
+      format: "dsv-dna-v2",
+      slug: system.dna.slug ?? system.slug ?? "custom-system",
+      name: system.dna.name ?? system.name ?? "Custom System",
+      mode: system.dna.mode === "dark" ? "dark" : "light",
+      traits: { ...DEFAULTS.traits, ...(system.dna.traits ?? {}) },
+      seeds: {
+        neutral: { ...DEFAULTS.seeds.neutral, ...(system.dna.seeds?.neutral ?? {}) },
+        accent: system.dna.seeds?.accent ?? DEFAULTS.seeds.accent,
+        info: system.dna.seeds?.info ?? DEFAULTS.seeds.info,
+        success: system.dna.seeds?.success ?? DEFAULTS.seeds.success,
+        warning: system.dna.seeds?.warning ?? DEFAULTS.seeds.warning,
+        danger: resolveDangerSeed(
+          system.dna.seeds?.accent ?? DEFAULTS.seeds.accent,
+          system.dna.seeds?.danger,
+        ),
+      },
+      typography: { ...DEFAULTS.typography, ...(system.dna.typography ?? {}) },
+      ...(system.dna.overrides ? { overrides: system.dna.overrides } : {}),
+    };
+  }
+
+  const rawMap = new Map();
+  for (const g of system?.groups ?? []) {
+    for (const tok of g.tokens ?? []) rawMap.set(tok.name, tok.value);
+  }
+  const resolved = resolveTokenMap(rawMap);
+  const dark = isDarkTokenMap(resolved);
+
+  const pickHex = (keys, fallback) => {
+    for (const k of keys) {
+      const v = resolved.get(k);
+      if (v && parseHex(v)) return v.trim();
+    }
+    return fallback;
+  };
+
+  const bgHex = pickHex(["--bg-canvas", "--raw-neutral-1", "--bg-surface"], dark ? "#14161c" : "#f6f7f9");
+  const bgOklch = hexToOklch(bgHex);
+  const accentHex = pickHex(["--accent-solid", "--raw-accent-9"], DEFAULTS.seeds.accent);
+  const dangerHex = pickHex(["--danger-solid", "--raw-danger-solid"], resolveDangerSeed(accentHex));
+  const infoHex = pickHex(["--info-solid", "--raw-info-solid"], DEFAULTS.seeds.info);
+  const successHex = pickHex(["--success-solid", "--raw-success-solid"], DEFAULTS.seeds.success);
+  const warningHex = pickHex(["--warning-solid", "--raw-warning-solid"], DEFAULTS.seeds.warning);
+
+  const shadowSurface = (resolved.get("--shadow-surface") ?? "").toLowerCase();
+  const backdropSurface = (resolved.get("--backdrop-surface") ?? "").toLowerCase();
+  let surface = DEFAULTS.traits.surface;
+  if (backdropSurface.includes("blur(")) surface = "glass";
+  else if (/\d+px\s+\d+px\s+0px/.test(shadowSurface)) surface = "hard-offset";
+  else if (shadowSurface && shadowSurface !== "none") surface = "soft-elevated";
+  else if (shadowSurface === "none") surface = "hairline";
+
+  const radiusControl = (resolved.get("--radius-control") ?? "").trim();
+  let corners = DEFAULTS.traits.corners;
+  if (radiusControl === "0px" || radiusControl === "2px") corners = "sharp";
+  else if (radiusControl === "9999px") corners = "pill";
+  else if (radiusControl === "8px" || radiusControl === "12px") corners = "rounded";
+
+  const headingFont = resolved.get("--font-heading") ?? DEFAULTS.typography.heading;
+  const bodyFont = resolved.get("--font-body") ?? DEFAULTS.typography.body;
+  const monoFont = resolved.get("--font-mono") ?? DEFAULTS.typography.mono;
+
+  return {
+    format: "dsv-dna-v2",
+    slug: system?.slug ?? "custom-system",
+    name: system?.name ?? "Custom System",
+    mode: dark ? "dark" : "light",
+    traits: {
+      ...DEFAULTS.traits,
+      surface,
+      corners,
+    },
+    seeds: {
+      neutral: {
+        hue: Math.round(bgOklch.H),
+        chroma: Number(clamp(bgOklch.C, 0, 0.025).toFixed(3)),
+      },
+      accent: accentHex,
+      danger: dangerHex,
+      info: infoHex,
+      success: successHex,
+      warning: warningHex,
+    },
+    typography: {
+      heading: headingFont,
+      body: bodyFont,
+      mono: monoFont,
+    },
+  };
+}
+
+/**
  * Return the copyable AI prompt that instructs any LLM to output a `dsv-dna-v2` JSON.
  * @returns {string}
  */
 export function buildAiPrompt() {
-  return `Generate a design system in the \`dsv-dna-v2\` JSON format (NOT raw CSS).
+  return `Generate a distinctive, opinionated design system in the \`dsv-dna-v2\` JSON format (NOT raw CSS).
 Return ONLY a single valid JSON object matching this exact contract:
 
 {
   "format": "dsv-dna-v2",
+  "thesis": {
+    "metaphor": "Concrete physical/editorial/industrial reference (e.g. Braun Dieter Rams instrument, Risograph zine, Swiss architectural monograph)",
+    "surface": "Why this surface material and border contrast belong to the metaphor",
+    "palette": "Why this neutral temperature and accent color belong together",
+    "type": "Why this 3-role typography pairing creates hierarchy"
+  },
   "slug": "kebab-case-slug",
   "name": "Human Readable Name",
   "mode": "light" | "dark",
@@ -995,13 +1114,24 @@ Return ONLY a single valid JSON object matching this exact contract:
     "heading": "'Font Name', fallback, serif|sans-serif",
     "body": "'Font Name', -apple-system, BlinkMacSystemFont, sans-serif",
     "mono": "'Mono Font', ui-monospace, monospace"
+  },
+  "overrides": {
+    "light": { "--token-name": "surgical-value" },
+    "dark": { "--token-name": "surgical-value" }
   }
 }
 
-Rules:
-1. Pick a clear visual thesis (surface, contrast, corners, typography). Avoid generic purple/cyan gradient SaaS clichés.
-2. Typography has exactly 3 roles: heading, body, mono. Do not invent a 4th display font.
-3. Keep \`seeds.neutral.chroma\` subtle (0.004–0.022): warm paper hues (~40–90°), cool slate/zinc (~215–255°).
-4. Keep \`seeds.accent\` and \`seeds.danger\` distinct (at least 22° apart in OKLCH hue; e.g. if accent is vermilion/red, use cool crimson #B4183A for danger).
-5. Return ONLY the JSON block so it can be pasted directly into Design System Viewer.`;
+Strict Aesthetic & Technical Rules:
+1. NO "statistical average SaaS": Never produce generic startup blue/purple glassmorphism or safe neutral-gray defaults. Commit to a bold, coherent \`thesis\` first.
+2. BANNED 12 Tailwind cliché hexes (NEVER use these exact values): #6366F1, #8B5CF6, #A855F7, #3B82F6, #06B6D4, #10B981, #F59E0B, #EF4444, #EC4899, #14B8A6, #0EA5E9, #22C55E. Craft bespoke OKLCH-informed hex seeds instead.
+3. Typography has exactly 3 roles: heading, body, mono. Use real Google Fonts or crisp system stacks. Do not invent a 4th font role.
+4. Keep \`seeds.neutral.chroma\` subtle (0.004–0.022): warm paper/stone (~35–85°), botanical/sage (~95–145°), cool slate/steel (~215–255°).
+5. Keep \`seeds.accent\` and \`seeds.danger\` at least 22° apart in OKLCH hue so primary CTAs never visually collide with destructive actions.
+6. Use 1–4 surgical \`overrides\` (optional) for signature details (e.g. a crisp \`--card-border\`, custom \`--heading-tracking\`, or distinctive \`--bg-canvas\`), not 50 redundant overrides.
+
+Self-Check Gate (verify before responding):
+- Does \`thesis\` clearly justify the traits, seeds, and typography?
+- Are all hex seeds free of the 12 banned Tailwind hexes?
+- Is Accent vs Danger hue separation >= 22°?
+- Is the output ONLY a single valid JSON object (no markdown commentary outside JSON)?`;
 }

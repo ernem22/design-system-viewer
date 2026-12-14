@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { DesignSystem } from "../systems/store.ts";
 import { ContrastSection } from "./ContrastSection.tsx";
 import { SchemaView } from "./SchemaView.tsx";
@@ -12,14 +13,16 @@ import "./TokensView.css";
  * token row selects it for the right-rail inspector — the only editor; rows
  * never copy or edit in place.
  */
-export function TokensView({
+export const TokensView = memo(function TokensView({
   system,
   view,
   onAddTokens,
+  active = true,
 }: {
   system: DesignSystem;
   view: TokensViewModel;
   onAddTokens: () => void;
+  active?: boolean;
 }) {
   const {
     warnings,
@@ -88,9 +91,9 @@ export function TokensView({
               appendContrast only ran filter-less (and never in schema mode,
               which this branch already excludes). It reads the resolved
               value map. */}
-          {!searching && <ContrastSection values={view.valueMap} />}
+          {!searching && <ContrastSection values={view.valueMap} enabled={active} />}
         </div>
       )}
     </div>
   );
-}
+});

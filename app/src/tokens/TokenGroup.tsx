@@ -7,8 +7,10 @@ import {
   EasingRow,
   FontFamilyRow,
   FontWeightRow,
+  GeometryRow,
   LetterSpacingRow,
   LineHeightRow,
+  MotionMixedRow,
   MotionRow,
   NumberRow,
   OpacityRow,
@@ -16,6 +18,7 @@ import {
   RawRows,
   ShadowRow,
   TypeRow,
+  TypographyMixedRow,
   type RowCallbacks,
 } from "./rows.tsx";
 import { groupAnchor, type VisibleGroup } from "./useTokensView.ts";
@@ -66,12 +69,16 @@ function GroupBody({
   // Scales (3+ numeric steps sharing a prefix) read as one continuous ramp;
   // every other color group keeps the swatch grid (issue #308).
   if (kind === "color" || id === "gradient") return <ColorGroup tokens={tokens} {...cb} />;
+  if (id === "semantic-typography") return <TypographyMixedRow tokens={tokens} {...cb} />;
+  if (id === "semantic-geometry") return <GeometryRow tokens={tokens} {...cb} />;
+  if (id === "semantic-motion") return <MotionMixedRow tokens={tokens} {...cb} />;
   if (id === "font-size" || id === "font-display") return <TypeRow tokens={tokens} {...cb} />;
-  if (id === "font-family") return <FontFamilyRow tokens={tokens} {...cb} />;
+  if (id === "raw-font" || id === "font-family") return <FontFamilyRow tokens={tokens} {...cb} />;
   if (id === "font-weight") return <FontWeightRow tokens={tokens} {...cb} />;
   if (id === "line-height") return <LineHeightRow tokens={tokens} {...cb} />;
   if (id === "letter-spacing") return <LetterSpacingRow tokens={tokens} {...cb} />;
   if (
+    id === "raw-space" ||
     id === "spacing" ||
     id === "size" ||
     id === "blur" ||
@@ -82,12 +89,12 @@ function GroupBody({
     id === "motion-distance"
   )
     return <BarRow tokens={tokens} {...cb} />;
-  if (id === "radius") return <RadiusRow tokens={tokens} {...cb} />;
+  if (id === "raw-radius" || id === "radius") return <RadiusRow tokens={tokens} {...cb} />;
   if (kind === "shadow") return <ShadowRow tokens={tokens} {...cb} />;
   if (id === "duration") return <MotionRow tokens={tokens} {...cb} />;
   if (id === "easing") return <EasingRow tokens={tokens} {...cb} />;
   if (id === "opacity") return <OpacityRow tokens={tokens} {...cb} />;
-  if (id === "z-index") return <NumberRow tokens={tokens} {...cb} />;
+  if (id === "semantic-z" || id === "z-index") return <NumberRow tokens={tokens} {...cb} />;
   if (id === "breakpoint") return <BreakpointRow tokens={tokens} {...cb} />;
   return <RawRows tokens={tokens} {...cb} />;
 }

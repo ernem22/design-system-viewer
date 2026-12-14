@@ -28,6 +28,27 @@ h1, h2, h3, h4, h5, h6, dl, dd, pre { margin: 0; }
 .dsv-switch, .dsv-check, .dsv-radio { padding: 0; }
 .dsv-switch { border: none; }
 
+/* ── Preview Stage Canvas: inspected system lives on an artboard above the
+   neutral dotted studio desk (--app-stage-bg). ── */
+.dsv-stage-canvas {
+  background: var(--bg-canvas);
+  color: var(--fg-default);
+  font-family: var(--font-body);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-sm);
+  max-width: 1120px;
+  margin: 20px auto;
+  padding: 32px;
+}
+
+@media (max-width: 600px) {
+  .dsv-stage-canvas {
+    margin: 0;
+    padding: 16px;
+  }
+}
+
 /* ── section / demo scaffolding ── */
 /* scroll-margin-top must clear the sticky topbar (--app-topbar-height, set
    on .app-shell in shell.css) or an anchor-scrolled heading lands partly

@@ -1,19 +1,21 @@
-/* Tokens right rail: coverage summary + token inspector + warnings. */
+/* Tokens right rail: coverage summary + metric strip + hero token inspector. */
 
 .tok-props {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 1rem;
+  gap: 1rem;
+  padding: 0.875rem;
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
 }
 
 .tok-props-block h3 {
   margin: 0 0 0.5rem;
-  font-size: var(--text-xs);
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: var(--label-tracking);
-  color: var(--fg-muted);
+  letter-spacing: 0.05em;
+  color: var(--app-fg-subtle);
 }
 
 .tok-cov {
@@ -37,7 +39,7 @@
 
 .tok-rr-track {
   fill: none;
-  stroke: var(--border-default);
+  stroke: var(--app-border);
   stroke-width: 3;
 }
 
@@ -48,15 +50,15 @@
 }
 
 .tok-cov-ok .tok-rr-val {
-  stroke: var(--success-solid);
+  stroke: var(--app-status-ok);
 }
 
 .tok-cov-warn .tok-rr-val {
-  stroke: var(--warning-solid);
+  stroke: var(--app-status-warn);
 }
 
 .tok-cov-bad .tok-rr-val {
-  stroke: var(--danger-solid);
+  stroke: var(--app-status-err);
 }
 
 .tok-cov-ring b {
@@ -66,63 +68,337 @@
   align-items: baseline;
   justify-content: center;
   padding-top: 12px;
-  font-size: var(--text-sm);
-  /* Coverage % must not jitter as the digits change. */
+  font-size: var(--app-font-size-sm);
   font-variant-numeric: tabular-nums;
+  color: var(--app-fg);
 }
 
-/* Three digits ("100%") at the base size run into the stroke on both sides;
-   drop just that case to the next token step down. The ring stays 44px. */
 .tok-cov-ring.tok-cov-3dig b {
-  font-size: var(--text-xs);
+  font-size: var(--app-font-size-xs);
 }
 
 .tok-cov-ring b i {
   font-style: normal;
   font-size: 9px;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .tok-cov-text {
-  font-size: var(--text-xs);
+  font-size: var(--app-font-size-xs);
   line-height: 1.5;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
 }
 
 .tok-miss {
-  color: var(--warning-solid);
+  color: var(--app-status-warn);
 }
 
 .tok-extra {
-  color: var(--accent-text);
+  color: var(--app-focus);
 }
 
 .tok-zero {
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
   font-weight: 400;
 }
 
+/* Compact 3-card Metric Strip */
+.tok-health {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.tok-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tok-metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+.tok-metric-btn,
+.tok-metric-static {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.tok-metric-btn {
+  cursor: pointer;
+}
+
+.tok-metric-card:has(.tok-metric-btn):hover {
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-hover);
+}
+
+.tok-metric-btn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.tok-metric-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-fg-subtle);
+}
+
+.tok-metric-val {
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-fg);
+}
+
+.tok-metric-ok {
+  color: var(--app-status-ok);
+}
+
+.tok-metric-warn {
+  color: var(--app-status-warn);
+}
+
+.tok-metric-bad {
+  color: var(--app-status-err);
+}
+
+.tok-health-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+}
+
+.tok-health-details .tok-health-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--app-font-size-xs);
+}
+
+.tok-health-label {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--app-fg-subtle);
+}
+
+.tok-health-value {
+  color: var(--app-fg-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Hero Visual Preview Card */
 .tok-inspector {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-start;
+  gap: 0.625rem;
+  align-items: stretch;
+}
+
+.tok-hero-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-subtle);
+}
+
+.tok-hero-center {
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+}
+
+.tok-hero-swatch {
+  position: relative;
+  height: 56px;
+  width: 100%;
+  border-radius: var(--app-radius-sm);
+  overflow: clip;
+  border: 1px solid var(--app-border-strong);
+  background-color: var(--app-surface);
+  background-image: repeating-conic-gradient(
+    var(--app-border) 0% 25%,
+    var(--app-surface) 0% 50%
+  );
+  background-size: 10px 10px;
+}
+
+.tok-hero-swatch-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.tok-hero-swatch-val {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-fg);
+  font-family: var(--app-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.tok-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tok-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tok-hero-badge.is-pass {
+  color: var(--app-status-ok);
+}
+
+.tok-hero-radius-box {
+  width: 44px;
+  height: 44px;
+  background: var(--app-accent-subtle);
+  border: 1.5px solid var(--app-accent);
+}
+
+.tok-hero-shadow-card {
+  width: 64px;
+  height: 40px;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-subtle);
+}
+
+.tok-hero-type {
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--app-fg);
+  font-weight: 600;
+}
+
+.tok-hero-length {
+  gap: 4px;
+}
+
+.tok-hero-bar-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  overflow: clip;
+}
+
+.tok-hero-bar {
+  height: 100%;
+  max-width: 100%;
+  background: var(--app-accent);
+}
+
+.tok-hero-bar-label {
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  color: var(--app-fg-muted);
+}
+
+/* Clean 2-column Spec List */
+.tok-spec-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  row-gap: 6px;
+  column-gap: 8px;
+  align-items: baseline;
+  font-size: var(--app-font-size-xs);
+}
+
+.tok-spec-grid dt {
+  font-size: 11px;
+  color: var(--app-fg-subtle);
+  font-weight: 500;
+}
+
+.tok-spec-grid dd {
+  margin: 0;
+  min-width: 0;
+  word-break: break-word;
 }
 
 .tok-inspector-name,
 .tok-inspector-value {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
   word-break: break-all;
 }
 
 .tok-inspector-value {
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
+}
+
+.tok-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.tok-tier-badge--semantic {
+  background: var(--app-accent-subtle);
+  border-color: var(--app-border-strong);
 }
 
 .tok-inspector-meta {
-  font-size: var(--text-xs);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
 }
 
 .tok-inspector-actions {
@@ -131,10 +407,21 @@
   gap: 0.5rem;
 }
 
+.tok-inspector-actions--split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tok-inspector-actions--split .tok-btn {
+  width: 100%;
+  justify-content: center;
+}
+
 .tok-props-empty {
   margin: 0;
-  font-size: var(--text-sm);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg-muted);
 }
 
 .tok-warn-list {
@@ -147,59 +434,18 @@
 }
 
 .tok-warn-list code {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--warning-solid);
-}
-
-/* Health summary: compact rows answering the system-level questions
-   (accessible? which fonts? how big?) until a token is picked. Once the
-   inspector shows, Health folds into a collapsed details under it so the
-   inspector keeps the top of the panel. */
-.tok-health {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.tok-health-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: var(--text-xs);
-}
-
-.tok-health-label {
-  flex: none;
-  color: var(--fg-muted);
-}
-
-.tok-health-value {
-  color: var(--fg-muted);
-  text-align: right;
-}
-
-.tok-health-link {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: var(--accent-text);
-  cursor: pointer;
-  text-align: right;
-}
-
-.tok-health-link:hover {
-  text-decoration: underline;
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-status-warn);
 }
 
 .tok-health-fold {
-  font-size: var(--text-xs);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
 }
 
 .tok-health-fold summary {
   cursor: pointer;
-  color: var(--fg-muted);
+  color: var(--app-fg-muted);
+  margin-bottom: 6px;
 }

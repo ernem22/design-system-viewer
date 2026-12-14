@@ -5,6 +5,7 @@ import {
   angularDistance,
   buildAiPrompt,
   compileDnaToCss,
+  compileDnaTokens,
   contrastRatio,
   hexToOklch,
   isDarkTokenMap,
@@ -120,4 +121,28 @@ test("buildAiPrompt returns dsv-dna-v2 contract instructions", () => {
   assert.ok(p.includes("dsv-dna-v2"));
   assert.ok(p.includes("hard-offset"));
   assert.ok(p.includes("ctaStrategy"));
+});
+
+test("compileDnaTokens returns raw token map matching compileDnaToCss and respects isDarkOverride", () => {
+  const dna = {
+    format: "dsv-dna-v2",
+    slug: "fast-preview",
+    name: "Fast Preview",
+    mode: "light",
+    traits: { surface: "glass", ctaStrategy: "ink", navStyle: "inverse", corners: "pill" },
+    seeds: { neutral: { hue: 210, chroma: 0.012 }, accent: "#D9381E" },
+  };
+  const lightTokens = compileDnaTokens(dna, null);
+  const darkTokens = compileDnaTokens(dna, true);
+  assert.equal(typeof lightTokens, "object");
+  assert.equal(computeCoverage(Object.keys(lightTokens)).pct, 100);
+  assert.equal(isDarkTokenMap(lightTokens), false);
+  assert.equal(isDarkTokenMap(darkTokens), true);
+  assert.equal(lightTokens["--backdrop-surface"], "blur(14px) saturate(140%)");
+  assert.equal(lightTokens["--card-backdrop"], "var(--backdrop-surface)");
+  assert.notEqual(lightTokens["--raw-neutral-1"], darkTokens["--raw-neutral-1"]);
+
+  // Explicit false override on a dark-first DNA forces light tokens
+  const darkFirstLightOverride = compileDnaTokens({ ...dna, mode: "dark" }, false);
+  assert.equal(isDarkTokenMap(darkFirstLightOverride), false);
 });

@@ -1,0 +1,644 @@
+/* Live Studio Board — chrome frame uses --app-* tokens; specimen internals
+   use the inspected system's real v2 tokens (bare var(--token), zero fallbacks). */
+
+.stu-board-sticky-wrap {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  margin-bottom: -36px;
+}
+
+.stu-board-jump-pill {
+  appearance: none;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 9999px;
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  box-shadow: var(--app-shadow-md);
+  cursor: pointer;
+}
+
+.stu-board-jump-pill:hover {
+  background: var(--app-surface-hover);
+}
+
+.stu-board-jump-pill:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.stu-board-jump-sep {
+  color: var(--app-fg-subtle);
+}
+
+.stu-board-jump-cta {
+  color: var(--app-focus);
+}
+
+.stu-board {
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+  overflow: clip;
+}
+
+.stu-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--app-border-subtle);
+  background: var(--app-surface-subtle);
+  font-family: var(--app-font-sans);
+}
+
+.stu-board[data-collapsed="true"] .stu-board-head {
+  border-bottom: none;
+}
+
+.stu-board-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.stu-board-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--app-status-ok);
+  flex: none;
+}
+
+.stu-board-title {
+  margin: 0;
+  font-size: var(--app-font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--app-fg);
+}
+
+.stu-board-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stu-board-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-size: 11px;
+  max-width: 340px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.stu-board-diff-pill strong {
+  font-weight: 600;
+  flex: none;
+}
+
+.stu-board-diff-pill code {
+  font-family: var(--app-font-mono);
+  font-size: 10.5px;
+  color: var(--app-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stu-board-toggle {
+  appearance: none;
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stu-board-toggle:hover {
+  border-color: var(--app-border-strong);
+  color: var(--app-fg);
+  background: var(--app-surface-hover);
+}
+
+.stu-board-toggle:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+}
+
+/* Specimen canvas — uses inspected system canvas & typography */
+.stu-board-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap);
+  padding: var(--space-card);
+  background: var(--bg-canvas);
+  color: var(--fg-default);
+  font-family: var(--font-body);
+}
+
+/* Contextual pulse ring */
+@keyframes stu-zone-pulse {
+  0% {
+    box-shadow: 0 0 0 2px var(--app-focus);
+  }
+  70% {
+    box-shadow: 0 0 0 2px var(--app-focus);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.stu-zone-active {
+  border-radius: var(--radius-surface);
+  animation: stu-zone-pulse 900ms var(--app-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stu-zone-active {
+    animation: none;
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* 1. Nav strip */
+.stu-spec-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap);
+  min-height: var(--control-h-md);
+  padding: 6px 10px;
+  background: var(--nav-bg);
+  color: var(--nav-fg);
+  border: var(--border-width) solid var(--nav-border);
+  border-radius: var(--radius-surface);
+}
+
+.stu-spec-nav-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stu-spec-nav-item {
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--nav-fg);
+}
+
+.stu-spec-nav-item.is-active {
+  background: var(--nav-item-active-bg);
+  color: var(--nav-item-active-fg);
+  font-weight: 600;
+}
+
+.stu-spec-nav-right {
+  display: inline-flex;
+  align-items: center;
+}
+
+.stu-spec-nav-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-control);
+  background: var(--nav-item-hover-bg);
+  color: var(--nav-fg);
+  font-size: var(--text-xs);
+  opacity: 0.85;
+}
+
+/* Main two-column specimen row */
+.stu-board-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-gap);
+  align-items: stretch;
+}
+
+@media (max-width: 720px) {
+  .stu-board-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 2. Surface + Typography + Labels */
+.stu-zone-surface-stage {
+  position: relative;
+  padding: 12px;
+  border-radius: var(--radius-surface);
+  background-color: var(--bg-subtle);
+  background-image:
+    radial-gradient(circle at 18% 22%, var(--accent-subtle) 0%, transparent 52%),
+    radial-gradient(var(--border-default) 1px, transparent 1px);
+  background-size: 100% 100%, 12px 12px;
+}
+
+.stu-spec-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--card-padding);
+  background: var(--card-bg);
+  color: var(--card-fg);
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.stu-spec-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stu-spec-eyebrow {
+  font-family: var(--label-font);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+  color: var(--fg-muted);
+}
+
+.stu-spec-badge {
+  padding: 2px 7px;
+  border-radius: var(--badge-radius);
+  background: var(--badge-accent-bg);
+  color: var(--badge-accent-fg);
+  font-family: var(--badge-font);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+.stu-spec-typo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stu-spec-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--leading-tight);
+  color: var(--fg-default);
+}
+
+.stu-spec-body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--fg-muted);
+}
+
+.stu-spec-metric {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+/* 3. CTA + Density + Corners */
+.stu-zone-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-gap);
+  padding: var(--card-padding);
+  background: var(--bg-subtle);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-surface);
+}
+
+.stu-spec-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-gap);
+}
+
+.stu-spec-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-h-sm);
+  padding: 0 var(--control-px-sm);
+  border-radius: var(--btn-radius);
+  font-family: var(--btn-font);
+  font-size: var(--text-xs);
+  font-weight: var(--btn-weight);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-default),
+    transform var(--duration-fast) var(--ease-default);
+}
+
+.stu-spec-btn:active {
+  transform: var(--motion-press-transform);
+}
+
+.stu-spec-btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border: var(--border-width) solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-shadow);
+}
+
+.stu-spec-btn--primary:hover {
+  background: var(--btn-primary-bg-hover);
+  transform: var(--motion-hover-transform);
+}
+
+.stu-spec-btn--secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+  border: var(--border-width) solid var(--btn-secondary-border);
+}
+
+.stu-spec-btn--secondary:hover {
+  background: var(--btn-secondary-bg-hover);
+}
+
+.stu-spec-btn--outline {
+  background: var(--btn-outline-bg);
+  color: var(--btn-outline-fg);
+  border: var(--border-width) solid var(--btn-outline-border);
+}
+
+.stu-spec-btn--outline:hover {
+  background: var(--btn-outline-bg-hover);
+}
+
+.stu-spec-btn--danger {
+  background: var(--btn-danger-bg);
+  color: var(--btn-danger-fg);
+  border: var(--border-width) solid var(--btn-danger-border);
+}
+
+.stu-spec-btn--danger:hover {
+  background: var(--btn-danger-bg-hover);
+}
+
+.stu-spec-inputs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stu-spec-input {
+  flex: 1 1 110px;
+  min-width: 0;
+  height: var(--control-h-sm);
+  padding: 0 var(--control-px-sm);
+  border: var(--border-width) solid var(--input-border);
+  border-radius: var(--input-radius);
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+}
+
+.stu-spec-input:focus-visible {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.stu-spec-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  background: var(--control-checked-bg);
+  border: var(--border-width) solid var(--control-checked-border);
+  color: var(--control-indicator-fg);
+}
+
+.stu-spec-switch {
+  flex: none;
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 9999px;
+  background: var(--control-checked-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.stu-spec-switch-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--control-thumb-bg);
+  border: var(--border-width) solid var(--control-thumb-border);
+}
+
+.stu-spec-tabs {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  background: var(--tabs-list-bg);
+  border: var(--border-width) solid var(--tabs-list-border);
+}
+
+.stu-spec-tab {
+  padding: 2px 7px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+  color: var(--tabs-trigger-fg);
+}
+
+.stu-spec-tab.is-active {
+  background: var(--tabs-trigger-active-bg);
+  color: var(--tabs-trigger-active-fg);
+  font-weight: 600;
+}
+
+/* 4 & 5. Motion + Status strip */
+.stu-board-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gap);
+}
+
+.stu-zone-motion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  border: var(--border-width) solid var(--border-subtle);
+}
+
+.stu-spec-motion-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--fg-default);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stu-spec-motion-track {
+  position: relative;
+  width: 28px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--bg-sunken);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.stu-spec-motion-puck {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent-solid);
+  transform: translateX(0);
+  transition: transform var(--duration-normal) var(--ease-default);
+}
+
+.stu-spec-motion-btn[data-moved="true"] .stu-spec-motion-puck {
+  transform: translateX(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stu-spec-motion-puck {
+    transition: none;
+  }
+}
+
+.stu-spec-motion-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+
+.stu-zone-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.stu-spec-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--badge-radius);
+  font-family: var(--badge-font);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+}
+
+.stu-spec-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+
+.stu-spec-status--info {
+  background: var(--info-surface);
+  border: var(--border-width) solid var(--info-border);
+  color: var(--info-text);
+}
+
+.stu-spec-status--info .stu-spec-status-dot {
+  background: var(--info-solid);
+}
+
+.stu-spec-status--success {
+  background: var(--success-surface);
+  border: var(--border-width) solid var(--success-border);
+  color: var(--success-text);
+}
+
+.stu-spec-status--success .stu-spec-status-dot {
+  background: var(--success-solid);
+}
+
+.stu-spec-status--warning {
+  background: var(--warning-surface);
+  border: var(--border-width) solid var(--warning-border);
+  color: var(--warning-text);
+}
+
+.stu-spec-status--warning .stu-spec-status-dot {
+  background: var(--warning-solid);
+}
+
+.stu-spec-status--danger {
+  background: var(--danger-surface);
+  border: var(--border-width) solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.stu-spec-status--danger .stu-spec-status-dot {
+  background: var(--danger-solid);
+}

@@ -1,12 +1,10 @@
 // Preview-tab token inspector chrome — ported from preview/src/ui.jsx's
 // TokenChip/TokenDrawer/SwapPicker/ValueEditor/TokenScopeTrigger assembly,
 // adapted to this repo's Radix namespace-import style and shared Icon set.
-// The drawer/dialog shell itself lives in preview/PreviewProps.tsx (it needs
-// App-owned patchToken plumbing); everything content-level lives here next
-// to the <Demo> header that hosts the trigger.
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, RefObject } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import { tokensForDemo } from "../lib/tokenUsage.ts";
 import {
   ALL_TOKENS,
@@ -29,28 +27,38 @@ import { Icon } from "../lib/icons.tsx";
 import "./tokenInspector.css";
 
 const isColorValue = (v: string) => /^(#|rgb|hsl|oklch|color\(|color-mix)/i.test(v.trim());
-// Long shadow/gradient/composite values would blow out a row — keep just
-// enough to recognize the value at a glance.
-const shortValue = (v: string, max = 30) => (v.length > max ? v.slice(0, max - 1) + "…" : v);
+const shortValue = (v: string, max = 34) => (v.length > max ? v.slice(0, max - 1) + "…" : v);
 const hexOf = (v: string) => (/^#[0-9a-f]{6}$/i.test(v.trim()) ? v.trim() : "#888888");
+
+function directAliasTarget(val: string): string | null {
+  const m = val.trim().match(/^var\(\s*(--[A-Za-z0-9_-]+)\s*\)$/);
+  return m ? m[1] : null;
+}
 
 function resolveChain(name: string, valueOf: (n: string) => string): string {
   let cur = valueOf(name);
   const seen = new Set<string>([name]);
   for (let i = 0; i < 8 && cur; i++) {
-    const m = cur.trim().match(/^var\(\s*(--[A-Za-z0-9_-]+)\s*\)$/);
-    if (!m || seen.has(m[1])) break;
-    seen.add(m[1]);
-    const next = valueOf(m[1]);
+    const target = directAliasTarget(cur);
+    if (!target || seen.has(target)) break;
+    seen.add(target);
+    const next = valueOf(target);
     if (!next) break;
     cur = next;
   }
   return cur;
 }
 
-function TokenSwatch({ value }: { value: string }) {
+function TokenSwatch({ value, small = false }: { value: string; small?: boolean }) {
   if (!value || !isColorValue(value)) return null;
-  return <span className="dsv-token-swatch" style={{ background: value }} aria-hidden="true" />;
+  return (
+    <span
+      className={small ? "dsv-token-swatch dsv-token-swatch--sm" : "dsv-token-swatch"}
+      aria-hidden="true"
+    >
+      <span className="dsv-token-swatch-fill" style={{ background: value }} />
+    </span>
+  );
 }
 
 const KIND_ORDER: TokenKind[] = ["color", "length", "shadow", "motion", "type", "number", "raw"];
@@ -113,7 +121,7 @@ function SwapPicker({
         {shown.length === 0 && <div className="dsv-token-picker-empty dsv-muted">No matches</div>}
         {shown.map((t) => (
           <button key={t.name} type="button" className="dsv-token-picker-item" onClick={() => onPick(t.name)}>
-            <TokenSwatch value={resolveChain(t.name, valueOf)} />
+            <TokenSwatch value={resolveChain(t.name, valueOf)} small />
             <span className="dsv-token-picker-name" title={t.name}>{t.name}</span>
             <span className="dsv-token-picker-group dsv-muted">{t.group}</span>
           </button>
@@ -128,11 +136,7 @@ function SwapPicker({
   );
 }
 
-/** Inline "change what this token equals" editor — global, but a Preview
-    what-if: draft commits to the ephemeral override layer (Esc cancels),
-    never through patchToken into the stored system (#27). The color input
-    commits each pick. A saved override is what makes the row's "edited"
-    badge appear; Reset (both layers) reverts it. */
+/** Inline "change what this token equals" editor — ephemeral Preview override. */
 function ValueEditor({
   name,
   value,
@@ -145,12 +149,7 @@ function ValueEditor({
   returnFocusTo?: RefObject<HTMLButtonElement | null>;
 }) {
   const [draft, setDraft] = useState(value);
-  // Escape must cancel, but it blurs the field to leave the editor — and blur
-  // is also how Enter/blur saves. This flag tells the blur handler that the
-  // upcoming blur is an Escape cancel, so it never writes.
   const cancelNextBlur = useRef(false);
-  // A change from anywhere (this editor's own commit included) refreshes the
-  // draft, so a reopened or externally-changed value never shows stale text.
   useEffect(() => {
     setDraft(value);
   }, [name, value]);
@@ -173,7 +172,7 @@ function ValueEditor({
       )}
       <input
         type="text"
-        className="dsv-input dsv-token-value-input"
+        className="dsv-token-value-input"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         spellCheck={false}
@@ -213,25 +212,89 @@ function TokenRow({
   valueOf: (token: string) => string;
 }) {
   const { swaps, valueEdits } = useInspector();
-  const [mode, setMode] = useState<"swap" | "edit" | null>(null); // null | "swap" | "edit"
+  const [mode, setMode] = useState<"swap" | "edit" | null>(null);
+  const [copied, setCopied] = useState(false);
   const editTriggerRef = useRef<HTMLButtonElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
   const swappedTo = swaps[scopeId]?.[name];
   const isValueEdited = name in valueEdits;
-  // Swap-first (legacy valueInDemo): a swapped token reads the source's
-  // resolved value; a value edit on the swapped-away target does not override
-  // the redirect, while the source still resolves through the value-edit layer.
-  const value = valueOf(swappedTo ?? name);
-  const swatchValue = resolveChain(swappedTo ?? name, valueOf);
+  const rawValue = valueOf(swappedTo ?? name);
+  const resolved = resolveChain(swappedTo ?? name, valueOf);
+  const aliasTarget = directAliasTarget(rawValue);
+  const hasSwatch = Boolean(resolved && isColorValue(resolved));
+  const modified = swappedTo ? "swap" : isValueEdited ? "edit" : undefined;
+
+  const handleCopy = () => {
+    const text = `${name}: ${rawValue || resolved};`;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    setCopied(true);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      copyTimerRef.current = null;
+      setCopied(false);
+    }, 1000);
+  };
 
   return (
-    <div className="dsv-token-row">
+    <div className="dsv-token-row" data-modified={modified}>
       <div className="dsv-token-row-main">
-        <TokenSwatch value={swatchValue} />
-        <code className="dsv-token-row-name">{name}</code>
+        <TokenSwatch value={resolved} />
+        <code className="dsv-token-row-name" title={name}>
+          {name}
+        </code>
+        <span className="dsv-token-row-actions">
+          <button
+            type="button"
+            className={mode === "swap" ? "is-active" : ""}
+            aria-label="Use another token here"
+            title="Swap token in this component"
+            onClick={() => setMode(mode === "swap" ? null : "swap")}
+          >
+            <Icon name="swap" size={13} />
+            <VisuallyHidden.Root>Use another token here</VisuallyHidden.Root>
+          </button>
+          <button
+            type="button"
+            ref={editTriggerRef}
+            className={mode === "edit" ? "is-active" : ""}
+            aria-label="Edit value"
+            title="Override token value"
+            onClick={() => setMode(mode === "edit" ? null : "edit")}
+          >
+            <Icon name="edit" size={13} />
+            <VisuallyHidden.Root>Edit value</VisuallyHidden.Root>
+          </button>
+          <button
+            type="button"
+            className={copied ? "is-active" : ""}
+            aria-label="Copy token"
+            title="Copy token name & value"
+            onClick={handleCopy}
+          >
+            <Icon name={copied ? "check" : "copy"} size={13} />
+            <VisuallyHidden.Root>Copy token</VisuallyHidden.Root>
+          </button>
+        </span>
+      </div>
+
+      <div className={`dsv-token-row-sub${hasSwatch ? " dsv-token-row-sub--indent" : ""}`}>
         {swappedTo ? (
           <span className="dsv-token-row-swap">
-            <Icon name="chevronRight" size={11} />
-            <code>{swappedTo}</code>
+            <span className="dsv-token-row-resolved" title={resolved}>
+              {shortValue(resolved)}
+            </span>
+            <span className="dsv-token-row-alias" title={`Swapped to ${swappedTo}`}>
+              ← {swappedTo}
+            </span>
             <button
               type="button"
               className="dsv-token-row-undo"
@@ -243,12 +306,22 @@ function TokenRow({
             </button>
           </span>
         ) : (
-          <span className="dsv-token-row-value" title={value}>
-            {shortValue(value)}
-          </span>
+          <>
+            <span className="dsv-token-row-value" title={resolved || rawValue}>
+              {shortValue(resolved || rawValue)}
+            </span>
+            {aliasTarget && (
+              <span className="dsv-token-row-alias" title={`Aliases ${aliasTarget}`}>
+                ← {aliasTarget}
+              </span>
+            )}
+          </>
         )}
         {isValueEdited && (
-          <span className="dsv-token-row-edited" title={`${name} value overridden — affects every use of this token`}>
+          <span
+            className="dsv-token-row-edited"
+            title={`${name} value overridden — affects every use of this token`}
+          >
             edited
             <button
               type="button"
@@ -261,24 +334,8 @@ function TokenRow({
             </button>
           </span>
         )}
-        <span className="dsv-token-row-actions">
-          <button
-            type="button"
-            className={mode === "swap" ? "is-active" : ""}
-            onClick={() => setMode(mode === "swap" ? null : "swap")}
-          >
-            Use another token here
-          </button>
-          <button
-            type="button"
-            ref={editTriggerRef}
-            className={mode === "edit" ? "is-active" : ""}
-            onClick={() => setMode(mode === "edit" ? null : "edit")}
-          >
-            Edit value
-          </button>
-        </span>
       </div>
+
       {mode === "swap" && (
         <SwapPicker
           name={name}
@@ -301,10 +358,6 @@ function TokenRow({
   );
 }
 
-/** Shared head so the mobile overlay dialog and the docked desktop
-    properties panel render the exact same content. Radix Title/Description
-    need a Dialog ancestor — the docked panel isn't one, so it renders plain
-    elements there. */
 function ScopePanelHead({
   title,
   tokens,
@@ -340,14 +393,14 @@ function ScopePanelHead({
       {heading}
       {inDialog ? (
         <Dialog.Close asChild>
-          <button type="button" className="dsv-btn dsv-btn--ghost dsv-icon-btn" aria-label="Close">
+          <button type="button" className="app-iconbtn" aria-label="Close">
             <Icon name="x" size={16} />
           </button>
         </Dialog.Close>
       ) : (
         <button
           type="button"
-          className="dsv-btn dsv-btn--ghost dsv-icon-btn"
+          className="app-iconbtn"
           aria-label="Close panel"
           onClick={onClose}
         >
@@ -368,9 +421,22 @@ function ScopePanelBody({
   valueOf: (token: string) => string;
 }) {
   const { swaps } = useInspector();
+  const [filter, setFilter] = useState("");
+  useEffect(() => {
+    setFilter("");
+  }, [scopeId]);
+
   const groups = useMemo(() => {
+    const q = filter.trim().toLowerCase();
+    const filtered = q
+      ? tokens.filter((t) => {
+          if (t.toLowerCase().includes(q)) return true;
+          const v = valueOf(t).toLowerCase();
+          return v.includes(q);
+        })
+      : tokens;
     const byKind = new Map<TokenKind, string[]>();
-    for (const t of tokens) {
+    for (const t of filtered) {
       const k = kindOf(t);
       const list = byKind.get(k) ?? [];
       list.push(t);
@@ -379,20 +445,46 @@ function ScopePanelBody({
     return KIND_ORDER.filter((k) => byKind.has(k)).map(
       (k) => [k, byKind.get(k) ?? []] as const,
     );
-  }, [tokens]);
+  }, [tokens, filter, valueOf]);
   const swapCount = Object.keys(swaps[scopeId] ?? {}).length;
 
   return (
     <>
+      <div className="dsv-drawer-filter">
+        <Icon name="search" size={13} />
+        <input
+          type="search"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+          placeholder={`Filter ${tokens.length} tokens…`}
+          aria-label="Filter component tokens"
+        />
+        {filter && (
+          <button
+            type="button"
+            className="dsv-drawer-filter-clear"
+            aria-label="Clear filter"
+            onClick={() => setFilter("")}
+          >
+            <Icon name="x" size={12} />
+          </button>
+        )}
+      </div>
       {swapCount > 0 && (
         <button type="button" className="dsv-drawer-reset" onClick={() => clearSwapsIn(scopeId)}>
           Reset {swapCount} swap{swapCount === 1 ? "" : "s"} in this component
         </button>
       )}
       <div className="dsv-drawer-body">
+        {groups.length === 0 && (
+          <p className="dsv-token-picker-empty">No tokens match “{filter.trim()}”.</p>
+        )}
         {groups.map(([kind, names]) => (
           <div key={kind} className="dsv-drawer-group">
-            <div className="dsv-drawer-group-label">{KIND_LABEL[kind]}</div>
+            <div className="dsv-drawer-group-label">
+              <span>{KIND_LABEL[kind]}</span>
+              <span className="dsv-drawer-group-count">· {names.length}</span>
+            </div>
             {names.map((name) => (
               <TokenRow key={name} scopeId={scopeId} name={name} valueOf={valueOf} />
             ))}
@@ -403,26 +495,6 @@ function ScopePanelBody({
   );
 }
 
-/** Escape dismisses the docked panel the same way the app's Radix overlays
-    dismiss themselves — a document `keydown` listener that preventDefaults
-    once it acts. Because Radix's DismissableLayer (AlertDialog, Dialog,
-    Popover) listens in the capture phase and calls `preventDefault`, a stacked
-    overlay consumes the key first and this handler bails on `defaultPrevented`,
-    so the panel never closes out from under an overlay that owns the keyboard.
-
-    The listener is scoped to the docked panel actually being the open surface:
-    `active` (Preview tab active and the props panel expanded, passed by App) is
-    false whenever another tab owns the keyboard — Shell force-mounts every
-    tab's props content, so an ungated document listener would answer Escape on
-    the Tokens tab and silently drop the Preview selection. Non-Escape chords,
-    and a token-filter Escape that preventDefaults, are left alone.
-
-    Closing reuses the same `selectScope(null)` the "Close panel" button calls,
-    and restores focus to the element that opened the panel (`getReturnFocus`,
-    captured by `openScope` before the selection change), since de-selecting
-    unmounts the control focus would otherwise fall back to <body> from. The
-    mobile variant already lives inside a Radix Dialog and gets both behaviours
-    there, so it is skipped. */
 function useDockedEscapeToClose(
   inDialog: boolean,
   selected: InspectorScope | null,
@@ -444,22 +516,12 @@ function useDockedEscapeToClose(
   }, [inDialog, selected, active]);
 }
 
-/** The Preview section currently in view, offered in the empty panel so the
-    user need not hunt for a section's token-count badge first. Resolved by
-    the owner (PreviewProps) from scrollspy over COMPONENT_ENTRIES ids plus
-    tokensForEntry — the same id/title/tokens the section's own
-    SectionScopeTrigger was built with, so opening it is identical to
-    clicking that badge. */
 export interface InViewSection {
   id: string;
   title: string;
   tokens: string[];
 }
 
-/** Docked right-panel content and mobile dialog body: the selected scope's
-    tokens, or the empty state when nothing is selected. Both edits are
-    EPHEMERAL here (value overrides + scoped swaps) — nothing reaches the
-    stored system; the Tokens tab's inline editor is the persistent path. */
 export function ScopePanel({
   valueOf,
   inDialog = false,
@@ -468,13 +530,7 @@ export function ScopePanel({
 }: {
   valueOf: (token: string) => string;
   inDialog?: boolean;
-  /** Whether this docked panel is the open surface (its tab active and the
-      props panel expanded). App supplies the live state; the panel defaults to
-      on so a directly-mounted test behaves like the open Preview panel. */
   active?: boolean;
-  /** Section currently in view (Preview only). Renders the "In view" offer
-      in the empty state; absent (Compare, hidden tab, no matching element)
-      keeps the legacy hint-only empty state. */
   inView?: InViewSection | null;
 }) {
   const { selected, swaps, valueEdits } = useInspector();
@@ -501,7 +557,7 @@ export function ScopePanel({
               {inView.tokens.length > 0 && (
                 <button
                   type="button"
-                  className="dsv-btn dsv-btn--soft dsv-btn--sm"
+                  className="app-chrome-btn"
                   onClick={(event) =>
                     openScope(
                       { id: inView.id, title: inView.title, tokens: inView.tokens },
@@ -565,22 +621,12 @@ export function ScopePanel({
   );
 }
 
-/** The small "N tokens" badge that opens a scope's inspector — one per Demo,
- * plus one per gallery section (screens have no Demos, so the section badge
- * is their only entry point). Renders nothing for untracked output (and
- * never in Compare, whose renderers don't mount Demo at all). */
 export function TokenScopeTrigger({ title }: { title: string }) {
   const tokens = tokensForDemo(title);
   if (tokens.length === 0) return null;
   return <SectionScopeTrigger id={demoId(title)} title={title} tokens={tokens} />;
 }
 
-/** Section-level twin of the Demo badge above, keyed by the gallery entry id
- * instead of a Demo title — this is what gives screen entries (whole-Body,
- * zero <Demo> blocks) the same badge / drawer / swap / value-edit flow.
- * Tokens come from the caller (GallerySection resolves them via
- * tokensForEntry); scoping + panel plumbing is identical because ScopePanel
- * and the swap store are already id-agnostic. */
 export function SectionScopeTrigger({
   id,
   title,
@@ -610,18 +656,10 @@ export function SectionScopeTrigger({
   );
 }
 
-/** Inline style scoping a component's token swaps to its own subtree —
-    each swap becomes `target: var(source)` on the Demo node, so only that
-    node's descendants pick it up via inheritance. Swap-first: a value edit on
-    the source shows through the `:root` override (see scopeStyleFor). */
 export function useScopeStyle(title: string): CSSProperties | undefined {
   return useSectionScopeStyle(demoId(title));
 }
 
-/** Section-level twin, keyed by gallery entry id — applied on the
-    GallerySection node so screen swaps inherit across the whole Body
-    without leaking into sibling sections. `var(source)` always; a value edit
-    on the source shows through the `:root` document override it mirrors. */
 export function useSectionScopeStyle(id: string): CSSProperties | undefined {
   const { swaps } = useInspector();
   return useMemo(() => scopeStyleFor(swaps, id), [swaps, id]);

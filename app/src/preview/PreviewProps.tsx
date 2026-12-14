@@ -5,7 +5,7 @@
 // value overrides; value edits NEVER write to the system — they land in that
 // same override store, and Reset (App topbar) drops them. The Tokens tab's
 // inline editor remains the persistent write-through path.
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { COMPONENT_ENTRIES } from "../gallery/components/index.ts";
 import { ScopePanel } from "../gallery/tokenInspector.tsx";
@@ -14,7 +14,9 @@ import { useScrollSpy } from "../lib/scrollspy.ts";
 import { tokensForEntry } from "../lib/tokenUsage.ts";
 import { resolvedValue, setMobileOpen, useInspector } from "../lib/tokenOverrides.ts";
 import { tokenValueMap } from "../tokens/useTokensView.ts";
-import type { DesignSystem } from "../systems/store.ts";
+import type { DesignSystem, DesignSystemDna } from "../systems/store.ts";
+import type { PushToast } from "../lib/toasts.ts";
+import { DnaStudio, type StudioFocusPayload } from "../studio/DnaStudio.tsx";
 
 // Values come from the same shared map the Tokens tab reads (css, then groups
 // per token) so the two panels can never disagree about a token; only a token
@@ -58,22 +60,72 @@ function useInViewSection(enabled: boolean): InViewSection | null {
 export function PreviewProps({
   system,
   active = true,
+  onUpdateDna,
+  onPreviewDna,
+  onStudioFocus,
+  previewDarkOverride = false,
+  onToast,
 }: {
   system: DesignSystem | null;
-  /** Whether the docked panel is the open surface — Preview tab active and the
-      props panel expanded. App passes the live state so the panel's Escape
-      handler is inert while another tab (or a collapsed panel) owns the
-      keyboard; defaults on for direct mounts. */
   active?: boolean;
-  /** Compatibility seam: App.tsx still passes `onPatch`, but Preview value
-      edits are ephemeral now (#27) and never reach the store — the prop is
-      accepted and ignored. Remove it from App.tsx with the deferred wiring,
-      and drop this field with it. */
+  onUpdateDna?: (slug: string, nextDna: DesignSystemDna, opts?: { saveNow?: boolean }) => void;
+  onPreviewDna?: (nextDna: DesignSystemDna) => void;
+  onStudioFocus?: (focus: StudioFocusPayload) => void;
+  previewDarkOverride?: boolean;
+  onToast?: PushToast;
   onPatch?: (name: string, value: string) => void;
 }) {
   const valueOf = useValueOf(system);
   const inView = useInViewSection(active);
-  return <ScopePanel valueOf={valueOf} active={active} inView={inView} />;
+  const { selected } = useInspector();
+  const [panelMode, setPanelMode] = useState<"studio" | "inspector">("studio");
+
+  // Auto-switch to Inspector when a component's token badge is clicked, and
+  // return to Studio when the inspector is closed (no dead empty state).
+  useEffect(() => {
+    setPanelMode(selected ? "inspector" : "studio");
+  }, [selected]);
+
+  if (!onUpdateDna) {
+    return <ScopePanel valueOf={valueOf} active={active} inView={inView} />;
+  }
+
+  return (
+    <div className="stu-shell">
+      <div className="stu-panel-bar" role="group" aria-label="Properties panel mode">
+        <button
+          type="button"
+          className="stu-panel-tab"
+          aria-pressed={panelMode === "studio"}
+          onClick={() => setPanelMode("studio")}
+        >
+          Studio
+        </button>
+        <button
+          type="button"
+          className="stu-panel-tab"
+          aria-pressed={panelMode === "inspector"}
+          onClick={() => setPanelMode("inspector")}
+        >
+          Inspector
+        </button>
+      </div>
+      <div className="stu-panel-body">
+        {panelMode === "studio" ? (
+          <DnaStudio
+            system={system}
+            onUpdateDna={onUpdateDna}
+            onPreviewDna={onPreviewDna}
+            onStudioFocus={onStudioFocus}
+            previewDarkOverride={previewDarkOverride}
+            onToast={onToast ?? (() => {})}
+          />
+        ) : (
+          <ScopePanel valueOf={valueOf} active={active} inView={inView} />
+        )}
+      </div>
+    </div>
+  );
 }
 
 /** Small-screen overlay for the same scope — desktop docks into the panel

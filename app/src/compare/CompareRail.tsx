@@ -3,8 +3,9 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import * as Toggle from "@radix-ui/react-toggle";
 import { Icon } from "../lib/icons.tsx";
 import { RailGroup } from "../shell/RailGroup.tsx";
-import { systemCoveragePercent } from "../systems/store.ts";
+import { systemCoveragePercent, systemTokenMap } from "../systems/store.ts";
 import { REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
+import { resolveTokenMap } from "../../../src/core/compiler.js";
 import type { DesignSystem } from "../systems/store.ts";
 import type { CompareViewModel } from "./useCompareView.ts";
 import { filterOptionGroups } from "./railFilter.ts";
@@ -24,6 +25,22 @@ import { filterOptionGroups } from "./railFilter.ts";
 // Legacy collapsed the long Screens group by default; short groups stay open.
 const DEFAULT_COLLAPSED_GROUPS = ["Screens"];
 
+function railSwatchColors(system: DesignSystem): { bg: string; accent: string } {
+  const resolved = resolveTokenMap(systemTokenMap(system));
+  const bg = resolved.get("--bg-canvas") ?? resolved.get("--bg-surface") ?? "#ffffff";
+  const accent = resolved.get("--accent-solid") ?? resolved.get("--fg-default") ?? "#18181b";
+  return { bg, accent };
+}
+
+function RailSystemSwatch({ bg, accent }: { bg: string; accent: string }) {
+  return (
+    <span className="app-sys-swatch" aria-hidden="true">
+      <span className="app-sys-swatch-half" style={{ background: bg }} />
+      <span className="app-sys-swatch-half" style={{ background: accent }} />
+    </span>
+  );
+}
+
 export function CompareRail({
   systems,
   view,
@@ -31,7 +48,18 @@ export function CompareRail({
   systems: DesignSystem[];
   view: CompareViewModel;
 }) {
-  const { picked, toggle, maxColumns, mode, setMode, optionGroups, componentId, setComponentId } = view;
+  const {
+    picked,
+    toggle,
+    lightVsDarkSlug,
+    toggleLightVsDark,
+    maxColumns,
+    mode,
+    setMode,
+    optionGroups,
+    componentId,
+    setComponentId,
+  } = view;
   // Force-mounted tabs (Shell keeps every tab mounted) duplicate a literal id;
   // wire labels and fields through useId so each rail instance is unique.
   const systemFilterId = useId();
@@ -46,6 +74,12 @@ export function CompareRail({
   // catalogue below stays in its stable source order, so picking a system
   // never moves the row out from under the pointer.
   const bySlug = useMemo(() => new Map(systems.map((s) => [s.slug, s])), [systems]);
+  const swatchMap = useMemo(() => {
+    const m = new Map<string, { bg: string; accent: string }>();
+    for (const s of systems) m.set(s.slug, railSwatchColors(s));
+    return m;
+  }, [systems]);
+  const lvdSystem = lightVsDarkSlug ? bySlug.get(lightVsDarkSlug) ?? null : null;
   const selected = useMemo(
     () =>
       picked.flatMap((slug) => {
@@ -58,6 +92,13 @@ export function CompareRail({
     const q = systemQuery.trim().toLocaleLowerCase("tr");
     return q ? systems.filter((s) => s.name.trim().toLocaleLowerCase("tr").includes(q)) : systems;
   }, [systems, systemQuery]);
+  const lvdCandidate = useMemo(
+    () =>
+      selected.find((s) => (s.themes?.dark?.length ?? 0) > 0) ??
+      systems.find((s) => (s.themes?.dark?.length ?? 0) > 0) ??
+      null,
+    [selected, systems],
+  );
   const atLimit = picked.length >= maxColumns;
   const pickerDisabled = mode === "diff";
   const allLabels = optionGroups.map((g) => g.label);
@@ -86,110 +127,137 @@ export function CompareRail({
             Token diff
           </Toggle.Root>
         </div>
+        {lvdCandidate && toggleLightVsDark && (
+          <button
+            type="button"
+            className="cmp-lvd-btn"
+            aria-pressed={lightVsDarkSlug === lvdCandidate.slug}
+            onClick={() => toggleLightVsDark(lvdCandidate.slug)}
+            title={`Compare ${lvdCandidate.name} Light vs Dark side by side`}
+          >
+            <Icon name={lightVsDarkSlug === lvdCandidate.slug ? "sun" : "moon"} size={13} />
+            <span>Compare Light vs Dark</span>
+          </button>
+        )}
       </div>
 
       <div className="app-rail-groups">
-        <RailGroup
-          value="selected-systems"
-          label="Selected systems"
-          count={`${picked.length}/${maxColumns}`}
-          open
-          onToggle={() => {}}
-          staticLabel
-        >
-          <div className="cmp-rail-selected">
-            {selected.map((s, index) => (
-              <label
-                key={s.slug}
-                className="cmp-chip on"
-                title={`Remove ${s.name} from the comparison`}
-              >
-                <Checkbox.Root
-                  className="dsv-check"
-                  checked
-                  onCheckedChange={() => toggle(s.slug)}
-                  aria-label={`Remove ${s.name} from the comparison`}
-                >
-                  <Checkbox.Indicator>
-                    <Icon name="check" size={14} />
-                  </Checkbox.Indicator>
-                </Checkbox.Root>
-                <span className="cmp-chip-name">{s.name}</span>
-                {index === 0 && <span className="cmp-ref-marker">Ref</span>}
-              </label>
-            ))}
-            <p className="cmp-rail-hint" aria-live="polite">
-              {selected.length === 0
-                ? "Pick at least two systems below."
-                : atLimit
-                  ? `${maxColumns} of ${maxColumns} selected — deselect one to add another`
-                  : `Select 2–${maxColumns} systems`}
-            </p>
-          </div>
-        </RailGroup>
+        {lvdSystem && (
+          <p className="cmp-lvd-banner" role="status">
+            Comparing <strong>{lvdSystem.name}</strong> Light vs Dark — click button above or pick
+            systems to exit
+          </p>
+        )}
 
-        <RailGroup
-          value="all-systems"
-          label="All systems"
-          count={systems.length}
-          open={effectiveOpen.includes("all")}
-          onToggle={() => toggleGroup("all")}
-        >
-          <div className="cmp-rail-systems">
-            <div className="cmp-rail-filter">
-              <label htmlFor={systemFilterId}>Filter systems</label>
-              <input
-                id={systemFilterId}
-                type="search"
-                aria-label="Filter systems"
-                placeholder="Search systems…"
-                value={systemQuery}
-                onChange={(e) => setSystemQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setSystemQuery("");
-                }}
-              />
-            </div>
-            {visibleSystems.map((s) => {
-              const isOn = picked.includes(s.slug);
-              const locked = !isOn && atLimit;
-              const pct = systemCoveragePercent(s);
-              return (
-                <label
-                  key={s.slug}
-                  className={`cmp-chip${isOn ? " on" : ""}`}
-                  data-disabled={locked || undefined}
-                  title={locked ? `${s.name} — Max ${maxColumns} systems — deselect one first` : s.name}
-                >
-                  <Checkbox.Root
-                    className="dsv-check"
-                    checked={isOn}
-                    disabled={locked}
-                    onCheckedChange={() => toggle(s.slug)}
-                    aria-label={s.name}
+        <div className="cmp-rail-syswrap" data-dimmed={lightVsDarkSlug ? "true" : undefined}>
+          <RailGroup
+            value="selected-systems"
+            label="Selected systems"
+            count={`${picked.length}/${maxColumns}`}
+            open
+            onToggle={() => {}}
+            staticLabel
+          >
+            <div className="cmp-rail-selected">
+              {selected.map((s, index) => {
+                const sw = swatchMap.get(s.slug) ?? { bg: "#ffffff", accent: "#18181b" };
+                return (
+                  <label
+                    key={s.slug}
+                    className="cmp-chip on"
+                    title={`Remove ${s.name} from the comparison`}
                   >
-                    <Checkbox.Indicator>
-                      <Icon name="check" size={14} />
-                    </Checkbox.Indicator>
-                  </Checkbox.Root>
-                  <span className="cmp-chip-name">{s.name}</span>
-                  {pct != null && pct < 100 && (
-                    <span
-                      className="cmp-pct"
-                      title={`${pct}% of the ${REFERENCE_TOKEN_COUNT} schema tokens`}
-                      aria-label={`${pct}% of ${REFERENCE_TOKEN_COUNT} schema tokens`}
+                    <Checkbox.Root
+                      className="cmp-check"
+                      checked
+                      onCheckedChange={() => toggle(s.slug)}
+                      aria-label={`Remove ${s.name} from the comparison`}
                     >
-                      {pct}%
-                    </span>
-                  )}
-                </label>
-              );
-            })}
-            {visibleSystems.length === 0 && (
-              <p className="cmp-rail-hint">No systems match “{systemQuery.trim()}”.</p>
-            )}
-          </div>
-        </RailGroup>
+                      <Checkbox.Indicator>
+                        <Icon name="check" size={12} />
+                      </Checkbox.Indicator>
+                    </Checkbox.Root>
+                    <RailSystemSwatch bg={sw.bg} accent={sw.accent} />
+                    <span className="cmp-chip-name">{s.name}</span>
+                    {index === 0 && <span className="cmp-ref-marker">Ref</span>}
+                  </label>
+                );
+              })}
+              <p className="cmp-rail-hint" aria-live="polite">
+                {selected.length === 0
+                  ? "Pick at least two systems below."
+                  : atLimit
+                    ? `${maxColumns} of ${maxColumns} selected — deselect one to add another`
+                    : `Select 2–${maxColumns} systems`}
+              </p>
+            </div>
+          </RailGroup>
+
+          <RailGroup
+            value="all-systems"
+            label="All systems"
+            count={systems.length}
+            open={effectiveOpen.includes("all")}
+            onToggle={() => toggleGroup("all")}
+          >
+            <div className="cmp-rail-systems">
+              <div className="cmp-rail-filter">
+                <label htmlFor={systemFilterId}>Filter systems</label>
+                <input
+                  id={systemFilterId}
+                  type="search"
+                  aria-label="Filter systems"
+                  placeholder="Search systems…"
+                  value={systemQuery}
+                  onChange={(e) => setSystemQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setSystemQuery("");
+                  }}
+                />
+              </div>
+              {visibleSystems.map((s) => {
+                const isOn = picked.includes(s.slug);
+                const locked = !isOn && atLimit;
+                const pct = systemCoveragePercent(s);
+                const sw = swatchMap.get(s.slug) ?? { bg: "#ffffff", accent: "#18181b" };
+                return (
+                  <label
+                    key={s.slug}
+                    className={`cmp-chip${isOn ? " on" : ""}`}
+                    data-disabled={locked || undefined}
+                    title={locked ? `${s.name} — Max ${maxColumns} systems — deselect one first` : s.name}
+                  >
+                    <Checkbox.Root
+                      className="cmp-check"
+                      checked={isOn}
+                      disabled={locked}
+                      onCheckedChange={() => toggle(s.slug)}
+                      aria-label={s.name}
+                    >
+                      <Checkbox.Indicator>
+                        <Icon name="check" size={12} />
+                      </Checkbox.Indicator>
+                    </Checkbox.Root>
+                    <RailSystemSwatch bg={sw.bg} accent={sw.accent} />
+                    <span className="cmp-chip-name">{s.name}</span>
+                    {pct != null && pct < 100 && (
+                      <span
+                        className="cmp-pct"
+                        title={`${pct}% of the ${REFERENCE_TOKEN_COUNT} schema tokens`}
+                        aria-label={`${pct}% of ${REFERENCE_TOKEN_COUNT} schema tokens`}
+                      >
+                        {pct}%
+                      </span>
+                    )}
+                  </label>
+                );
+              })}
+              {visibleSystems.length === 0 && (
+                <p className="cmp-rail-hint">No systems match “{systemQuery.trim()}”.</p>
+              )}
+            </div>
+          </RailGroup>
+        </div>
 
         <div className="cmp-rail-picker">
           <div className="cmp-rail-filter" data-disabled={pickerDisabled || undefined}>

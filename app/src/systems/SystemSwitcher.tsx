@@ -2,8 +2,26 @@ import * as Select from "@radix-ui/react-select";
 import { useMemo } from "react";
 import { Icon } from "../lib/icons.tsx";
 import "./ImportSheet.css";
-import { systemCoveragePercent, type DesignSystem } from "./store.ts";
+import { systemCoveragePercent, systemTokenMap, type DesignSystem } from "./store.ts";
 import { REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
+import { resolveTokenMap } from "../../../src/core/compiler.js";
+
+function systemSwatchColors(system: DesignSystem | null): { bg: string; accent: string } {
+  if (!system) return { bg: "#ffffff", accent: "#18181b" };
+  const resolved = resolveTokenMap(systemTokenMap(system));
+  const bg = resolved.get("--bg-canvas") ?? resolved.get("--bg-surface") ?? "#ffffff";
+  const accent = resolved.get("--accent-solid") ?? resolved.get("--fg-default") ?? "#18181b";
+  return { bg, accent };
+}
+
+function SystemSwatch({ bg, accent }: { bg: string; accent: string }) {
+  return (
+    <span className="app-sys-swatch" aria-hidden="true">
+      <span className="app-sys-swatch-half" style={{ background: bg }} />
+      <span className="app-sys-swatch-half" style={{ background: accent }} />
+    </span>
+  );
+}
 
 interface SystemSwitcherProps {
   systems: DesignSystem[];
@@ -31,6 +49,12 @@ export default function SystemSwitcher({
     for (const s of systems) m.set(s.slug, systemCoveragePercent(s));
     return m;
   }, [systems]);
+  const swatchMap = useMemo(() => {
+    const m = new Map<string, { bg: string; accent: string }>();
+    for (const s of systems) m.set(s.slug, systemSwatchColors(s));
+    return m;
+  }, [systems]);
+  const activeSwatch = useMemo(() => systemSwatchColors(active), [active]);
   // The header reads `active` itself (memoized on its identity), not through
   // `pctMap`: `active` can be replaced while `systems` keeps its reference, in
   // which case a slug-keyed map would serve the previous entry's pct or null.
@@ -48,6 +72,7 @@ export default function SystemSwitcher({
         title={active?.name}
         aria-label={active ? `Active design system: ${active.name}` : "Active design system"}
       >
+        <SystemSwatch bg={activeSwatch.bg} accent={activeSwatch.accent} />
         <span className="app-sysbtn-name">
           <Select.Value placeholder="Select system" />
         </span>
@@ -73,11 +98,13 @@ export default function SystemSwitcher({
           <Select.Viewport>
             {systems.map((s) => {
               const pct = pctMap.get(s.slug) ?? null;
+              const sw = swatchMap.get(s.slug) ?? { bg: "#ffffff", accent: "#18181b" };
               return (
                 <Select.Item key={s.slug} value={s.slug} className="app-select-item">
                   <Select.ItemIndicator className="app-select-item-indicator">
                     <Icon name="check" size={14} />
                   </Select.ItemIndicator>
+                  <SystemSwatch bg={sw.bg} accent={sw.accent} />
                   <Select.ItemText>{s.name}</Select.ItemText>
                   {pct != null && pct < 100 && (
                     <span

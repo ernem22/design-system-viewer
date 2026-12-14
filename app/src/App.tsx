@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import Shell, { type AppTab, type ShellTab } from "./shell/Shell.tsx";
 import ErrorBoundary from "./shell/ErrorBoundary.tsx";
 import Brand from "./shell/Brand.tsx";
+import HelpDialog from "./shell/HelpDialog.tsx";
 import IconToggleButton from "./shell/IconToggleButton.tsx";
 import IconActionButton from "./shell/IconActionButton.tsx";
 import { Toasts } from "./shell/Toasts.tsx";
@@ -10,7 +11,7 @@ import { copyLinkToView } from "./lib/copyLink.ts";
 import { decodeSystem, type DecodedSharedSystem } from "./lib/shareLink.ts";
 import { SharedSystemBanner } from "./shell/SharedSystemBanner.tsx";
 import { buildSystem, parseTokens } from "../../src/core/parse.js";
-import { isDarkTokenMap } from "../../src/core/compiler.js";
+import { compileDnaTokens, isDarkTokenMap } from "../../src/core/compiler.js";
 import { isJsonFile, readCssFile, useCssFileDrop } from "./lib/cssImport.ts";
 import { readSystemJson } from "./lib/systemImport.ts";
 import { useGoogleFonts } from "./lib/googleFonts.ts";
@@ -18,7 +19,7 @@ import { Icon } from "./lib/icons.tsx";
 import { useToasts } from "./lib/toasts.ts";
 import { clearAll, countOverrides, useInspector } from "./lib/tokenOverrides.ts";
 import { useSystems, resolveSystemTokens } from "./systems/store.ts";
-import type { DesignSystem } from "./systems/store.ts";
+import type { DesignSystem, DesignSystemDna } from "./systems/store.ts";
 import { usePanels } from "./lib/panelStorage.ts";
 import SystemSwitcher from "./systems/SystemSwitcher.tsx";
 import { SystemMenu } from "./systems/SystemMenu.tsx";
@@ -39,6 +40,8 @@ import { CompareProps } from "./compare/CompareProps.tsx";
 import { useCompareView, DEFAULT_COMPONENT_ID } from "./compare/useCompareView.ts";
 import { PreviewProps, PreviewScopeDialog } from "./preview/PreviewProps.tsx";
 import { PreviewNotes } from "./preview/PreviewNotes.tsx";
+import { StudioBoard, type StudioFocusState } from "./preview/StudioBoard.tsx";
+import type { StudioFocusPayload } from "./studio/DnaStudio.tsx";
 import { clearSharedParam, initialSectionHash, readSharedParam, readViewUrl, scrollToSection, writeViewUrl } from "./lib/urlState.ts";
 import "./gallery/gallery.css";
 
@@ -59,6 +62,7 @@ function App() {
     addSystem,
     mergeCss,
     replaceSystem,
+    updateSystemDna,
     renameSystem,
     duplicateSystem,
     patchToken,
@@ -405,14 +409,109 @@ function App() {
   );
   const dragging = useCssFileDrop(importFile);
 
+  const [studioTheme, setStudioTheme] = useState<"light" | "dark">(() => {
+    try {
+      return localStorage.getItem("dsv.app.studio") === "dark" ? "dark" : "light";
+    } catch {
+      return "light";
+    }
+  });
+  useLayoutEffect(() => {
+    document.documentElement.dataset.studio = studioTheme;
+    try {
+      localStorage.setItem("dsv.app.studio", studioTheme);
+    } catch {
+      /* ignore */
+    }
+  }, [studioTheme]);
+  const toggleStudioTheme = useCallback(
+    () => setStudioTheme((cur) => (cur === "dark" ? "light" : "dark")),
+    [],
+  );
+
   const [darkPreview, setDarkPreview] = useState(false);
   const hasDarkTheme = (active?.themes?.dark?.length ?? 0) > 0;
   const previewDark = hasDarkTheme && darkPreview;
 
-  // Previously applied token names — removed individually when they drop
-  // out of the active system so stale props never accumulate on <html>.
-  const appliedTokensRef = useRef<string[]>([]);
+  // Switching Base Mode to Dark clears any topbar .dark override so the user
+  // never faces double-dark confusion.
+  const handleUpdateDna = useCallback(
+    (slug: string, nextDna: DesignSystemDna, opts?: { saveNow?: boolean }) => {
+      if (nextDna.mode === "dark") setDarkPreview(false);
+      updateSystemDna(slug, nextDna, opts);
+    },
+    [updateSystemDna],
+  );
+
+  // Transient contextual focus highlight for Live Studio Board (clears after 1.1s).
+  const [studioFocus, setStudioFocus] = useState<StudioFocusState | null>(null);
+  const focusSeqRef = useRef(0);
+  const focusTimerRef = useRef<number | null>(null);
+  const triggerStudioFocus = useCallback((payload: StudioFocusPayload) => {
+    focusSeqRef.current += 1;
+    setStudioFocus({ ...payload, seq: focusSeqRef.current });
+    if (focusTimerRef.current !== null) window.clearTimeout(focusTimerRef.current);
+    focusTimerRef.current = window.setTimeout(() => {
+      focusTimerRef.current = null;
+      setStudioFocus(null);
+    }, 1100);
+  }, []);
+  useEffect(() => {
+    return () => {
+      if (focusTimerRef.current !== null) window.clearTimeout(focusTimerRef.current);
+    };
+  }, []);
+
+  // Previously applied token values — only changed keys touch :root so slider
+  // drags never rewrite 240+ unchanged custom properties per frame.
+  const appliedValuesRef = useRef<Map<string, string>>(new Map());
+  const applyTokenMapToRoot = useCallback((nextMap: Map<string, string>) => {
+    const style = document.documentElement.style;
+    const prev = appliedValuesRef.current;
+    for (const k of prev.keys()) {
+      if (!nextMap.has(k)) style.removeProperty(k);
+    }
+    for (const [k, v] of nextMap) {
+      if (prev.get(k) !== v) style.setProperty(k, v);
+    }
+    appliedValuesRef.current = new Map(nextMap);
+    style.colorScheme = isDarkTokenMap(nextMap) ? "dark" : "light";
+  }, []);
+
+  // 60fps live Studio preview: compiles raw tokens in <0.2ms on at most one
+  // rAF per frame and writes only changed keys to :root with 0 React re-renders.
+  const previewRafRef = useRef<number | null>(null);
+  const pendingPreviewDnaRef = useRef<DesignSystemDna | null>(null);
+  useEffect(() => {
+    return () => {
+      if (previewRafRef.current !== null) cancelAnimationFrame(previewRafRef.current);
+    };
+  }, []);
+
+  const previewSystemDna = useCallback(
+    (nextDna: DesignSystemDna) => {
+      pendingPreviewDnaRef.current = nextDna;
+      if (previewRafRef.current !== null) return;
+      previewRafRef.current = requestAnimationFrame(() => {
+        previewRafRef.current = null;
+        const dna = pendingPreviewDnaRef.current;
+        if (!dna) return;
+        const raw = compileDnaTokens(dna, previewDark ? true : null) as Record<string, string>;
+        const nextMap = new Map<string, string>();
+        for (const [k, v] of Object.entries(raw)) {
+          if (!k.startsWith("--app-")) nextMap.set(k, v);
+        }
+        applyTokenMapToRoot(nextMap);
+      });
+    },
+    [previewDark, applyTokenMapToRoot],
+  );
+
   useLayoutEffect(() => {
+    if (previewRafRef.current !== null) {
+      cancelAnimationFrame(previewRafRef.current);
+      previewRafRef.current = null;
+    }
     const baseTokens = resolveSystemTokens(active);
     const tokenMap = new Map<string, string>();
     for (const t of baseTokens) {
@@ -423,12 +522,8 @@ function App() {
         if (!t.name.startsWith("--app-")) tokenMap.set(t.name, t.value);
       }
     }
-    const style = document.documentElement.style;
-    for (const n of appliedTokensRef.current) if (!tokenMap.has(n)) style.removeProperty(n);
-    for (const [name, value] of tokenMap) style.setProperty(name, value);
-    style.colorScheme = isDarkTokenMap(tokenMap) ? "dark" : "light";
-    appliedTokensRef.current = [...tokenMap.keys()];
-  }, [active, previewDark]);
+    applyTokenMapToRoot(tokenMap);
+  }, [active, previewDark, applyTokenMapToRoot]);
 
   useEffect(() => {
     document.title = active ? `${active.name} — ${APP_TITLE}` : APP_TITLE;
@@ -459,12 +554,16 @@ function App() {
     if (narrowPanels && selectedTokenName) revealProps();
   }, [narrowPanels, selectedTokenName, revealProps]);
 
-  // Dynamic Google Fonts, scoped per consumer (issue #40): the active system's
-  // families serve Tokens/Preview, Compare owns its picked columns'. Each scope
-  // diffs its own <link>s, so picking a Compare system can no longer
-  // add/remove/rewrite the other tabs' font links, and a patchToken that leaves
-  // families unchanged touches nothing (the hook diffs family sets first).
-  useGoogleFonts(active?.css ?? "", "active");
+  // Dynamic Google Fonts, scoped per consumer (issue #40): derive a compact
+  // key from only `--font-` / `--raw-font-` declarations so non-font Studio
+  // edits never re-parse the full CSS stylesheet.
+  const activeFontCss = useMemo(() => {
+    const css = active?.css ?? "";
+    if (!css) return "";
+    const lines = css.match(/--(?:raw-)?font-[^;\n}]+;/g);
+    return lines ? lines.join("\n") : css;
+  }, [active?.css]);
+  useGoogleFonts(activeFontCss, "active");
   const compareCss = useMemo(
     () => compareView.cols.map((s) => s.css).join("\n"),
     [compareView.cols],
@@ -574,6 +673,7 @@ function App() {
               system={active}
               view={tokensView}
               onAddTokens={openAddTokens}
+              active={tab === "tokens"}
             />
           ) : (
             emptyState
@@ -588,7 +688,18 @@ function App() {
           active={tab === "tokens"}
         />
       ),
-      propsPanel: active && <TokensProps view={tokensView} onPatch={handlePatch} />,
+      propsPanel: active && (
+        <TokensProps
+          view={tokensView}
+          onPatch={handlePatch}
+          system={active}
+          active={tab === "tokens"}
+          onUpdateDna={handleUpdateDna}
+          onPreviewDna={previewSystemDna}
+          onStudioFocus={triggerStudioFocus}
+          previewDarkOverride={previewDark}
+        />
+      ),
     },
     {
       id: "preview",
@@ -598,7 +709,8 @@ function App() {
         <>
           {tab === "preview" && sharedBanner}
           {active ? (
-            <>
+            <div className="dsv-stage-canvas">
+              <StudioBoard focus={studioFocus} />
               <PreviewNotes system={active} error={loadError} onRetry={retry} />
               {shownEntries?.size === 0 && <div className="dsv-err">No sections match “{query.trim()}”.</div>}
               {previewOpened &&
@@ -611,7 +723,7 @@ function App() {
                   />
                 ))}
               <PreviewScopeDialog system={active} />
-            </>
+            </div>
           ) : (
             <PreviewNotes
               system={null}
@@ -642,7 +754,17 @@ function App() {
           }}
         />
       ),
-      propsPanel: <PreviewProps system={active} active={tab === "preview" && propsOpen} />,
+      propsPanel: (
+        <PreviewProps
+          system={active}
+          active={tab === "preview" && propsOpen}
+          onUpdateDna={handleUpdateDna}
+          onPreviewDna={previewSystemDna}
+          onStudioFocus={triggerStudioFocus}
+          previewDarkOverride={previewDark}
+          onToast={pushToast}
+        />
+      ),
     },
     {
       id: "compare",
@@ -678,34 +800,40 @@ function App() {
           }
           brand={<Brand />}
           systemSwitcher={
-            <>
-              <SystemSwitcher
-                systems={systems}
-                active={active}
-                activeSlug={activeSlug}
-                onSelect={handleSelectSystem}
-              />
-              {/* System actions stay beside the switcher (not in the phone's
-                  "More actions" popover): they act on the active system, which
-                  the switcher names, on every tab. */}
-              <SystemMenu
-                system={active}
-                onRename={handleRename}
-                onDuplicate={handleDuplicate}
-                onExportCss={handleExportCss}
-                onExportJson={handleExportJson}
-                onDelete={handleDelete}
-              />
-              {hasDarkTheme && (
-                <IconToggleButton
-                  pressed={previewDark}
-                  onPressedChange={setDarkPreview}
-                  icon={<Icon name={previewDark ? "sun" : "moon"} size={15} />}
-                  labelWhenOn="Switch to light mode"
-                  labelWhenOff="Switch to dark mode"
+            systems.length > 0 ? (
+              <div className="app-sys-group">
+                <SystemSwitcher
+                  systems={systems}
+                  active={active}
+                  activeSlug={activeSlug}
+                  onSelect={handleSelectSystem}
                 />
-              )}
-            </>
+                {hasDarkTheme && (
+                  <button
+                    type="button"
+                    className="app-sys-mode-pill"
+                    data-state={previewDark ? "on" : "off"}
+                    aria-pressed={previewDark}
+                    aria-label="Preview system Light / Dark mode"
+                    title="Preview system Light / Dark mode"
+                    onClick={() => setDarkPreview((v) => !v)}
+                  >
+                    <Icon name={previewDark ? "moon" : "sun"} size={13} />
+                    <span>{previewDark ? "Dark" : "Light"}</span>
+                  </button>
+                )}
+                {/* System actions stay inside the unified system capsule: they
+                    act on the active system on every tab. */}
+                <SystemMenu
+                  system={active}
+                  onRename={handleRename}
+                  onDuplicate={handleDuplicate}
+                  onExportCss={handleExportCss}
+                  onExportJson={handleExportJson}
+                  onDelete={handleDelete}
+                />
+              </div>
+            ) : null
           }
           actions={
             <>
@@ -720,12 +848,25 @@ function App() {
                   <span className="app-pill-reset">Reset</span>
                 </button>
               )}
-              <IconActionButton onClick={copyLink} icon={<Icon name="link" size={15} />} label="Copy link to this view" />
-              <IconActionButton
+              <button
+                type="button"
+                className="app-new-btn"
                 onClick={() => openAdd()}
-                icon={<Icon name="plus" size={15} />}
-                label="Add a design system"
+                aria-label="Add a design system"
+                title="Add a design system"
+              >
+                <Icon name="plus" size={14} />
+                <span>New</span>
+              </button>
+              <span className="app-topbar-divider" aria-hidden="true" />
+              <IconActionButton onClick={copyLink} icon={<Icon name="link" size={15} />} label="Copy link to this view" />
+              <HelpDialog />
+              <IconActionButton
+                onClick={toggleStudioTheme}
+                icon={<Icon name={studioTheme === "dark" ? "sun" : "moon"} size={15} />}
+                label="Studio UI chrome theme (Light / Dark)"
               />
+              <span className="app-topbar-divider" aria-hidden="true" />
               <IconToggleButton
                 pressed={propsOpen}
                 onPressedChange={toggleProps}

@@ -4,11 +4,13 @@
 
 .sys-menu {
   min-width: 14rem;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
   padding: 0.25rem;
-  box-shadow: var(--shadow-surface);
+  box-shadow: var(--app-shadow-md);
   z-index: var(--z-modal);
 }
 
@@ -17,35 +19,34 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-control);
-  font-size: var(--text-sm);
-  color: var(--fg-default);
+  border-radius: var(--app-radius-sm);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg);
   cursor: pointer;
 }
 
 .sys-menu-item code {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--fg-muted);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
 }
 
 .sys-menu-item[data-highlighted] {
-  background: var(--accent-subtle);
+  background: var(--app-surface-hover);
 }
 
 .sys-menu-separator {
   height: 1px;
-  background: var(--border-default);
+  background: var(--app-border-subtle);
   margin: 0.25rem 0.5rem;
 }
 
 .sys-dialog-overlay {
   position: fixed;
   inset: 0;
-  background: var(--bg-interactive);
+  background: var(--app-scrim);
   z-index: var(--z-overlay);
-  /* Wheel/touch chains must stop at the modal, not scroll the page behind. */
   overscroll-behavior: contain;
 }
 
@@ -54,32 +55,31 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  /* The width itself is a token; the viewport clamp only keeps the fixed
-     dialog on-screen on narrow viewports. */
   width: 24rem;
   max-width: calc(100vw - 2rem);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-overlay);
-  background: var(--bg-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
   padding: 1.25rem;
-  box-shadow: var(--shadow-surface);
+  box-shadow: var(--app-shadow-md);
   z-index: var(--z-modal);
   max-height: 90vh;
   overflow-y: auto;
-  /* The dialog is itself the scroll container: keep its own scroll chained. */
   overscroll-behavior: contain;
 }
 
 .sys-dialog-title {
   margin: 0 0 0.25rem;
-  font-size: var(--text-base);
+  font-size: var(--app-font-size-base);
   font-weight: 600;
 }
 
 .sys-dialog-desc {
   margin: 0 0 1rem;
-  font-size: var(--text-sm);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg-muted);
 }
 
 .sys-dialog-actions {
@@ -93,16 +93,16 @@
   flex-direction: column;
   gap: 0.25rem;
   margin-bottom: 0.75rem;
-  font-size: var(--text-sm);
-  color: var(--fg-muted);
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg-muted);
 }
 
 .sys-input {
-  border: 1px solid var(--input-border);
-  border-radius: var(--radius-surface);
-  background: var(--input-bg);
-  color: var(--input-fg);
-  font-size: var(--text-sm);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-size: var(--app-font-size-sm);
   padding: 0.5rem 0.75rem;
   width: 100%;
   box-sizing: border-box;
@@ -111,12 +111,12 @@
 .sys-btn {
   height: 2rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
-  color: var(--fg-default);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-sm);
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -124,7 +124,8 @@
 }
 
 .sys-btn:hover {
-  border-color: var(--border-strong);
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-subtle);
 }
 
 .sys-btn:disabled {
@@ -133,15 +134,13 @@
 }
 
 .sys-btn-primary {
-  background: var(--accent-solid);
-  border-color: var(--accent-solid);
-  color: var(--accent-on-solid);
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-fg);
 }
 
-/* The danger treatment lives only here, inside the delete confirm — the
-   menu's Delete… row itself carries no red. Same pairing as the toolbar's
-   retired danger button: danger text on its designed -subtle surface. */
 .sys-btn-danger {
-  color: var(--danger-text);
-  background: var(--danger-surface);
+  color: var(--app-status-err);
+  background: var(--app-status-err-bg);
+  border-color: var(--app-status-err-border);
 }

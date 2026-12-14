@@ -39,7 +39,10 @@ const NO_ROWS: ContrastRow[] = [];
  * `tokenValueMap`'s css -> groups order — so the audit measures the
  * palette the user is actually shown.
  */
-export function useContrastRows(values: Map<string, string>): {
+export function useContrastRows(
+  values: Map<string, string>,
+  enabled = true,
+): {
   rows: ContrastRow[];
   pairs: ContrastPair[];
 } {
@@ -53,6 +56,7 @@ export function useContrastRows(values: Map<string, string>): {
   const [rows, setRows] = useState<ContrastRow[]>(() => rowsCache.get(values) ?? NO_ROWS);
 
   useEffect(() => {
+    if (!enabled) return;
     const cached = rowsCache.get(values);
     if (cached) {
       setRows(cached);
@@ -92,7 +96,7 @@ export function useContrastRows(values: Map<string, string>): {
     host.remove();
     rowsCache.set(values, next);
     setRows(next);
-  }, [values, pairs]);
+  }, [values, pairs, enabled]);
 
   return { rows, pairs };
 }
