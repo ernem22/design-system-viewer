@@ -37,13 +37,13 @@ describe("OpacityRow", () => {
   it("draws the opacity demo over the accent background", async () => {
     const el = (await renderRow("--opacity-hover", "0.5")).querySelector<HTMLElement>(".tok-shadowbox")!;
     expect(el.style.opacity).toBe("var(--opacity-hover)");
-    expect(el.style.background).toBe("var(--color-accent)");
+    expect(el.style.background).toBe("var(--accent-solid)");
   });
 
   it("sets the background for every opacity row, not just the first", async () => {
     const html = await renderRow("--opacity-disabled", "0.4");
     const boxes = [...html.querySelectorAll<HTMLElement>(".tok-shadowbox")];
     expect(boxes).toHaveLength(1);
-    expect(boxes[0].style.background).toBe("var(--color-accent)");
+    expect(boxes[0].style.background).toBe("var(--accent-solid)");
   });
 });

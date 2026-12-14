@@ -18,9 +18,9 @@ function system(slug: string, name = slug): DesignSystem {
   return {
     slug,
     name,
-    css: ":root { --color-accent: #6366f1; }",
+    css: ":root { --accent-solid: #6366f1; }",
     groups: [
-      { id: "g", label: "Colors", kind: "color", tokens: [{ name: "--color-accent", value: "#6366f1" }] },
+      { id: "g", label: "Colors", kind: "color", tokens: [{ name: "--accent-solid", value: "#6366f1" }] },
     ],
     createdAt: "",
     updatedAt: "",
@@ -77,16 +77,18 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("CompareProps read-only reference summary", () => {
-  it("names the reference once and does not repeat the selected list", async () => {
+describe("CompareProps reference summary & switcher", () => {
+  it("names the reference and lets the user switch baseline among picked systems", async () => {
     const el = await mount([system("aurora", "Aurora"), system("chatgpt", "ChatGPT"), system("claude")]);
 
     expect(propRefName(el)).toBe("Aurora");
-    // No third selection/catalogue list: the rail owns the selected set.
-    expect(el.querySelector(".cmp-props-list")).toBeNull();
-    expect(el.querySelectorAll(".cmp-props .cmp-props-name")).toHaveLength(0);
-    // Other picked systems are named by the columns, not by the props panel.
-    expect(el.querySelector(".cmp-props")?.textContent).not.toContain("ChatGPT");
+    const radios = [...el.querySelectorAll<HTMLButtonElement>('.cmp-props-ref-btn[role="radio"]')];
+    expect(radios).toHaveLength(2);
+    expect(radios[0].getAttribute("aria-checked")).toBe("true");
+    await act(async () => {
+      radios[1].click();
+    });
+    expect(propRefName(el)).toBe("ChatGPT");
   });
 
   it("follows the one selection state and moves the reference with it", async () => {
@@ -195,7 +197,7 @@ describe("CompareProps reference coverage badge below 100% only (#325)", () => {
     const incompleteRef = await mount([figma, full]);
     const pills = [...incompleteRef.querySelectorAll(".cmp-props-pct")];
     expect(pills).toHaveLength(1);
-    expect(pills[0].textContent).toBe("32%");
-    expect(pills[0].getAttribute("title")).toContain("432");
+    expect(pills[0].textContent).toBe(`${Math.round((138 / names.length) * 100)}%`);
+    expect(pills[0].getAttribute("title")).toContain(String(names.length));
   });
 });

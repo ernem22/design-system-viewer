@@ -117,25 +117,27 @@ export function TokensProps({
     const seen: string[] = [];
     for (const [name, value] of values) {
       if (!isFamilyToken(name.replace(/^--/, ""))) continue;
+      if (isRef(value)) continue;
       const first = firstFamily(value);
       if (first && !seen.includes(first)) seen.push(first);
     }
     return seen;
   }, [values]);
   const kindsText = useMemo(() => {
-    const counts = { color: 0, type: 0, length: 0, shadow: 0, motion: 0, other: 0 };
+    const counts = { color: 0, type: 0, length: 0, shadow: 0, motion: 0, component: 0, other: 0 };
     for (const group of categorize(tokens ?? []) as { kind: string; tokens: unknown[] }[]) {
       if (group.kind === "color") counts.color += group.tokens.length;
       else if (group.kind === "type") counts.type += group.tokens.length;
       else if (group.kind === "length") counts.length += group.tokens.length;
       else if (group.kind === "shadow") counts.shadow += group.tokens.length;
       else if (group.kind === "motion") counts.motion += group.tokens.length;
+      else if (group.kind === "component") counts.component += group.tokens.length;
       else counts.other += group.tokens.length;
     }
     return (
       `${counts.color} color · ${counts.type} type · ` +
       `${counts.length} size & spacing · ${counts.shadow} shadow · ` +
-      `${counts.motion} motion · ${counts.other} other`
+      `${counts.motion} motion · ${counts.component} components · ${counts.other} other`
     );
   }, [tokens]);
 
@@ -236,7 +238,7 @@ export function TokensProps({
                 />
                 <div className="tok-inspector-actions">
                   <button className="tok-btn" onClick={() => copyToken(selected)}>
-                    Copy `--name: value;`
+                    Copy declaration
                   </button>
                 </div>
               </>
@@ -254,7 +256,7 @@ export function TokensProps({
                 </div>
                 <div className="tok-inspector-actions">
                   <button className="tok-btn" onClick={() => copyToken(selected)}>
-                    Copy `--name: value;`
+                    Copy declaration
                   </button>
                   <button className="tok-btn tok-btn-primary" onClick={() => setEditing(true)}>
                     Edit

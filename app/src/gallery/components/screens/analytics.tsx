@@ -40,7 +40,7 @@ export default function AnalyticsBody() {
   return (
     <div className="dsv-stack dsv-analytics">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h3 style={{ margin: 0, fontSize: "var(--font-size-lg)" }}>Traffic</h3>
+        <h3 style={{ margin: 0, fontSize: "var(--text-lg)" }}>Traffic</h3>
         <div className="dsv-segmented">
           {(
             [
@@ -62,8 +62,8 @@ export default function AnalyticsBody() {
           style={{
             display: "flex",
             alignItems: "flex-end",
-            gap: "var(--space-1-5)",
-            height: "var(--space-32)",
+            gap: "0.375rem",
+            height: "8rem",
           }}
         >
           {data.bars.map((h, i) => (
@@ -75,31 +75,31 @@ export default function AnalyticsBody() {
                 flex: 1,
                 height: `${h}%`,
                 background:
-                  i === data.bars.length - 1 ? "var(--color-accent)" : "var(--color-accent-muted)",
-                borderRadius: "var(--radius-sm) var(--radius-sm) 0 0",
+                  i === data.bars.length - 1 ? "var(--accent-solid)" : "var(--accent-subtle-hover)",
+                borderRadius: "var(--radius-control) var(--radius-control) 0 0",
               }}
             />
           ))}
         </div>
         <Separator.Root className="dsv-sep" />
-        <div className="dsv-inline" style={{ gap: "var(--space-6)", alignItems: "center" }}>
+        <div className="dsv-inline" style={{ gap: "1.5rem", alignItems: "center" }}>
           <svg width="140" height="48" viewBox="0 0 140 48" aria-hidden="true">
             <path
               d="M0,36 L24,30 L48,33 L72,20 L96,24 L120,10 L140,14"
               fill="none"
-              stroke="var(--color-accent)"
+              stroke="var(--accent-solid)"
               strokeWidth="2"
               strokeLinecap="round"
             />
           </svg>
           <svg width="56" height="56" viewBox="0 0 72 72" aria-hidden="true">
-            <circle cx="36" cy="36" r="28" fill="none" stroke="var(--color-surface-sunken)" strokeWidth="10" />
+            <circle cx="36" cy="36" r="28" fill="none" stroke="var(--bg-sunken)" strokeWidth="10" />
             <circle
               cx="36"
               cy="36"
               r="28"
               fill="none"
-              stroke="var(--color-accent)"
+              stroke="var(--accent-solid)"
               strokeWidth="10"
               strokeDasharray="110 176"
               strokeLinecap="round"

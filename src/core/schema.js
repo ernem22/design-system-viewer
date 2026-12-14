@@ -1,229 +1,273 @@
-// Canonical token reference — the "complete" corporate design-system set.
-// Used only to compute coverage (present / missing / extra). It never blocks
-// a save; a system may define any subset and fill gaps later via merge.
+// Canonical v2 token reference — 3-tier Radix contract.
+// Tier 1: Primitives (--raw-*)
+// Tier 2: Semantic roles
+// Tier 3: Radix component contract (references Tier 2 only)
 
 const t = (...names) => names;
 
-const STATE_SLOTS = ["", "-subtle", "-muted", "-border", "-text"];
-const stateTokens = (role) => [
-  ...STATE_SLOTS.map((s) => `--color-${role}${s}`),
-  `--color-on-${role}`,
-];
-
-/** @type {{ id: string, label: string, tokens: string[] }[]} */
+/** @type {{ id: string, label: string, tier: 1 | 2 | 3, tokens: string[] }[]} */
 export const REFERENCE = [
-  { id: "color-surface", label: "Surface / Elevation", tokens: t(
-    "--color-bg", "--color-surface", "--color-surface-raised", "--color-surface-overlay", "--color-surface-sunken",
-    "--color-surface-inverse",
-  ) },
-  { id: "color-text", label: "Text", tokens: t(
-    "--color-text", "--color-text-secondary", "--color-text-muted", "--color-text-disabled", "--color-text-link", "--color-text-inverse",
-    "--color-text-link-hover", "--color-text-on-accent",
-  ) },
-  { id: "color-border", label: "Border / Divider", tokens: t(
-    "--color-border", "--color-border-subtle", "--color-border-strong", "--color-divider",
-  ) },
-  { id: "color-accent", label: "Accent / Brand", tokens: t(
-    "--color-accent", "--color-accent-hover", "--color-accent-active", "--color-accent-subtle",
-    "--color-accent-muted", "--color-accent-border", "--color-accent-text", "--color-on-accent",
-    "--color-accent-secondary", "--color-accent-secondary-subtle",
-  ) },
-  { id: "color-disabled", label: "Disabled / Inert", tokens: t(
-    "--color-surface-disabled", "--color-border-disabled", "--color-icon-disabled",
-  ) },
-  { id: "color-input", label: "Form / Input", tokens: t(
-    "--color-input-bg", "--color-input-border", "--color-input-border-focus", "--color-input-placeholder",
-    "--color-input-bg-hover", "--color-input-bg-disabled",
-    "--color-input-border-hover", "--color-input-border-error",
-    "--color-input-text", "--color-input-icon",
-  ) },
-  { id: "color-brand", label: "Brand Scale (primitive)", tokens: t(
-    "--color-brand-50", "--color-brand-100", "--color-brand-200", "--color-brand-300", "--color-brand-400",
-    "--color-brand-500", "--color-brand-600", "--color-brand-700", "--color-brand-800", "--color-brand-900",
-  ) },
-  { id: "color-neutral", label: "Neutral Scale", tokens: t(
-    "--color-neutral-50", "--color-neutral-100", "--color-neutral-200", "--color-neutral-300", "--color-neutral-400",
-    "--color-neutral-500", "--color-neutral-600", "--color-neutral-700", "--color-neutral-800", "--color-neutral-900",
-    "--color-neutral-950", "--color-neutral-1000",
-  ) },
-  { id: "color-chart", label: "Data Visualization", tokens: t(
-    "--color-chart-1", "--color-chart-2", "--color-chart-3", "--color-chart-4",
-    "--color-chart-5", "--color-chart-6", "--color-chart-7", "--color-chart-8",
-    "--color-chart-grid", "--color-chart-axis", "--color-chart-tooltip-bg",
-  ) },
-  { id: "color-interaction", label: "Interaction", tokens: t(
-    "--color-focus-ring", "--color-hover-overlay", "--color-active-overlay", "--color-selected",
-    "--color-selected-subtle", "--color-pressed-overlay",
-  ) },
-  { id: "color-state", label: "Semantic State", tokens: t(
-    ...stateTokens("success"), ...stateTokens("warning"), ...stateTokens("danger"), ...stateTokens("info"),
-  ) },
-  { id: "color-alpha", label: "Alpha / Overlay", tokens: t(
-    "--color-scrim", "--color-shadow", "--color-tint-subtle",
-  ) },
-  { id: "font-family", label: "Font Family", tokens: t("--font-sans", "--font-serif", "--font-mono", "--font-display") },
-  { id: "font-display", label: "Display Size", tokens: t(
-    "--font-size-display-xs", "--font-size-display-sm", "--font-size-display-md",
-    "--font-size-display-lg", "--font-size-display-xl",
-  ) },
-  { id: "font-size", label: "Font Size", tokens: t(
-    "--font-size-xs", "--font-size-sm", "--font-size-base", "--font-size-lg", "--font-size-xl",
-    "--font-size-2xl", "--font-size-3xl", "--font-size-4xl", "--font-size-5xl",
-    "--font-size-6xl", "--font-size-7xl",
-  ) },
-  { id: "font-weight", label: "Font Weight", tokens: t(
-    "--font-weight-light", "--font-weight-regular", "--font-weight-medium", "--font-weight-semibold", "--font-weight-bold",
-  ) },
-  { id: "line-height", label: "Line Height", tokens: t(
-    "--line-height-tight", "--line-height-snug", "--line-height-normal", "--line-height-relaxed",
-    "--line-height-none", "--line-height-loose",
-  ) },
-  { id: "letter-spacing", label: "Letter Spacing", tokens: t(
-    "--letter-spacing-tight", "--letter-spacing-normal", "--letter-spacing-wide", "--letter-spacing-wider",
-    "--letter-spacing-tighter",
-  ) },
-  { id: "text-measure", label: "Text Measure", tokens: t(
-    "--text-measure-xs", "--text-measure-sm", "--text-measure-md",
-    "--text-measure-lg", "--text-measure-xl", "--text-measure-wide",
-  ) },
-  { id: "spacing", label: "Spacing", tokens: t(
-    "--space-0", "--space-px", "--space-0-5", "--space-1", "--space-1-5", "--space-2", "--space-2-5", "--space-3", "--space-3-5", "--space-4",
-    "--space-5", "--space-6", "--space-7", "--space-8", "--space-10", "--space-12", "--space-14", "--space-16", "--space-20", "--space-24",
-    "--space-28", "--space-32", "--space-40", "--space-48", "--space-56", "--space-64", "--space-72", "--space-80", "--space-96",
-  ) },
-  { id: "section-spacing", label: "Section Spacing", tokens: t(
-    "--section-space-xs", "--section-space-sm", "--section-space-md", "--section-space-lg",
-    "--section-space-xl", "--section-space-2xl", "--section-space-3xl",
-  ) },
-  { id: "radius", label: "Border Radius", tokens: t(
-    "--radius-none", "--radius-xs", "--radius-sm", "--radius-md", "--radius-lg", "--radius-xl", "--radius-2xl", "--radius-3xl", "--radius-full",
-  ) },
-  { id: "border-width", label: "Border Width", tokens: t(
-    "--border-width-none", "--border-width-thin", "--border-width-medium", "--border-width-thick",
-  ) },
-  { id: "layout", label: "Layout / Grid", tokens: t(
-    "--container-max-width-xs", "--container-max-width-sm", "--container-max-width-md", "--container-max-width-lg",
-    "--container-max-width-xl", "--container-max-width-2xl",
-    "--container-padding-sm", "--container-padding-md", "--container-padding-lg", "--container-padding-xl", "--container-padding-2xl",
-    "--grid-columns", "--grid-columns-sm", "--grid-columns-md", "--grid-columns-lg", "--grid-columns-xl",
-    "--grid-gutter", "--grid-gutter-sm", "--grid-gutter-md", "--grid-gutter-lg", "--grid-gutter-xl",
-    "--grid-margin-sm", "--grid-margin-md", "--grid-margin-lg", "--grid-margin-xl",
-  ) },
-  { id: "composition", label: "Composition", tokens: t(
-    "--composition-max-width", "--composition-max-width-wide", "--composition-max-width-narrow",
-    "--composition-gutter",
-    "--composition-offset-sm", "--composition-offset-md", "--composition-offset-lg",
-    "--composition-overlap-sm", "--composition-overlap-md", "--composition-overlap-lg",
-    "--composition-aspect-wide", "--composition-aspect-standard", "--composition-aspect-square", "--composition-aspect-portrait",
-  ) },
-  { id: "media", label: "Media", tokens: t(
-    "--media-radius", "--media-radius-sm", "--media-radius-lg", "--media-radius-xl",
-    "--media-aspect-wide", "--media-aspect-video", "--media-aspect-standard", "--media-aspect-square", "--media-aspect-portrait",
-    "--media-overlay", "--media-overlay-subtle", "--media-overlay-strong",
-  ) },
-  { id: "size", label: "Sizes", tokens: t(
-    "--size-icon-xs", "--size-icon-sm", "--size-icon-md", "--size-icon-lg", "--size-icon-xl",
-    "--size-control-xs", "--size-control-sm", "--size-control-md", "--size-control-lg", "--size-control-xl",
-    "--size-avatar-xs", "--size-avatar-sm", "--size-avatar-md", "--size-avatar-lg", "--size-avatar-xl",
-    "--size-header-height", "--size-header-height-mobile",
-    "--size-sidebar-width", "--size-sidebar-width-collapsed",
-  ) },
-  { id: "control-geometry", label: "Control Geometry", tokens: t(
-    "--control-padding-x-xs", "--control-padding-x-sm", "--control-padding-x-md", "--control-padding-x-lg", "--control-padding-x-xl",
-    "--control-padding-y-xs", "--control-padding-y-sm", "--control-padding-y-md", "--control-padding-y-lg", "--control-padding-y-xl",
-    "--control-radius", "--control-border-width", "--control-icon-gap",
-  ) },
-  { id: "iconography", label: "Iconography", tokens: t(
-    "--icon-stroke-width-thin", "--icon-stroke-width", "--icon-stroke-width-medium", "--icon-stroke-width-bold",
-    "--icon-gap-xs", "--icon-gap-sm", "--icon-gap-md",
-  ) },
-  { id: "shadow", label: "Shadow / Elevation", tokens: t(
-    "--shadow-xs", "--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-xl", "--shadow-2xl",
-    "--shadow-inner", "--shadow-focus", "--shadow-outline",
-  ) },
-  { id: "glow", label: "Glow / Light Effects", tokens: t(
-    "--glow-sm", "--glow-md", "--glow-lg", "--glow-xl",
-  ) },
-  { id: "blur", label: "Blur", tokens: t(
-    "--blur-sm", "--blur-md", "--blur-lg", "--blur-xl",
-  ) },
-  { id: "gradient", label: "Gradient", tokens: t(
-    "--gradient-brand", "--gradient-brand-subtle", "--gradient-surface", "--gradient-surface-subtle",
-    "--gradient-glow", "--gradient-fade", "--gradient-hero",
-  ) },
-  { id: "opacity", label: "Opacity", tokens: t(
-    "--opacity-hover", "--opacity-disabled",
-    "--opacity-active", "--opacity-selected", "--opacity-muted", "--opacity-overlay",
-  ) },
-  { id: "duration", label: "Duration", tokens: t(
-    "--duration-instant", "--duration-fast", "--duration-normal", "--duration-slow", "--duration-slower", "--duration-slowest",
-  ) },
-  { id: "motion-distance", label: "Motion Distance", tokens: t(
-    "--motion-distance-xs", "--motion-distance-sm", "--motion-distance-md", "--motion-distance-lg", "--motion-distance-xl",
-  ) },
-  { id: "motion-scale", label: "Motion Scale", tokens: t(
-    "--motion-scale-hover", "--motion-scale-active", "--motion-scale-enter", "--motion-scale-exit",
-  ) },
-  { id: "motion-blur", label: "Motion Blur", tokens: t(
-    "--motion-blur-enter", "--motion-blur-exit",
-  ) },
-  { id: "easing", label: "Easing", tokens: t(
-    "--ease-linear", "--ease-in", "--ease-out", "--ease-in-out", "--ease-spring", "--ease-bounce",
-    "--ease-smooth", "--ease-emphasized",
-  ) },
-  { id: "motion", label: "Semantic Motion", tokens: t(
-    "--motion-enter", "--motion-exit", "--motion-hover", "--motion-press",
-    "--motion-reveal", "--motion-layout", "--motion-modal", "--motion-page",
-  ) },
-  { id: "z-index", label: "Z-Index", tokens: t(
-    "--z-base", "--z-dropdown", "--z-sticky", "--z-overlay", "--z-modal", "--z-popover", "--z-toast", "--z-tooltip",
-    "--z-raised",
-  ) },
-  { id: "breakpoint", label: "Breakpoint", tokens: t(
-    "--breakpoint-xs", "--breakpoint-sm", "--breakpoint-md", "--breakpoint-lg", "--breakpoint-xl", "--breakpoint-2xl",
-  ) },
-  { id: "accessibility", label: "Accessibility", tokens: t(
-    "--focus-ring-width", "--focus-ring-offset", "--focus-ring-radius", "--touch-target-min",
-  ) },
-  { id: "component-button", label: "Component / Button", tokens: t(
-    "--button-height-sm", "--button-height-md", "--button-height-lg", "--button-height-xl",
-    "--button-padding-x-sm", "--button-padding-x-md", "--button-padding-x-lg", "--button-padding-x-xl",
-    "--button-radius", "--button-icon-size", "--button-gap",
-  ) },
-  { id: "component-card", label: "Component / Card", tokens: t(
-    "--card-padding-sm", "--card-padding-md", "--card-padding-lg", "--card-padding-xl",
-    "--card-radius", "--card-border-width", "--card-shadow",
-  ) },
-  { id: "component-nav", label: "Component / Navigation", tokens: t(
-    "--nav-height", "--nav-padding-x", "--nav-gap", "--nav-item-height", "--nav-item-radius",
-  ) },
-  { id: "component-badge", label: "Component / Badge", tokens: t(
-    "--badge-height-sm", "--badge-height-md", "--badge-padding-x", "--badge-radius", "--badge-gap",
-  ) },
-  { id: "component-modal", label: "Component / Modal", tokens: t(
-    "--modal-width-sm", "--modal-width-md", "--modal-width-lg", "--modal-width-xl",
-    "--modal-padding", "--modal-radius", "--modal-shadow",
-  ) },
-  { id: "component-tooltip", label: "Component / Tooltip", tokens: t(
-    "--tooltip-max-width", "--tooltip-padding-x", "--tooltip-padding-y", "--tooltip-radius",
-  ) },
-  { id: "component-input", label: "Component / Input", tokens: t(
-    "--input-height-sm", "--input-height-md", "--input-height-lg",
-    "--input-padding-x", "--input-padding-y", "--input-radius", "--input-border-width",
-  ) },
-  { id: "component-avatar", label: "Component / Avatar", tokens: t(
-    "--avatar-ring-width", "--avatar-ring-color", "--avatar-group-overlap",
-  ) },
-  { id: "component-divider", label: "Component / Divider", tokens: t(
-    "--divider-width", "--divider-spacing",
-  ) },
-  { id: "component-overlay", label: "Component / Overlay", tokens: t(
-    "--overlay-opacity", "--overlay-blur", "--overlay-radius",
-  ) },
-  { id: "responsive", label: "Responsive Layout", tokens: t(
-    "--mobile-page-padding", "--mobile-section-spacing", "--mobile-content-gap", "--mobile-grid-gap",
-    "--desktop-page-padding", "--desktop-section-spacing", "--desktop-content-gap", "--desktop-grid-gap",
-  ) },
+  // ---- Tier 1: Primitives ----
+  {
+    id: "raw-neutral",
+    label: "Tier 1 / Neutral 1–12",
+    tier: 1,
+    tokens: t(
+      "--raw-neutral-1", "--raw-neutral-2", "--raw-neutral-3", "--raw-neutral-4",
+      "--raw-neutral-5", "--raw-neutral-6", "--raw-neutral-7", "--raw-neutral-8",
+      "--raw-neutral-9", "--raw-neutral-10", "--raw-neutral-11", "--raw-neutral-12",
+    ),
+  },
+  {
+    id: "raw-accent",
+    label: "Tier 1 / Accent 1–12",
+    tier: 1,
+    tokens: t(
+      "--raw-accent-1", "--raw-accent-2", "--raw-accent-3", "--raw-accent-4",
+      "--raw-accent-5", "--raw-accent-6", "--raw-accent-7", "--raw-accent-8",
+      "--raw-accent-9", "--raw-accent-10", "--raw-accent-11", "--raw-accent-12",
+    ),
+  },
+  {
+    id: "raw-status",
+    label: "Tier 1 / Status Primitives",
+    tier: 1,
+    tokens: t(
+      "--raw-danger-surface", "--raw-danger-border", "--raw-danger-solid", "--raw-danger-hover", "--raw-danger-text",
+      "--raw-success-surface", "--raw-success-border", "--raw-success-solid", "--raw-success-text",
+      "--raw-warning-surface", "--raw-warning-border", "--raw-warning-solid", "--raw-warning-text",
+      "--raw-info-surface", "--raw-info-border", "--raw-info-solid", "--raw-info-text",
+    ),
+  },
+  {
+    id: "raw-font",
+    label: "Tier 1 / Font Stacks",
+    tier: 1,
+    tokens: t("--raw-font-serif", "--raw-font-sans", "--raw-font-mono"),
+  },
+  {
+    id: "raw-radius",
+    label: "Tier 1 / Radius Scale",
+    tier: 1,
+    tokens: t(
+      "--raw-radius-none", "--raw-radius-xs", "--raw-radius-sm",
+      "--raw-radius-md", "--raw-radius-lg", "--raw-radius-full",
+    ),
+  },
+  {
+    id: "raw-space",
+    label: "Tier 1 / Space Scale",
+    tier: 1,
+    tokens: t(
+      "--raw-space-1", "--raw-space-2", "--raw-space-3", "--raw-space-4", "--raw-space-5",
+      "--raw-space-6", "--raw-space-8", "--raw-space-10", "--raw-space-12", "--raw-space-16",
+    ),
+  },
+
+  // ---- Tier 2: Semantic Roles ----
+  {
+    id: "semantic-surface",
+    label: "Tier 2 / Surfaces",
+    tier: 2,
+    tokens: t(
+      "--bg-canvas", "--bg-subtle", "--bg-surface", "--bg-sunken",
+      "--bg-inverse", "--bg-inverse-hover", "--bg-inverse-subtle", "--bg-scrim",
+      "--bg-interactive", "--bg-interactive-hover", "--bg-interactive-active", "--bg-disabled",
+    ),
+  },
+  {
+    id: "semantic-foreground",
+    label: "Tier 2 / Foreground",
+    tier: 2,
+    tokens: t(
+      "--fg-default", "--fg-muted", "--fg-subtle", "--fg-disabled",
+      "--fg-inverse", "--fg-link", "--fg-link-hover",
+    ),
+  },
+  {
+    id: "semantic-accent",
+    label: "Tier 2 / Accent",
+    tier: 2,
+    tokens: t(
+      "--accent-solid", "--accent-solid-hover", "--accent-subtle", "--accent-subtle-hover",
+      "--accent-border", "--accent-text", "--accent-on-solid",
+    ),
+  },
+  {
+    id: "semantic-status",
+    label: "Tier 2 / Status",
+    tier: 2,
+    tokens: t(
+      "--danger-surface", "--danger-border", "--danger-solid", "--danger-hover", "--danger-text", "--danger-on-solid",
+      "--success-surface", "--success-border", "--success-solid", "--success-text", "--success-on-solid",
+      "--warning-surface", "--warning-border", "--warning-solid", "--warning-text", "--warning-on-solid",
+      "--info-surface", "--info-border", "--info-solid", "--info-text", "--info-on-solid",
+    ),
+  },
+  {
+    id: "semantic-border",
+    label: "Tier 2 / Borders",
+    tier: 2,
+    tokens: t(
+      "--border-subtle", "--border-default", "--border-hover", "--border-strong",
+      "--border-focus", "--border-width", "--border-width-strong",
+    ),
+  },
+  {
+    id: "semantic-elevation",
+    label: "Tier 2 / Elevation & Material",
+    tier: 2,
+    tokens: t(
+      "--shadow-control", "--shadow-surface", "--shadow-popover", "--shadow-modal",
+      "--backdrop-surface", "--backdrop-overlay", "--focus-ring",
+    ),
+  },
+  {
+    id: "semantic-typography",
+    label: "Tier 2 / Typography",
+    tier: 2,
+    tokens: t(
+      "--font-heading", "--font-body", "--font-mono",
+      "--heading-weight", "--heading-tracking",
+      "--label-font", "--label-transform", "--label-tracking",
+      "--text-xs", "--text-sm", "--text-base", "--text-lg", "--text-xl", "--text-2xl", "--text-3xl",
+      "--leading-tight", "--leading-normal", "--leading-relaxed",
+    ),
+  },
+  {
+    id: "semantic-geometry",
+    label: "Tier 2 / Geometry & Density",
+    tier: 2,
+    tokens: t(
+      "--radius-control", "--radius-surface", "--radius-overlay", "--radius-badge",
+      "--control-h-sm", "--control-h-md", "--control-h-lg",
+      "--control-px-sm", "--control-px-md", "--control-px-lg",
+      "--space-gap", "--space-card", "--space-dialog", "--space-section",
+    ),
+  },
+  {
+    id: "semantic-motion",
+    label: "Tier 2 / Motion",
+    tier: 2,
+    tokens: t(
+      "--duration-fast", "--duration-normal", "--duration-overlay",
+      "--ease-default", "--ease-overlay",
+      "--motion-press-transform", "--motion-hover-transform",
+    ),
+  },
+  {
+    id: "semantic-charts",
+    label: "Tier 2 / Charts",
+    tier: 2,
+    tokens: t(
+      "--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6",
+      "--chart-grid", "--chart-axis",
+    ),
+  },
+  {
+    id: "semantic-z",
+    label: "Tier 2 / Z-Index",
+    tier: 2,
+    tokens: t(
+      "--z-sticky", "--z-overlay", "--z-modal", "--z-popover", "--z-toast", "--z-tooltip",
+    ),
+  },
+
+  // ---- Tier 3: Radix Component Contract ----
+  {
+    id: "component-button",
+    label: "Tier 3 / Button",
+    tier: 3,
+    tokens: t(
+      "--btn-radius", "--btn-font", "--btn-weight",
+      "--btn-primary-bg", "--btn-primary-bg-hover", "--btn-primary-fg", "--btn-primary-border", "--btn-primary-shadow",
+      "--btn-secondary-bg", "--btn-secondary-bg-hover", "--btn-secondary-fg", "--btn-secondary-border",
+      "--btn-outline-bg", "--btn-outline-bg-hover", "--btn-outline-fg", "--btn-outline-border",
+      "--btn-ghost-bg", "--btn-ghost-bg-hover", "--btn-ghost-fg",
+      "--btn-danger-bg", "--btn-danger-bg-hover", "--btn-danger-fg", "--btn-danger-border",
+    ),
+  },
+  {
+    id: "component-card",
+    label: "Tier 3 / Card",
+    tier: 3,
+    tokens: t(
+      "--card-bg", "--card-fg", "--card-border", "--card-border-width",
+      "--card-shadow", "--card-backdrop", "--card-radius", "--card-padding",
+    ),
+  },
+  {
+    id: "component-input",
+    label: "Tier 3 / Input",
+    tier: 3,
+    tokens: t(
+      "--input-bg", "--input-bg-hover", "--input-fg", "--input-placeholder",
+      "--input-border", "--input-border-hover", "--input-border-focus", "--input-radius",
+    ),
+  },
+  {
+    id: "component-controls",
+    label: "Tier 3 / Radix Controls",
+    tier: 3,
+    tokens: t(
+      "--control-track-bg", "--control-track-border",
+      "--control-checked-bg", "--control-checked-border",
+      "--control-indicator-fg", "--control-thumb-bg", "--control-thumb-border",
+    ),
+  },
+  {
+    id: "component-nav",
+    label: "Tier 3 / Navigation",
+    tier: 3,
+    tokens: t(
+      "--nav-height", "--nav-bg", "--nav-fg", "--nav-border",
+      "--nav-item-hover-bg", "--nav-item-active-bg", "--nav-item-active-fg",
+    ),
+  },
+  {
+    id: "component-tabs",
+    label: "Tier 3 / Tabs & Accordion",
+    tier: 3,
+    tokens: t(
+      "--tabs-list-bg", "--tabs-list-border", "--tabs-trigger-fg",
+      "--tabs-trigger-active-bg", "--tabs-trigger-active-fg", "--tabs-indicator",
+    ),
+  },
+  {
+    id: "component-dialog",
+    label: "Tier 3 / Dialog & Sheet",
+    tier: 3,
+    tokens: t(
+      "--dialog-bg", "--dialog-fg", "--dialog-border", "--dialog-shadow",
+      "--dialog-scrim", "--dialog-backdrop", "--dialog-radius", "--dialog-padding",
+    ),
+  },
+  {
+    id: "component-popover",
+    label: "Tier 3 / Popover & Menu",
+    tier: 3,
+    tokens: t(
+      "--popover-bg", "--popover-fg", "--popover-border", "--popover-shadow",
+      "--popover-backdrop", "--popover-radius",
+      "--popover-item-highlighted-bg", "--popover-item-highlighted-fg",
+    ),
+  },
+  {
+    id: "component-tooltip",
+    label: "Tier 3 / Tooltip",
+    tier: 3,
+    tokens: t("--tooltip-bg", "--tooltip-fg", "--tooltip-radius"),
+  },
+  {
+    id: "component-badge-table",
+    label: "Tier 3 / Badge & Table",
+    tier: 3,
+    tokens: t(
+      "--badge-bg", "--badge-fg", "--badge-border",
+      "--badge-accent-bg", "--badge-accent-fg", "--badge-radius", "--badge-font",
+      "--table-header-bg", "--table-header-fg", "--table-row-hover", "--table-border",
+    ),
+  },
 ];
 
 export const REFERENCE_TOKEN_COUNT = REFERENCE.reduce((n, g) => n + g.tokens.length, 0);
@@ -232,9 +276,7 @@ const ALL_REFERENCE_NAMES = new Set(REFERENCE.flatMap((g) => g.tokens));
 
 /**
  * Emit a fill-in-the-blanks `:root { … }` skeleton, grouped with comment
- * headers. Pass a subset of names to scaffold only those (e.g. the missing
- * ones); omit for the full reference set. Empty `--x: ;` lines are dropped by
- * the parser, so unfilled tokens never enter a system.
+ * headers. Pass a subset of names to scaffold only those; omit for the full v2 set.
  * @param {string[]} [names]
  */
 export function templateCss(names) {
@@ -249,7 +291,7 @@ export function templateCss(names) {
 }
 
 /**
- * Compare a system's token names against the reference set.
+ * Compare a system's token names against the v2 reference set.
  * @param {string[]} tokenNames
  */
 export function coverage(tokenNames) {
@@ -257,10 +299,11 @@ export function coverage(tokenNames) {
   const groups = REFERENCE.map((g) => {
     const present = g.tokens.filter((name) => have.has(name));
     const missing = g.tokens.filter((name) => !have.has(name));
-    return { id: g.id, label: g.label, expected: g.tokens.length, present, missing };
+    return { id: g.id, label: g.label, tier: g.tier, expected: g.tokens.length, present, missing };
   });
   const extra = [...have].filter((name) => !ALL_REFERENCE_NAMES.has(name)).sort();
   const presentCount = groups.reduce((n, g) => n + g.present.length, 0);
+  const pct = REFERENCE_TOKEN_COUNT ? Math.round((presentCount / REFERENCE_TOKEN_COUNT) * 100) : 0;
   return {
     groups,
     extra,
@@ -268,5 +311,8 @@ export function coverage(tokenNames) {
     present: presentCount,
     missing: REFERENCE_TOKEN_COUNT - presentCount,
     extraCount: extra.length,
+    pct,
   };
 }
+
+export const computeCoverage = coverage;

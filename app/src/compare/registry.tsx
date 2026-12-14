@@ -17,6 +17,15 @@ import { COMPONENT_ENTRIES } from "../gallery/components/index.ts";
 import { EXTRA_SECTION_IDS } from "../gallery/registry.ts";
 import type { GalleryEntry } from "../gallery/registry.ts";
 import { Icon } from "../lib/icons.tsx";
+import "../gallery/components/forms.css";
+import "../gallery/components/navigation.css";
+import "../gallery/components/layout.css";
+import "../gallery/components/feedback.css";
+import "../gallery/components/overlays.css";
+import "../gallery/components/status.css";
+import "../gallery/components/dataDisplay.css";
+import "../gallery/components/patterns.css";
+import "../gallery/components/screens/screens.css";
 
 const Buttons = () => (
   <div className="cmp-stack">
@@ -142,14 +151,14 @@ const Selects = () => {
 const Cards = () => (
   <div className="cmp-stack">
     <div className="dsv-card">
-      <div style={{ fontWeight: "var(--font-weight-semibold)", marginBottom: "var(--space-1)" }}>Card title</div>
-      <div className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>
+      <div style={{ fontWeight: "600", marginBottom: "0.25rem" }}>Card title</div>
+      <div className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>
         Shadow, border, radius tokens.
       </div>
     </div>
     <div className="dsv-card dsv-card--raised">
       <div className="dsv-inline" style={{ justifyContent: "space-between" }}>
-        <span style={{ fontWeight: "var(--font-weight-medium)" }}>Elevated</span>
+        <span style={{ fontWeight: "500" }}>Elevated</span>
         <span className="dsv-badge dsv-badge--success">Active</span>
       </div>
     </div>
@@ -226,7 +235,7 @@ const Progressy = () => (
       <Progress.Indicator className="dsv-progress-indicator" style={{ width: "66%" }} />
     </Progress.Root>
     <div className="dsv-inline">
-      <span className="dsv-spinner" /> <span className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>Loading</span>
+      <span className="dsv-spinner" /> <span className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>Loading</span>
     </div>
   </div>
 );
@@ -235,10 +244,10 @@ const LoginCard = () => {
   const id = useCompareIdPrefix();
   return (
     <div className="dsv-card dsv-card--raised">
-      <div style={{ fontSize: "var(--font-size-lg)", fontWeight: "var(--font-weight-semibold)", marginBottom: "var(--space-1)" }}>
+      <div style={{ fontSize: "var(--text-lg)", fontWeight: "600", marginBottom: "0.25rem" }}>
         Sign in
       </div>
-      <div className="dsv-muted" style={{ fontSize: "var(--font-size-sm)", marginBottom: "var(--space-4)" }}>
+      <div className="dsv-muted" style={{ fontSize: "var(--text-sm)", marginBottom: "1rem" }}>
         Access your account
       </div>
       <div className="cmp-stack">

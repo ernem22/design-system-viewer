@@ -14,20 +14,20 @@ const FILTERS = ["All", "Deploys", "Members", "Billing"];
 
 function nodeStyle(tone: string): CSSProperties | undefined {
   if (tone === "success")
-    return { background: "var(--color-success-subtle)", borderColor: "var(--color-success)" };
+    return { background: "var(--success-surface)", borderColor: "var(--success-solid)" };
   if (tone === "danger")
-    return { background: "var(--color-danger-subtle)", borderColor: "var(--color-danger)" };
+    return { background: "var(--danger-surface)", borderColor: "var(--danger-solid)" };
   if (tone === "warning")
-    return { background: "var(--color-warning-subtle)", borderColor: "var(--color-warning)" };
-  return { background: "var(--color-info-subtle)", borderColor: "var(--color-info)" };
+    return { background: "var(--warning-surface)", borderColor: "var(--warning-solid)" };
+  return { background: "var(--info-surface)", borderColor: "var(--info-solid)" };
 }
 
 export default function ActivityBody() {
   const [f, setF] = useState("All");
   return (
     <div style={{ maxWidth: 560, margin: "0 auto" }}>
-      <h3 style={{ margin: "0 0 var(--space-4)", fontSize: "var(--font-size-lg)" }}>Activity</h3>
-      <div className="dsv-segmented" style={{ marginBottom: "var(--space-4)" }}>
+      <h3 style={{ margin: "0 0 1rem", fontSize: "var(--text-lg)" }}>Activity</h3>
+      <div className="dsv-segmented" style={{ marginBottom: "1rem" }}>
         {FILTERS.map((x) => (
           <button key={x} aria-pressed={f === x} onClick={() => setF(x)}>
             {x}

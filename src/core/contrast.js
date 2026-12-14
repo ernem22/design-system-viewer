@@ -37,16 +37,18 @@ export function rating(ratio) {
   return { label: "Fail", pass: false };
 }
 
-// Foreground / background token pairs worth checking, with a human label.
+// Foreground / background v2 token pairs worth checking, with a human label.
 export const CONTRAST_PAIRS = [
-  ["--color-text", "--color-bg", "Body text"],
-  ["--color-text", "--color-surface", "Surface text"],
-  ["--color-text-secondary", "--color-surface", "Secondary text"],
-  ["--color-text-muted", "--color-surface", "Muted text"],
-  ["--color-text-link", "--color-bg", "Link"],
-  ["--color-on-accent", "--color-accent", "On accent"],
-  ["--color-on-success", "--color-success", "On success"],
-  ["--color-on-warning", "--color-warning", "On warning"],
-  ["--color-on-danger", "--color-danger", "On danger"],
-  ["--color-on-info", "--color-info", "On info"],
+  ["--fg-default", "--bg-canvas", "Body text"],
+  ["--fg-default", "--bg-surface", "Surface text"],
+  ["--fg-muted", "--bg-canvas", "Muted on canvas"],
+  ["--fg-muted", "--bg-surface", "Muted on surface"],
+  ["--fg-link", "--bg-canvas", "Link"],
+  ["--accent-on-solid", "--accent-solid", "On accent"],
+  ["--btn-primary-fg", "--btn-primary-bg", "Primary button"],
+  ["--nav-fg", "--nav-bg", "Navigation"],
+  ["--danger-on-solid", "--danger-solid", "On danger"],
+  ["--success-on-solid", "--success-solid", "On success"],
+  ["--warning-on-solid", "--warning-solid", "On warning"],
+  ["--info-on-solid", "--info-solid", "On info"],
 ];

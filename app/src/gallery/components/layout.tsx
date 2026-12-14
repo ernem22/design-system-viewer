@@ -167,7 +167,7 @@ export default function LayoutBody() {
                   <div key={i} className="dsv-shell-metrics-grid-cell" data-parity={i % 2 ? "odd" : "even"} />
                 ))}
               </div>
-              <div className="dsv-muted dsv-shell-metrics-grid-caption">repeat(var(--grid-columns)) · gap var(--grid-gutter)</div>
+              <div className="dsv-muted dsv-shell-metrics-grid-caption">repeat(12) · gap var(--space-gap)</div>
             </div>
           </div>
           <div className="dsv-inline dsv-shell-metrics-avatars">

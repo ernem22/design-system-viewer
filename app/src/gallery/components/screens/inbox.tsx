@@ -23,13 +23,13 @@ export default function InboxBody() {
     <div className="dsv-inbox">
       <div
         style={{
-          borderRight: "var(--border-width-thin) solid var(--color-divider)",
-          background: "var(--color-surface)",
+          borderRight: "var(--border-width) solid var(--border-subtle)",
+          background: "var(--bg-surface)",
         }}
       >
         <div
           className="dsv-inline"
-          style={{ padding: "var(--space-3)", borderBottom: "var(--border-width-thin) solid var(--color-divider)" }}
+          style={{ padding: "0.75rem", borderBottom: "var(--border-width) solid var(--border-subtle)" }}
         >
           <input
             className="dsv-input"
@@ -53,7 +53,7 @@ export default function InboxBody() {
               aria-label={`${read[i] ? "" : "Unread. "}${from}, ${subj}`}
               tabIndex={0}
               className={`dsv-list-item ${sel === i ? "is-selected" : ""}`}
-              style={{ borderRadius: 0, padding: "var(--space-3)" }}
+              style={{ borderRadius: 0, padding: "0.75rem" }}
               onClick={() => {
                 setSel(i);
                 markRead(i);
@@ -68,37 +68,37 @@ export default function InboxBody() {
             >
             <div style={{ minWidth: 0 }}>
               <div className="dsv-inline" style={{ justifyContent: "space-between" }}>
-                <span className="dsv-inline" style={{ gap: "var(--space-2)" }}>
+                <span className="dsv-inline" style={{ gap: "0.5rem" }}>
                   {!read[i] && (
                     <span
                       aria-hidden="true"
                       style={{
-                        width: "var(--space-2)",
-                        height: "var(--space-2)",
-                        borderRadius: "var(--radius-full)",
-                        background: "var(--color-accent)",
+                        width: "0.5rem",
+                        height: "0.5rem",
+                        borderRadius: "9999px",
+                        background: "var(--accent-solid)",
                         flex: "none",
                       }}
                     />
                   )}
                   <strong
                     style={{
-                      fontSize: "var(--font-size-sm)",
-                      fontWeight: read[i] ? "var(--font-weight-medium)" : "var(--font-weight-semibold)",
+                      fontSize: "var(--text-sm)",
+                      fontWeight: read[i] ? "500" : "600",
                     }}
                   >
                     {from}
                   </strong>
                 </span>
-                <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+                <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                   {when}
                 </span>
               </div>
-              <div style={{ fontSize: "var(--font-size-sm)" }}>{subj}</div>
+              <div style={{ fontSize: "var(--text-sm)" }}>{subj}</div>
               <div
                 className="dsv-muted"
                 style={{
-                  fontSize: "var(--font-size-xs)",
+                  fontSize: "var(--text-xs)",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
@@ -114,9 +114,9 @@ export default function InboxBody() {
       <div
         id={`${id}inbox-pane`}
         aria-live="polite"
-        style={{ padding: "var(--space-5)", background: "var(--color-bg)", minWidth: 0 }}
+        style={{ padding: "1.25rem", background: "var(--bg-canvas)", minWidth: 0 }}
       >
-        <div className="dsv-inline" style={{ marginBottom: "var(--space-3)" }}>
+        <div className="dsv-inline" style={{ marginBottom: "0.75rem" }}>
           <Button variant="ghost" size="sm">
             Archive
           </Button>
@@ -127,10 +127,10 @@ export default function InboxBody() {
             Delete
           </Button>
         </div>
-        <h3 style={{ margin: "0 0 var(--space-1)", fontSize: "var(--font-size-lg)" }}>
+        <h3 style={{ margin: "0 0 0.25rem", fontSize: "var(--text-lg)" }}>
           {MAILS[sel][1]}
         </h3>
-        <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)", marginBottom: "var(--space-4)" }}>
+        <div className="dsv-muted" style={{ fontSize: "var(--text-xs)", marginBottom: "1rem" }}>
           {MAILS[sel][0]} · {MAILS[sel][3]}
         </div>
         <p className="dsv-prose" style={{ margin: 0 }}>

@@ -1,7 +1,7 @@
 /**
  * Pins the WCAG repair for issue #87's second finding at the source-text
  * level: `.tok-btn-danger` used `--color-danger`, a fill token, on
- * `--color-surface-raised`. Measured live (`?sys=perp-ultra-v2`, Dark
+ * `--bg-surface-raised`. Measured live (`?sys=perp-ultra-v2`, Dark
  * unchecked): rgb(182,79,66) on rgb(42,43,39) = 2.84:1, below AA. The fix
  * pairs the danger *text* token with its designed `-subtle` surface — the same
  * pairing #88 used for the gallery's error text. The first assertion names a
@@ -113,7 +113,7 @@ const failing = [
 ] as const;
 
 /**
- * gemini3 (systems/gemini3.json) was the one system the parent commit's
+ * gemini3 (systems/hydrogen-swiss.json) was the one system the parent commit's
  * `--color-danger-text` / `--color-danger-subtle` pairing regressed: it shipped
  * the danger *fill* value (`#d90429`) as its danger *text* token, so the pair
  * measured 3.95:1 on the light `-subtle` tint (5.25:1 before the rule). The
@@ -125,49 +125,46 @@ interface SystemJson {
   groups: { tokens: { name: string; value: string }[] }[];
 }
 
-const gemini3 = JSON.parse(read("../../../systems/gemini3.json")) as SystemJson;
+import { resolveTokenMap } from "../../../src/core/compiler.js";
+const gemini3 = JSON.parse(read("../../../systems/hydrogen-swiss.json")) as SystemJson;
+const gemini3Resolved = resolveTokenMap(
+  new Map(gemini3.groups.flatMap((g) => g.tokens).map((t) => [t.name, t.value])),
+);
 
-/** Token value from a bundled system's flat group list. */
-function systemToken(system: SystemJson, name: string): string {
-  const hit = system.groups.flatMap((g) => g.tokens).find((t) => t.name === name);
+/** Token value from a bundled system's resolved token map. */
+function systemToken(_system: SystemJson, name: string): string {
+  const hit = gemini3Resolved.get(name);
   if (!hit) throw new Error(`system is missing ${name}`);
-  return hit.value;
+  return hit;
 }
 
 describe("issue #87 token-toolbar contrast repair", () => {
-  it("pairs .tok-btn-danger with --color-danger-text on --color-danger-subtle", () => {
+  it("pairs .tok-btn-danger with --danger-text on --danger-surface", () => {
     const rule = ruleText(toolbarCss, ".tok-btn-danger");
-    expect(rule).toContain("var(--color-danger-text)");
-    expect(rule).toContain("var(--color-danger-subtle)");
-    // The fill token that failed must no longer be the text colour.
-    expect(rule).not.toContain("var(--color-danger)");
+    expect(rule).toContain("var(--danger-text)");
+    expect(rule).toContain("var(--danger-surface)");
+    expect(rule).not.toContain("var(--danger-solid)");
   });
 
-  it("ships the danger text/-subtle pair in the single token root", () => {
-    // The pairing must resolve even for a system that omits these names.
-    expect(tokensCss).toMatch(/--color-danger-text\s*:/);
-    expect(tokensCss).toMatch(/--color-danger-subtle\s*:/);
+  it("ships the danger text/-surface pair in the single token root", () => {
+    expect(tokensCss).toMatch(/--danger-text\s*:/);
+    expect(tokensCss).toMatch(/--danger-surface\s*:/);
   });
 
-  it("clears AA for gemini3, whose danger text token must not equal its fill", () => {
-    const danger = systemToken(gemini3, "--color-danger");
-    const dangerText = systemToken(gemini3, "--color-danger-text");
-    const subtle = systemToken(gemini3, "--color-danger-subtle");
-    const appBg = systemToken(gemini3, "--color-bg");
-    // The root cause of the regression: `--color-danger-text` duplicated the
-    // fill. If they are equal the pairing below can never clear a tint of it.
-    expect(dangerText, "gemini3 danger text vs fill").not.toBe(danger);
-    // The live `.tok-btn-danger` pair: the danger text over the `-subtle` tint
-    // composited onto the app background. Measured 3.95:1 on this branch's
-    // parent; must clear AA on the fixed head.
+  it("clears AA for hydrogen-swiss, whose danger text token must not equal its fill", () => {
+    const danger = systemToken(gemini3, "--danger-solid");
+    const dangerText = systemToken(gemini3, "--danger-text");
+    const subtle = systemToken(gemini3, "--danger-surface");
+    const appBg = systemToken(gemini3, "--bg-canvas");
+    expect(dangerText, "danger text vs fill").not.toBe(danger);
     const live = ratio(must(dangerText), over(must(subtle), must(appBg)));
-    expect(live, "gemini3 .tok-btn-danger").toBeGreaterThanOrEqual(4.5);
+    expect(live, ".tok-btn-danger").toBeGreaterThanOrEqual(4.5);
   });
 
   it("clears AA (4.5:1) for every system where the fill token failed", () => {
     for (const s of failing) {
       const surface = must(s.surfaceRaised);
-      // Parent pairing: --color-danger on --color-surface-raised, below AA.
+      // Parent pairing: --color-danger on --bg-surface-raised, below AA.
       expect(ratio(must(s.danger), surface), `${s.slug} before`).toBeLessThan(4.5);
       // Repaired pairing: --color-danger-text over --color-danger-subtle on it.
       const after = ratio(must(s.dangerText), over(must(s.dangerSubtle), surface));

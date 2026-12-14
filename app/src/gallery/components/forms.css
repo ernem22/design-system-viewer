@@ -1,70 +1,75 @@
 /* Forms section — checkbox/radio/switch/slider/select/toggle controls plus
    input adornment/state variants. Ported from preview/src/styles/components.css. */
 
-.dsv-control-label { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); }
+.dsv-control-label { display: flex; align-items: center; gap: 0.5rem; font-size: var(--text-sm); }
 /* Dim with the muted text token, not opacity: `opacity` fades the label and
    its surface toward each other and lands under AA in the dark variant. */
-.dsv-control-label--disabled { color: var(--color-text-muted); }
+.dsv-control-label--disabled { color: var(--fg-muted); }
 
 .dsv-input-wrap { position: relative; display: flex; align-items: center; }
 .dsv-input-wrap .dsv-input { flex: 1; }
-.dsv-adorn { position: absolute; color: var(--color-text-muted); font-size: var(--font-size-sm); display: inline-flex; pointer-events: none; }
-.dsv-adorn--prefix { left: var(--space-3); }
-.dsv-adorn--suffix { right: var(--space-3); }
-.dsv-input-wrap--prefix .dsv-input { padding-left: var(--space-8); }
-.dsv-input-wrap--suffix .dsv-input { padding-right: var(--space-12); }
-.dsv-input--success { border-color: var(--color-success-border); }
-.dsv-counter { font-size: var(--font-size-xs); color: var(--color-text-muted); font-family: var(--font-mono); }
-.dsv-input--inset { box-shadow: var(--shadow-inner); background: var(--color-surface-sunken); }
+.dsv-adorn { position: absolute; color: var(--fg-muted); font-size: var(--text-sm); display: inline-flex; pointer-events: none; }
+.dsv-adorn--prefix { left: 0.75rem; }
+.dsv-adorn--suffix { right: 0.75rem; }
+.dsv-input-wrap--prefix .dsv-input { padding-left: 2rem; }
+.dsv-input-wrap--suffix .dsv-input { padding-right: 3rem; }
+.dsv-input--success { border-color: var(--success-border); }
+.dsv-counter { font-size: var(--text-xs); color: var(--fg-muted); font-family: var(--font-mono); }
+.dsv-input--inset { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08); background: var(--bg-sunken); }
 .dsv-input--themed {
-  background: var(--color-input-bg); border-color: var(--color-input-border); color: var(--color-input-text);
+  background: var(--input-bg); border-color: var(--input-border); color: var(--input-fg);
 }
-.dsv-input--themed::placeholder { color: var(--color-input-placeholder); }
-.dsv-input--themed:hover:not(:disabled) { background: var(--color-input-bg-hover); border-color: var(--color-input-border-hover); }
-.dsv-input--themed:disabled { background: var(--color-input-bg-disabled); }
-.dsv-input--themed:focus-visible { border-color: var(--color-input-border-focus); }
-.dsv-input--themed[aria-invalid="true"] { border-color: var(--color-input-border-error); }
+.dsv-input--themed::placeholder { color: var(--input-placeholder); }
+.dsv-input--themed:hover:not(:disabled) { background: var(--input-bg-hover); border-color: var(--input-border-hover); }
+.dsv-input--themed:disabled { background: var(--bg-disabled); }
+.dsv-input--themed:focus-visible { border-color: var(--input-border-focus); }
+.dsv-input--themed[aria-invalid="true"] { border-color: var(--danger-border); }
 
 .dsv-disabled-box {
-  background: var(--color-surface-disabled);
-  border: var(--border-width-thin) solid var(--color-border-disabled);
-  border-radius: var(--radius-md); padding: var(--space-4);
-  color: var(--color-text-secondary); min-width: var(--space-56);
+  background: var(--bg-disabled);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-surface); padding: 1rem;
+  color: var(--fg-muted); min-width: 14rem;
 }
 /* Disabled emphasis comes from the token surface, not an opacity veil — the
    veil dims text and surface together and drops under 4.5:1 in dark. */
 .dsv-disabled-box--dim {
-  background: var(--color-surface-sunken);
-  color: var(--color-text-secondary);
+  background: var(--bg-sunken);
+  color: var(--fg-muted);
 }
-.dsv-disabled-box-note { font-size: var(--font-size-xs); margin-top: var(--space-1); }
+.dsv-disabled-box-note { font-size: var(--text-xs); margin-top: 0.25rem; }
 
 .dsv-check {
-  width: var(--size-icon-md); height: var(--size-icon-md);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-sm); background: var(--color-surface);
+  width: 20px; height: 20px;
+  border: var(--border-width) solid var(--control-track-border);
+  border-radius: min(var(--radius-control), 6px); background: var(--control-track-bg);
   display: inline-flex; align-items: center; justify-content: center;
-  color: var(--color-on-accent); flex: none;
+  color: var(--control-indicator-fg); flex: none;
+  transition: background var(--duration-fast) var(--ease-default), border-color var(--duration-fast) var(--ease-default);
 }
-.dsv-check[data-state="checked"], .dsv-check[data-state="indeterminate"] { background: var(--color-accent); border-color: var(--color-accent); }
+.dsv-check[data-state="checked"], .dsv-check[data-state="indeterminate"] {
+  background: var(--control-checked-bg); border-color: var(--control-checked-border);
+}
 .dsv-radio {
-  width: var(--size-icon-md); height: var(--size-icon-md); border-radius: var(--radius-full);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  background: var(--color-surface); flex: none;
+  width: 20px; height: 20px; border-radius: 9999px;
+  border: var(--border-width) solid var(--control-track-border);
+  background: var(--control-track-bg); flex: none;
 }
-.dsv-radio[data-state="checked"] { border-color: var(--color-accent); }
+.dsv-radio[data-state="checked"] { border-color: var(--control-checked-border); }
 .dsv-radio-indicator { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; }
-.dsv-radio-indicator::after { content: ""; width: 50%; height: 50%; border-radius: var(--radius-full); background: var(--color-accent); }
+.dsv-radio-indicator::after { content: ""; width: 50%; height: 50%; border-radius: 9999px; background: var(--control-checked-bg); }
 .dsv-switch {
-  width: 40px; height: 22px; border-radius: var(--radius-full);
-  background: var(--color-border-strong); position: relative; flex: none;
-  transition: background var(--duration-fast) var(--ease-out);
+  width: 40px; height: 22px; border-radius: 9999px;
+  background: var(--control-track-bg); border: var(--border-width) solid var(--control-track-border);
+  position: relative; flex: none;
+  transition: background var(--duration-fast) var(--ease-default), border-color var(--duration-fast) var(--ease-default);
 }
-.dsv-switch[data-state="checked"] { background: var(--color-accent); }
+.dsv-switch[data-state="checked"] { background: var(--control-checked-bg); border-color: var(--control-checked-border); }
 .dsv-switch-thumb {
-  display: block; width: 18px; height: 18px; border-radius: var(--radius-full);
-  background: var(--color-on-accent); box-shadow: var(--shadow-sm);
-  transform: translateX(2px); transition: transform var(--duration-fast) var(--ease-out);
+  display: block; width: 16px; height: 16px; border-radius: 9999px;
+  background: var(--control-thumb-bg); border: var(--border-width) solid var(--control-thumb-border);
+  box-shadow: var(--shadow-control);
+  transform: translateX(2px); transition: transform var(--duration-fast) var(--ease-default);
 }
 .dsv-switch[data-state="checked"] .dsv-switch-thumb { transform: translateX(20px); }
 
@@ -77,55 +82,56 @@
 .dsv-switch[data-disabled] {
   opacity: 1;
   cursor: not-allowed;
-  background: var(--color-surface-disabled);
-  border-color: var(--color-border-disabled);
-  color: var(--color-icon-disabled);
+  background: var(--bg-disabled);
+  border-color: var(--border-subtle);
+  color: var(--fg-disabled);
 }
-.dsv-radio[data-disabled] .dsv-radio-indicator::after { background: var(--color-icon-disabled); }
-.dsv-switch[data-disabled] .dsv-switch-thumb { background: var(--color-surface); }
+.dsv-radio[data-disabled] .dsv-radio-indicator::after { background: var(--fg-disabled); }
+.dsv-switch[data-disabled] .dsv-switch-thumb { background: var(--bg-surface); }
 
-.dsv-slider { position: relative; display: flex; align-items: center; width: min(200px, 100%); height: var(--size-control-md); touch-action: none; user-select: none; flex: none; }
-.dsv-slider-track { position: relative; flex-grow: 1; background: var(--color-surface-sunken); border-radius: var(--radius-full); height: 4px; }
-.dsv-slider-range { position: absolute; background: var(--color-accent); border-radius: var(--radius-full); height: 100%; }
+.dsv-slider { position: relative; display: flex; align-items: center; width: min(200px, 100%); height: var(--control-h-md); touch-action: none; user-select: none; flex: none; }
+.dsv-slider-track { position: relative; flex-grow: 1; background: var(--control-track-bg); border: var(--border-width) solid var(--control-track-border); border-radius: 9999px; height: 6px; }
+.dsv-slider-range { position: absolute; background: var(--control-checked-bg); border-radius: 9999px; height: 100%; }
 .dsv-slider-thumb {
-  display: block; width: var(--size-icon-md); height: var(--size-icon-md);
-  background: var(--color-surface); border: var(--border-width-thick) solid var(--color-accent);
-  border-radius: var(--radius-full); box-shadow: var(--shadow-sm);
+  display: block; width: 20px; height: 20px;
+  background: var(--control-thumb-bg); border: var(--border-width-strong) solid var(--control-checked-border);
+  border-radius: 9999px; box-shadow: var(--shadow-control);
 }
 
 .dsv-select-trigger {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--control-icon-gap);
-  height: var(--input-height-md); min-width: min(180px, 100%); max-width: 100%; padding: 0 var(--input-padding-x);
-  font: inherit; font-size: var(--font-size-sm);
-  background: var(--color-surface); color: var(--color-input-text);
-  border: var(--input-border-width) solid var(--color-border); border-radius: var(--input-radius); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  height: var(--control-h-md); min-width: min(180px, 100%); max-width: 100%; padding: 0 var(--control-px-md);
+  font: inherit; font-size: var(--text-sm);
+  background: var(--input-bg); color: var(--input-fg);
+  border: var(--border-width) solid var(--input-border); border-radius: var(--input-radius); cursor: pointer;
 }
-.dsv-select-trigger:hover:not([data-disabled]) { background: var(--color-hover-overlay); border-color: var(--color-border-strong); }
-.dsv-select-trigger[data-state="open"] { background: var(--color-hover-overlay); border-color: var(--color-accent-border); }
+.dsv-select-trigger:hover:not([data-disabled]) { background: var(--input-bg-hover); border-color: var(--input-border-hover); }
+.dsv-select-trigger[data-state="open"] { background: var(--input-bg-hover); border-color: var(--input-border-focus); }
 .dsv-select-trigger[data-disabled] {
   cursor: not-allowed;
-  background: var(--color-surface-disabled);
-  color: var(--color-text-muted);
-  border-color: var(--color-border-disabled);
+  background: var(--bg-disabled);
+  color: var(--fg-disabled);
+  border-color: var(--border-subtle);
 }
 .dsv-select-content {
-  background: var(--color-surface-raised); border: var(--border-width-thin) solid var(--color-border-subtle);
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: var(--space-1-5);
+  background: var(--popover-bg); color: var(--popover-fg);
+  border: var(--border-width) solid var(--popover-border);
+  border-radius: var(--popover-radius); box-shadow: var(--popover-shadow);
+  -webkit-backdrop-filter: var(--popover-backdrop); backdrop-filter: var(--popover-backdrop);
+  padding: 0.375rem;
   z-index: var(--z-popover);
-  /* Popper positioning otherwise sizes the panel to its content, so a short
-     option list renders narrower than the trigger it belongs to. */
   min-width: var(--radix-select-trigger-width);
 }
 .dsv-select-item {
-  display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm);
-  padding: var(--space-1-5) var(--space-2) var(--space-1-5) var(--space-6);
-  border-radius: var(--radius-md); color: var(--color-text-secondary); cursor: pointer;
+  display: flex; align-items: center; gap: 0.5rem; font-size: var(--text-sm);
+  padding: 0.375rem 0.5rem 0.375rem 1.5rem;
+  border-radius: var(--radius-control); color: var(--popover-fg); cursor: pointer;
   outline: none; user-select: none; position: relative;
 }
-.dsv-select-item[data-highlighted] { background: var(--color-accent-subtle); color: var(--color-accent-text); }
-.dsv-select-item[data-state="checked"] { color: var(--color-text); font-weight: var(--font-weight-medium); }
-.dsv-select-item-indicator { position: absolute; left: var(--space-2); display: inline-flex; }
-.dsv-select-label { padding: var(--space-1-5) var(--space-2); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.dsv-select-item[data-highlighted] { background: var(--popover-item-highlighted-bg); color: var(--popover-item-highlighted-fg); }
+.dsv-select-item[data-state="checked"] { color: var(--popover-fg); font-weight: 600; }
+.dsv-select-item-indicator { position: absolute; left: 0.5rem; display: inline-flex; }
+.dsv-select-label { padding: 0.375rem 0.5rem; font-size: var(--text-xs); color: var(--fg-muted); }
 
 /* Shared token focus ring for the form primitives. */
 .dsv-check:focus-visible,
@@ -133,6 +139,6 @@
 .dsv-switch:focus-visible,
 .dsv-slider-thumb:focus-visible,
 .dsv-select-trigger:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }

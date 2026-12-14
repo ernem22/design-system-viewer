@@ -4,13 +4,13 @@
    popover that named it is gone. */
 
 .tok-pop-input {
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-md);
-  background: var(--color-input-bg);
-  color: var(--color-input-text);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-surface);
+  background: var(--input-bg);
+  color: var(--input-fg);
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  padding: var(--space-2);
+  font-size: var(--text-xs);
+  padding: 0.5rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -18,18 +18,18 @@
 .tok-edit-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0.5rem;
 }
 
 .tok-edit-label {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  gap: 0.25rem;
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
 }
 
 .tok-edit-actions {
   display: flex;
-  gap: var(--space-2);
+  gap: 0.5rem;
 }

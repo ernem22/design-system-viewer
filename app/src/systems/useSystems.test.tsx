@@ -77,7 +77,7 @@ describe("useSystems load failure", () => {
 
   it("reports no failure when systems come from this browser (no fetch)", async () => {
     localStorage.setItem(
-      "dsv.app.systems",
+      "dsv.app.systems.v2",
       JSON.stringify([
         { slug: "s1", name: "S1", css: "", groups: [], createdAt: "", updatedAt: "" },
       ]),
@@ -92,7 +92,7 @@ describe("useSystems load failure", () => {
   });
 
   it("reports no failure for a deliberately empty stored list — the empty state", async () => {
-    localStorage.setItem("dsv.app.systems", "[]");
+    localStorage.setItem("dsv.app.systems.v2", "[]");
     await mount();
 
     expect(current!.loading).toBe(false);

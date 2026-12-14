@@ -131,8 +131,8 @@ export const BarRow = memo(function BarRow(props: RendererProps) {
   return <TokenRows {...props} render={(t) => <div className="tok-bar" style={{ width: varOf(t.name) }} />} />;
 });
 
-/** One numeric step of a color scale: `--color-brand-500` is step 500 of the
-    `--color-brand` ramp. */
+/** One numeric step of a color scale: `--raw-accent-9` is step 9 of the
+    `--raw-accent` ramp. */
 export interface ScaleStep {
   token: Token;
   step: number;
@@ -223,7 +223,7 @@ export const ColorRamp = memo(function ColorRamp(props: RendererProps) {
     const next: Record<string, number | null> = {};
     for (const { token } of ramp) {
       probe.style.color = `var(${token.name})`;
-      probe.style.backgroundColor = "var(--color-bg)";
+      probe.style.backgroundColor = "var(--bg-canvas)";
       next[token.name] = contrastRatio(cs.color, cs.backgroundColor) as number | null;
     }
     probe.remove();
@@ -347,7 +347,7 @@ export const OpacityRow = memo(function OpacityRow(props: RendererProps) {
         // against something other than a flat fill; the square itself keeps
         // the accent ground so the existing opacity contract holds.
         <div className="tok-opacitystage">
-          <div className="tok-shadowbox" style={{ opacity: varOf(t.name), background: "var(--color-accent)" }} />
+          <div className="tok-shadowbox" style={{ opacity: varOf(t.name), background: "var(--accent-solid)" }} />
         </div>
       )}
     />

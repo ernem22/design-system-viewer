@@ -13,7 +13,7 @@ import type { Root } from "react-dom/client";
 import App from "./App.tsx";
 import type { DesignSystem } from "./systems/store.ts";
 
-const TOKEN = "--color-accent";
+const TOKEN = "--accent-solid";
 
 const darkThemed = {
   slug: "wire-dark",
@@ -48,8 +48,8 @@ async function mountApp(): Promise<HTMLDivElement> {
 
 beforeEach(() => {
   localStorage.clear();
-  localStorage.setItem("dsv.app.systems", JSON.stringify([darkThemed]));
-  localStorage.setItem("dsv.app.active", darkThemed.slug);
+  localStorage.setItem("dsv.app.systems.v2", JSON.stringify([darkThemed]));
+  localStorage.setItem("dsv.app.active.v2", darkThemed.slug);
   window.history.replaceState(null, "", "/?dark=1");
   document.documentElement.style.removeProperty(TOKEN);
 });

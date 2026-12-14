@@ -59,7 +59,7 @@ describe("Help dialog (legacy kbdDlg parity)", () => {
     const dialog = document.querySelector('[role="dialog"]');
     expect(dialog).not.toBeNull();
     expect(dialog!.getAttribute("aria-modal")).toBe("true");
-    expect(dialog!.textContent).toContain("Preview only reads the canonical schema names");
+    expect(dialog!.textContent).toContain("Preview only reads the canonical v2 schema names");
   });
 
   it("closes on Escape", async () => {
@@ -125,7 +125,8 @@ describe("Help dialog content and layout (issue #316)", () => {
     await renderOpenHelp();
     const text = openDialog().textContent ?? "";
     expect(text).not.toContain("Fill template");
-    expect(text).toContain("Fill with schema");
+    expect(text).toContain("Fill missing from schema");
+    expect(text).toContain("Copy AI Prompt");
   });
 
   it("states data location and screen counts truthfully", async () => {

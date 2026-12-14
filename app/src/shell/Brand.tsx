@@ -9,10 +9,10 @@ import HelpDialog from "./HelpDialog.tsx";
 function BrandMark() {
   return (
     <svg className="app-brand-mark" width="18" height="18" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <rect x="1" y="1" width="9" height="9" rx="2.5" fill="var(--color-accent)" />
-      <rect x="12" y="1" width="9" height="9" rx="2.5" fill="var(--color-accent)" opacity=".5" />
-      <rect x="1" y="12" width="9" height="9" rx="2.5" fill="var(--color-accent)" opacity=".5" />
-      <rect x="12" y="12" width="9" height="9" rx="2.5" fill="var(--color-accent)" opacity=".2" />
+      <rect x="1" y="1" width="9" height="9" rx="2.5" fill="var(--accent-solid)" />
+      <rect x="12" y="1" width="9" height="9" rx="2.5" fill="var(--accent-solid)" opacity=".5" />
+      <rect x="1" y="12" width="9" height="9" rx="2.5" fill="var(--accent-solid)" opacity=".5" />
+      <rect x="12" y="12" width="9" height="9" rx="2.5" fill="var(--accent-solid)" opacity=".2" />
     </svg>
   );
 }

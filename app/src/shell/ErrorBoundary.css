@@ -29,7 +29,7 @@
 
 .app-error-title {
   margin: 0 0 8px;
-  font-size: var(--heading-section);
+  font-size: var(--text-2xl);
   line-height: 1.25;
   color: var(--app-error-text);
 }

@@ -4,7 +4,7 @@
 .tok-schema {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: 2rem;
 }
 
 /* Shared schema column template (issue #312): every group table used
@@ -21,7 +21,7 @@
 }
 
 .tok-schema-col-name {
-  width: var(--space-80);
+  width: 20rem;
 }
 
 .tok-schema-col-value {
@@ -37,15 +37,15 @@
 }
 
 .tok-yes {
-  color: var(--color-success);
+  color: var(--success-solid);
 }
 
 .tok-no {
-  color: var(--color-danger);
+  color: var(--danger-solid);
 }
 
 .tok-missing-inline {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  margin-left: var(--space-2);
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+  margin-left: 0.5rem;
 }

@@ -45,7 +45,7 @@ export function CompareView({ view, loading = false }: { view: CompareViewModel;
       {loading ? (
         <p className="app-placeholder app-loading">Loading systems…</p>
       ) : cols.length < 2 ? (
-        <p className="app-placeholder" style={{ padding: "var(--space-5)" }}>
+        <p className="app-placeholder" style={{ padding: "1.25rem" }}>
           Select at least 2 systems in the rail to compare them. The first pick is the reference.
         </p>
       ) : mode === "diff" ? (
@@ -65,7 +65,7 @@ export function CompareView({ view, loading = false }: { view: CompareViewModel;
           ))}
         </div>
       ) : (
-        <p className="app-placeholder" style={{ padding: "var(--space-5)" }}>
+        <p className="app-placeholder" style={{ padding: "1.25rem" }}>
           No comparable components yet.
         </p>
       )}

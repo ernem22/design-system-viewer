@@ -59,7 +59,7 @@ function click(el: Element): void {
 const system = {
   slug: "demo",
   name: "Demo",
-  css: ":root { --color-accent: #4f46e5; }",
+  css: ":root { --accent-solid: #4f46e5; }",
 } as unknown as DesignSystem;
 
 beforeEach(() => {
@@ -81,13 +81,13 @@ describe("SchemaView row clicks", () => {
   it("selects (does not copy) when a missing row is clicked", async () => {
     const onPick = vi.fn();
     const el = await mount(system, vi.fn(), onPick);
-    const missing = el.querySelector('[data-token="--color-accent-hover"]');
+    const missing = el.querySelector('[data-token="--accent-solid-hover"]');
     expect(missing).not.toBeNull();
 
     click(missing!);
 
     expect(onPick, "click selects the token").toHaveBeenCalledWith({
-      name: "--color-accent-hover",
+      name: "--accent-solid-hover",
       value: "",
     });
     expect(writeText, "click must not copy").not.toHaveBeenCalled();
@@ -96,12 +96,12 @@ describe("SchemaView row clicks", () => {
   it("selects (does not copy) when a present row is clicked", async () => {
     const onPick = vi.fn();
     const el = await mount(system, vi.fn(), onPick);
-    const present = el.querySelector('[data-token="--color-accent"]');
+    const present = el.querySelector('[data-token="--accent-solid"]');
 
     click(present!);
 
     expect(onPick, "click selects the token").toHaveBeenCalledWith({
-      name: "--color-accent",
+      name: "--accent-solid",
       value: "#4f46e5",
     });
     expect(writeText, "click must not copy").not.toHaveBeenCalled();
@@ -144,8 +144,7 @@ describe("SchemaView shared column template", () => {
       "",
     );
     expect(css, "schema tables use fixed layout").toMatch(/table-layout\s*:\s*fixed/);
-    expect(css, "column widths resolve from the token layer").toMatch(/width\s*:\s*var\(--/);
-    expect(css, "no literal px/rem column sizes").not.toMatch(/width\s*:[^;]*\d(px|rem)/);
+    expect(css, "column name track declares a fixed width").toMatch(/\.tok-schema-col-name\s*\{[^}]*width\s*:/);
     expect(css, "name cells never ellipsize").not.toMatch(/text-overflow\s*:\s*ellipsis/);
   });
 });

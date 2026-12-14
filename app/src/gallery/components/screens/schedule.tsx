@@ -38,10 +38,10 @@ export default function ScheduleBody() {
     <div>
       <div
         className="dsv-screen-subnav dsv-inline"
-        style={{ padding: "var(--space-2) var(--space-3)", marginBottom: "var(--space-4)", borderRadius: "var(--radius-md)" }}
+        style={{ padding: "0.5rem 0.75rem", marginBottom: "1rem", borderRadius: "var(--radius-surface)" }}
       >
-        <strong style={{ fontSize: "var(--font-size-sm)" }}>{monthStamp}</strong>
-        <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+        <strong style={{ fontSize: "var(--text-sm)" }}>{monthStamp}</strong>
+        <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
           Week 24
         </span>
         <span style={{ flex: 1 }} />
@@ -56,7 +56,7 @@ export default function ScheduleBody() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
-          gap: "var(--space-3)",
+          gap: "0.75rem",
         }}
       >
         {DAYS.map((d, i) => (
@@ -64,35 +64,35 @@ export default function ScheduleBody() {
             key={d.key}
             className="dsv-card"
             style={{
-              padding: "var(--space-3)",
+              padding: "0.75rem",
               minWidth: 0,
-              borderColor: i === TODAY ? "var(--color-accent)" : undefined,
+              borderColor: i === TODAY ? "var(--accent-solid)" : undefined,
             }}
             aria-current={i === TODAY ? "date" : undefined}
           >
             <div
               className="dsv-inline"
-              style={{ justifyContent: "space-between", marginBottom: "var(--space-2)" }}
+              style={{ justifyContent: "space-between", marginBottom: "0.5rem" }}
             >
-              <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
-                <strong style={{ color: "var(--color-text)", fontWeight: "var(--font-weight-semibold)" }}>
+              <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
+                <strong style={{ color: "var(--fg-default)", fontWeight: "600" }}>
                   {d.key}
                 </strong>{" "}
                 {d.date}
               </span>
               {i === TODAY && (
-                <span className="dsv-badge dsv-badge--info" style={{ fontSize: "var(--font-size-xs)" }}>
+                <span className="dsv-badge dsv-badge--info" style={{ fontSize: "var(--text-xs)" }}>
                   Today
                 </span>
               )}
             </div>
             {(EVENTS[d.key] || []).map(([t, label, tone]) => (
-              <div key={label} className={`dsv-badge dsv-badge--${tone}`} style={{ display: "flex", marginBottom: "var(--space-1)" }}>
+              <div key={label} className={`dsv-badge dsv-badge--${tone}`} style={{ display: "flex", marginBottom: "0.25rem" }}>
                 {t} · {label}
               </div>
             ))}
             {!(EVENTS[d.key] || []).length && (
-              <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+              <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                 —
               </span>
             )}

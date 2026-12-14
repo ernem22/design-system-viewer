@@ -26,7 +26,7 @@ export default function KanbanBody() {
                 {c}
                 <div
                   className="dsv-inline"
-                  style={{ marginTop: "var(--space-2)", justifyContent: "space-between" }}
+                  style={{ marginTop: "0.5rem", justifyContent: "space-between" }}
                 >
                   <span className={`dsv-tag dsv-tag--${col === "Done" ? "success" : "info"}`}>
                     {col === "Done" ? "done" : "dev"}

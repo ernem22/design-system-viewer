@@ -1,5 +1,6 @@
 import { REFERENCE } from "../../../src/core/schema.js";
 import { parseTokens } from "../../../src/core/parse.js";
+import { compileDnaToCss } from "../../../src/core/compiler.js";
 
 /**
  * Import readers for the Add System flow (#116 / #124).
@@ -20,16 +21,27 @@ type ReferenceGroup = { id: string; label: string; tokens: string[] };
 /** Every canonical schema name — the set Preview can actually read. */
 const SCHEMA_NAMES: string[] = (REFERENCE as ReferenceGroup[]).flatMap((g) => g.tokens);
 const SCHEMA_NAME_SET = new Set(SCHEMA_NAMES);
-/** First hyphen segment of every schema name (`--color-bg` -> `color`). Used to
-    tell a real vendor prefix (`--ds-color-bg`) from a schema segment. */
-const SCHEMA_SEGMENTS = new Set(SCHEMA_NAMES.map((n) => segments(n)[0]));
+const V2_PROTECTED_ROOTS = [
+  "raw", "bg", "fg", "accent", "danger", "success", "warning", "info",
+  "border", "shadow", "backdrop", "focus", "font", "heading", "label",
+  "text", "leading", "radius", "control", "space", "duration", "ease",
+  "motion", "chart", "z", "btn", "card", "input", "nav", "tabs",
+  "dialog", "popover", "tooltip", "badge", "table",
+];
+/** First hyphen segment of every schema name (`--bg-canvas` -> `bg`). Used to
+    tell a real vendor prefix (`--ds-bg-canvas`) from a schema segment. */
+const SCHEMA_SEGMENTS = new Set([
+  ...V2_PROTECTED_ROOTS,
+  ...SCHEMA_NAMES.map((n) => segments(n)[0]),
+]);
 
-export type ImportFormat = "css" | "system-json" | "unknown";
+export type ImportFormat = "css" | "system-json" | "dna-json" | "unknown";
 
 export interface ImportedSystem {
   name: string;
   css: string;
   slug?: string;
+  dna?: Record<string, unknown>;
 }
 
 /** What merging an incoming block into a target would do, by token name.
@@ -67,9 +79,26 @@ function segments(name: string): string[] {
   return name.replace(/^--/, "").toLowerCase().split("-").filter(Boolean);
 }
 
+function isDnaJson(value: unknown): value is Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const obj = value as Record<string, unknown>;
+  if (obj.format === "dsv-dna-v2") return true;
+  return (
+    !!obj.traits &&
+    typeof obj.traits === "object" &&
+    !!obj.seeds &&
+    typeof obj.seeds === "object"
+  );
+}
+
+/** Strip optional markdown code fences around pasted JSON. */
+function unwrapJson(text: string): string {
+  return text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+}
+
 /** Parsed JSON, or null when the text is not JSON at all (a CSS block is not). */
 function tryJson(text: string): unknown {
-  const t = text.trim();
+  const t = unwrapJson(text);
   if (!t.startsWith("{") && !t.startsWith("[")) return null;
   try {
     return JSON.parse(t) as unknown;
@@ -87,23 +116,30 @@ function hasCssField(value: unknown): boolean {
   );
 }
 
-/** Which source a pasted/dropped block is: a JSON system export, a CSS block
-    with at least one `--token: value;` line, or neither. */
+/** Which source a pasted/dropped block is: a DNA JSON, a JSON system export,
+    a CSS block with at least one `--token: value;` line, or neither. */
 export function detectImportFormat(text: string): ImportFormat {
   const parsed = tryJson(text);
-  if (parsed !== null) return hasCssField(parsed) ? "system-json" : "unknown";
+  if (parsed !== null) {
+    if (isDnaJson(parsed)) return "dna-json";
+    return hasCssField(parsed) ? "system-json" : "unknown";
+  }
   return /--[\w-]+\s*:/.test(text) ? "css" : "unknown";
 }
 
-/** A JSON export read back into the two fields the dialog needs. Throws with a
-    message meant for the user, because every failure here is recoverable by
-    picking a different file. */
+/** A JSON export or `dsv-dna-v2` JSON read back into `{ name, css, slug, dna? }`. */
 export function readSystemJson(text: string): ImportedSystem {
   const parsed = tryJson(text);
   if (parsed === null) throw new Error("Not valid JSON");
   if (Array.isArray(parsed)) throw new Error("That JSON holds an array — import one system at a time");
+  if (isDnaJson(parsed)) {
+    const css = compileDnaToCss(parsed);
+    const slug = typeof parsed.slug === "string" ? parsed.slug : undefined;
+    const rawName = typeof parsed.name === "string" ? parsed.name.trim() : "";
+    return { name: rawName || slug || "Untitled", css, slug, dna: parsed };
+  }
   if (!hasCssField(parsed))
-    throw new Error("That JSON has no `css` field — export a system from the Tokens tab");
+    throw new Error("That JSON has no `css` field or `dsv-dna-v2` DNA — export a system or paste DNA JSON");
   const obj = parsed as Record<string, unknown>;
   const slug = typeof obj.slug === "string" ? obj.slug : undefined;
   const rawName = typeof obj.name === "string" ? obj.name.trim() : "";
@@ -132,7 +168,7 @@ export function detectPrefixes(css: string, minCount = 2): string[] {
     them, leaving values, comments and formatting alone. */
 export function stripPrefix(css: string, prefix: string): string {
   const clean = prefix.replace(/^--/, "").replace(/-+$/, "");
-  if (!clean) return css;
+  if (!clean || SCHEMA_SEGMENTS.has(clean.toLowerCase())) return css;
   // Boundary check: `--ds-` also occurs inside a longer name (`--foo--ds-x`),
   // and that name merely contains the prefix — rewriting it would corrupt it.
   // The prefix only starts a name or a `var()` reference, so the match must

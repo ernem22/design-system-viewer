@@ -19,8 +19,8 @@ const SOURCE: SourceProvenance = {
 const BASE: DesignSystem = {
   slug: "aurora",
   name: "Aurora",
-  css: "--color-bg: #ffffff;",
-  groups: [{ id: "color", label: "Color", kind: "color", tokens: [{ name: "--color-bg", value: "#ffffff" }] }],
+  css: "--bg-canvas: #ffffff;",
+  groups: [{ id: "color", label: "Color", kind: "color", tokens: [{ name: "--bg-canvas", value: "#ffffff" }] }],
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
 };
@@ -35,7 +35,7 @@ function Harness() {
 }
 
 async function mount(list?: DesignSystem[]): Promise<void> {
-  if (list) localStorage.setItem("dsv.app.systems", JSON.stringify(list));
+  if (list) localStorage.setItem("dsv.app.systems.v2", JSON.stringify(list));
   const { createRoot } = await import("react-dom/client");
   host = document.createElement("div");
   document.body.appendChild(host);
@@ -77,13 +77,13 @@ describe("addSystem collision + provenance", () => {
     await mount([BASE]);
     let created!: DesignSystem;
     await act(async () => {
-      created = current!.addSystem("Aurora", "--color-text: #000000;", SOURCE);
+      created = current!.addSystem("Aurora", "--fg-default: #000000;", SOURCE);
     });
 
     expect(created.slug).toBe("aurora-2");
     expect(created.source).toEqual(SOURCE);
     expect(current!.systems.map((s) => s.slug)).toEqual(["aurora", "aurora-2"]);
-    const stored = JSON.parse(localStorage.getItem("dsv.app.systems")!) as DesignSystem[];
+    const stored = JSON.parse(localStorage.getItem("dsv.app.systems.v2")!) as DesignSystem[];
     expect(stored[1].source).toEqual(SOURCE);
   });
 
@@ -91,7 +91,7 @@ describe("addSystem collision + provenance", () => {
     await mount([BASE, { ...BASE, slug: "aurora-2", name: "Aurora 2" }]);
     let created!: DesignSystem;
     await act(async () => {
-      created = current!.addSystem("Aurora", "--color-text: #000000;");
+      created = current!.addSystem("Aurora", "--fg-default: #000000;");
     });
     expect(created.slug).toBe("aurora-3");
   });
@@ -102,11 +102,11 @@ describe("mergeCss provenance", () => {
     await mount([BASE]);
     let merged!: DesignSystem;
     await act(async () => {
-      merged = current!.mergeCss("aurora", "--color-accent: #ff0000;", SOURCE);
+      merged = current!.mergeCss("aurora", "--accent-solid: #ff0000;", SOURCE);
     });
     expect(merged.source).toEqual(SOURCE);
     expect(current!.systems[0].source).toEqual(SOURCE);
-    expect(current!.systems[0].css).toContain("--color-accent: #ff0000;");
+    expect(current!.systems[0].css).toContain("--accent-solid: #ff0000;");
   });
 });
 
@@ -115,13 +115,13 @@ describe("replaceSystem", () => {
     await mount([BASE]);
     let replaced!: DesignSystem;
     await act(async () => {
-      replaced = current!.replaceSystem("aurora", "Aurora", "--color-bg: #000000;", SOURCE);
+      replaced = current!.replaceSystem("aurora", "Aurora", "--bg-canvas: #000000;", SOURCE);
     });
     expect(replaced.slug).toBe("aurora");
     expect(replaced.createdAt).toBe(BASE.createdAt);
     expect(replaced.updatedAt).not.toBe(BASE.updatedAt);
     expect(replaced.source).toEqual(SOURCE);
-    expect(replaced.css).toContain("--color-bg: #000000;");
+    expect(replaced.css).toContain("--bg-canvas: #000000;");
     expect(replaced.css).not.toContain("#ffffff");
     expect(current!.systems).toHaveLength(1);
   });
@@ -144,7 +144,7 @@ describe("source survives a reload", () => {
   it("writes source, then reads it back after a reload", async () => {
     await mount([BASE]);
     await act(async () => {
-      current!.addSystem("Aurora", "--color-text: #000000;", SOURCE);
+      current!.addSystem("Aurora", "--fg-default: #000000;", SOURCE);
     });
     await remount();
     const added = current!.systems.find((s) => s.slug === "aurora-2")!;

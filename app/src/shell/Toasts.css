@@ -1,13 +1,13 @@
 .app-toasts {
   position: fixed;
   /* Home-indicator clearance: the stack floats above the OS gesture bar. */
-  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
   z-index: var(--z-toast);
   pointer-events: none;
   /* The stack never exceeds the viewport — children wrap inside it. */
@@ -20,14 +20,14 @@
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-full);
-  background: var(--color-surface-overlay);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--fg-default);
   font-size: var(--app-font-size-sm);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-surface);
   /* Long messages wrap and break inside the 90vw stack instead of
      overflowing the viewport (nowrap painted them off-screen). */
   max-width: 100%;
@@ -92,30 +92,30 @@
   width: 24px;
   height: 24px;
   flex: none;
-  margin-right: calc(-1 * var(--space-2));
+  margin-right: calc(-1 * 0.5rem);
   padding: 0;
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
 
 .app-toast-close:hover {
-  background: var(--color-hover-overlay);
+  background: var(--bg-interactive);
 }
 
 .app-toast-close:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline: 2px solid var(--border-focus);
   outline-offset: 0;
 }
 
 .app-toast-warn {
-  border-color: var(--color-warning);
-  color: var(--color-warning-text);
+  border-color: var(--warning-solid);
+  color: var(--warning-text);
 }
 
 .app-toast-err {
-  border-color: var(--color-danger);
-  color: var(--color-danger-text);
+  border-color: var(--danger-solid);
+  color: var(--danger-text);
 }

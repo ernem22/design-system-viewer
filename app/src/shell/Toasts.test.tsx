@@ -105,8 +105,8 @@ describe("Toasts", () => {
     // downgrade to the neutral base skin — the exact bug the Reviewer named.
     // The base warning/danger hues fail 4.5:1 on the overlay surface, so the
     // text uses the -text ramp while the border keeps the tone hue.
-    expect(toastsCss).toMatch(/\.app-toast-warn\s*\{[^}]*--color-warning-text/);
-    expect(toastsCss).toMatch(/\.app-toast-err\s*\{[^}]*--color-danger-text/);
+    expect(toastsCss).toMatch(/\.app-toast-warn\s*\{[^}]*--warning-text/);
+    expect(toastsCss).toMatch(/\.app-toast-err\s*\{[^}]*--danger-text/);
   });
 
   it("gives a persistent error toast an explicit dismiss control", async () => {

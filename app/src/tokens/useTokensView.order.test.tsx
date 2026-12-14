@@ -27,7 +27,7 @@ interface SystemJson {
 }
 
 function perpUltraV2(): DesignSystem {
-  const json = JSON.parse(read("../../../systems/perp-ultra-v2.json")) as SystemJson;
+  const json = JSON.parse(read("../../../systems/hydrogen-swiss.json")) as SystemJson;
   return {
     slug: json.slug,
     name: json.name,
@@ -77,14 +77,14 @@ describe("useTokensView group kind order (#306)", () => {
     // The gallery opens on a color group too.
     expect(view!.visibleGroups.length).toBeGreaterThan(0);
     expect(view!.visibleGroups[0].group.kind).toBe("color");
-    // Component (raw) groups come last.
+    // Component groups come last.
     const last = view!.railGroups[view!.railGroups.length - 1];
-    expect(last[0]).toBe("Other");
+    expect(last[0]).toBe("Components");
   });
 
   it("keeps stored order within one kind (stable sort)", async () => {
     await mount(perpUltraV2());
-    const raw = JSON.parse(read("../../../systems/perp-ultra-v2.json")) as SystemJson;
+    const raw = JSON.parse(read("../../../systems/hydrogen-swiss.json")) as SystemJson;
     const storedColorIds = raw.groups.filter((g) => g.kind === "color").map((g) => g.id);
     const shownColorIds = view!.visibleGroups
       .filter((g) => g.group.kind === "color")

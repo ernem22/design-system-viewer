@@ -3,7 +3,7 @@
      lives on --font-sans in tokens.css (a system layer may overwrite it), so
      a system with no font tokens still renders in something sensible instead
      of collapsing to the platform font. */
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   line-height: 1.5;
   font-weight: 400;
   font-synthesis: none;
@@ -38,8 +38,8 @@ body,
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--bg-canvas);
+  color: var(--fg-default);
 }
 
 /* Chrome press feedback (issue #284): every viewer control — not the

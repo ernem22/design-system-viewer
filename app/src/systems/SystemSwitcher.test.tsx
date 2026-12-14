@@ -124,18 +124,18 @@ describe("SystemSwitcher coverage memo", () => {
     counters.calls = 0;
     await rerender([first, second], first);
     expect(counters.calls).toBe(2);
-    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("5%");
+    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("8%");
   });
 
   it("renders the header pct and every menu row pct from the memo", async () => {
     const systems = [system("aurora", 22), system("chatgpt", 44)];
     const expected = systems.map((s) => real(s));
-    expect(expected).toEqual([5, 10]);
+    expect(expected).toEqual([8, 17]);
     await render(systems, systems[1]);
 
     // The trigger only shows the active system's badge; the menu rows carry
     // the rest through the same memoized map.
-    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("10%");
+    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("17%");
   });
 
   it("exposes the full active name through title and aria-label", async () => {
@@ -154,7 +154,7 @@ describe("SystemSwitcher coverage memo", () => {
   it("tracks a changed active even while the systems reference is stable", async () => {
     const systems = [system("aurora", 22), system("chatgpt", 44)];
     await render(systems, systems[1]);
-    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("10%");
+    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("17%");
 
     // `systems` keeps its identity, so `pctMap` is not rebuilt, while the
     // active object is replaced with a different CSS under the same slug. A
@@ -162,7 +162,7 @@ describe("SystemSwitcher coverage memo", () => {
     // the `active` object it was given.
     counters.calls = 0;
     await rerender(systems, system("chatgpt", 22));
-    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("5%");
+    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("8%");
     expect(counters.calls).toBe(1); // only the active header re-evaluated
   });
 });
@@ -243,18 +243,18 @@ describe("SystemSwitcher coverage badge below 100% only (#325)", () => {
     const full = system("perp-ultra-v2", REFERENCE_NAMES.length);
     expect(real(full)).toBe(100);
     const figma = { ...system("figma", 138), name: "Figma" };
-    expect(real(figma)).toBe(32);
+    expect(real(figma)).toBe(52);
 
     // Active is complete: no pill anywhere in the trigger.
     await render([full, figma], full);
     expect(host!.textContent).not.toContain("100%");
     expect(host!.querySelector(".app-topbar-cov")).toBeNull();
 
-    // Active is partial: the 32% pill explains itself via the schema count.
+    // Active is partial: the pill explains itself via the schema count.
     await rerender([full, figma], figma);
     expect(host!.textContent).not.toContain("100%");
     const badge = host!.querySelector(".app-topbar-cov")!;
-    expect(badge.textContent).toBe("32%");
-    expect(badge.getAttribute("title")).toContain("432");
+    expect(badge.textContent).toBe("52%");
+    expect(badge.getAttribute("title")).toContain("263");
   });
 });

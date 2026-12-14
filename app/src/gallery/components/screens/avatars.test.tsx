@@ -75,7 +75,7 @@ describe("issue #319: avatars are self-contained initials", () => {
     const avatar = el.querySelector(".dsv-avatar");
     expect(avatar?.textContent, "initials render").toContain("AL");
     expect(avatar?.getAttribute("style"), "chart palette background").toMatch(
-      /--color-chart-[1-8]/,
+      /--chart-[1-8]/,
     );
     expect(el.querySelector("img"), "no remote image").toBeNull();
   });

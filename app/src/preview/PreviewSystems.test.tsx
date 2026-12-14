@@ -22,7 +22,7 @@ import type { DesignSystem } from "../systems/store.ts";
 const sysA = {
   slug: "aurora",
   name: "Aurora",
-  css: ":root { --color-accent: #111111; }",
+  css: ":root { --accent-solid: #111111; }",
   groups: [],
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
@@ -31,7 +31,7 @@ const sysA = {
 const sysB = {
   slug: "chatgpt",
   name: "ChatGPT",
-  css: ":root { --color-accent: #222222; }",
+  css: ":root { --accent-solid: #222222; }",
   groups: [],
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-01T00:00:00.000Z",
@@ -72,8 +72,8 @@ function railButtonFor(panel: HTMLElement, name: string): HTMLButtonElement | un
 
 beforeEach(() => {
   localStorage.clear();
-  localStorage.setItem("dsv.app.systems", JSON.stringify([sysA, sysB]));
-  localStorage.setItem("dsv.app.active", sysA.slug);
+  localStorage.setItem("dsv.app.systems.v2", JSON.stringify([sysA, sysB]));
+  localStorage.setItem("dsv.app.active.v2", sysA.slug);
 });
 
 afterEach(() => {

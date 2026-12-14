@@ -245,13 +245,13 @@ describe("CompareColumn does not inherit the active system's missing tokens", ()
     const system: DesignSystem = {
       slug: "partial",
       name: "Partial",
-      css: "--color-accent: #ff0000;",
+      css: "--accent-solid: #ff0000;",
       groups: [
         {
-          id: "color",
-          label: "Color",
+          id: "semantic-accent",
+          label: "Tier 2 / Accent",
           kind: "color",
-          tokens: [{ name: "--color-accent", value: "#ff0000" }],
+          tokens: [{ name: "--accent-solid", value: "#ff0000" }],
         },
       ],
       createdAt: "",
@@ -285,10 +285,10 @@ describe("CompareColumn does not inherit the active system's missing tokens", ()
     });
 
     const column = host.querySelector(".cmp-col") as HTMLElement;
-    expect(column.style.getPropertyValue("--color-bg")).toBe("initial");
-    expect(column.style.getPropertyValue("--color-bg")).not.toBe("#123456");
-    expect(column.style.getPropertyValue("--color-accent")).toBe("#ff0000");
-    expect(getComputedStyle(column).getPropertyValue("--color-bg")).not.toBe("#123456");
+    expect(column.style.getPropertyValue("--bg-canvas")).toBe("initial");
+    expect(column.style.getPropertyValue("--bg-canvas")).not.toBe("#123456");
+    expect(column.style.getPropertyValue("--accent-solid")).toBe("#ff0000");
+    expect(getComputedStyle(column).getPropertyValue("--bg-canvas")).not.toBe("#123456");
   });
 });
 
@@ -335,6 +335,6 @@ describe("CompareColumn coverage badge below 100% only (#325)", () => {
     const badges = [...host.querySelectorAll(".cmp-cov")];
     expect(badges).toHaveLength(1);
     expect(badges[0].textContent).toBe("32%");
-    expect(badges[0].getAttribute("title")).toContain("432");
+    expect(badges[0].getAttribute("title")).toContain("263");
   });
 });

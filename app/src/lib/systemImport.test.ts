@@ -20,14 +20,14 @@ import {
 const JSON_EXPORT = JSON.stringify({
   name: "Aurora",
   slug: "aurora",
-  css: ":root {\n  --color-bg: #0a0a0f;\n}",
+  css: ":root {\n  --bg-canvas: #0a0a0f;\n}",
   createdAt: "2026-09-10T00:00:00.000Z",
   updatedAt: "2026-09-10T00:00:00.000Z",
 });
 
 describe("detectImportFormat", () => {
   it("reads a CSS block with a token line", () => {
-    expect(detectImportFormat("--color-bg: #fff;")).toBe("css");
+    expect(detectImportFormat("--bg-canvas: #fff;")).toBe("css");
   });
 
   it("reads our own JSON export", () => {
@@ -46,13 +46,13 @@ describe("readSystemJson", () => {
     expect(readSystemJson(JSON_EXPORT)).toEqual({
       name: "Aurora",
       slug: "aurora",
-      css: ":root {\n  --color-bg: #0a0a0f;\n}",
+      css: ":root {\n  --bg-canvas: #0a0a0f;\n}",
     });
   });
 
   it("falls back to the slug, then to Untitled", () => {
-    expect(readSystemJson('{"slug":"ds","css":"--color-bg: #fff;"}').name).toBe("ds");
-    expect(readSystemJson('{"css":"--color-bg: #fff;"}').name).toBe("Untitled");
+    expect(readSystemJson('{"slug":"ds","css":"--bg-canvas: #fff;"}').name).toBe("ds");
+    expect(readSystemJson('{"css":"--bg-canvas: #fff;"}').name).toBe("Untitled");
   });
 
   it("explains a recoverable failure instead of returning an empty system", () => {
@@ -70,75 +70,70 @@ describe("detectPrefixes", () => {
   });
 
   it("finds nothing in a block that is already schema-shaped", () => {
-    expect(detectPrefixes("--color-bg: #fff;\n--color-text: #000;")).toEqual([]);
+    expect(detectPrefixes("--bg-canvas: #fff;\n--fg-default: #000;")).toEqual([]);
   });
 
   it("ignores a single occurrence (a one-off name is not a prefix)", () => {
-    expect(detectPrefixes("--ds-color-bg: #fff;\n--color-text: #000;")).toEqual([]);
+    expect(detectPrefixes("--ds-color-bg: #fff;\n--fg-default: #000;")).toEqual([]);
   });
 });
 
 describe("stripPrefix", () => {
   it("rewrites names and var() references to them", () => {
-    const css = "--ds-color-bg: #fff;\n--color-text: var(--ds-color-bg);";
-    expect(stripPrefix(css, "ds")).toBe("--color-bg: #fff;\n--color-text: var(--color-bg);");
+    const css = "--ds-bg-canvas: #fff;\n--fg-default: var(--ds-bg-canvas);";
+    expect(stripPrefix(css, "ds")).toBe("--bg-canvas: #fff;\n--fg-default: var(--bg-canvas);");
   });
 
   it("accepts the prefix with or without its leading dashes", () => {
-    expect(stripPrefix("--ds-color-bg: #fff;", "--ds-")).toBe("--color-bg: #fff;");
+    expect(stripPrefix("--ds-bg-canvas: #fff;", "--ds-")).toBe("--bg-canvas: #fff;");
   });
 
   it("is a no-op for an empty prefix", () => {
-    expect(stripPrefix("--ds-color-bg: #fff;", "")).toBe("--ds-color-bg: #fff;");
+    expect(stripPrefix("--ds-bg-canvas: #fff;", "")).toBe("--ds-bg-canvas: #fff;");
   });
 
-  // Finding 6 (#124 fix): `--ds-` also matches inside a longer name, so
-  // `--foo--ds-x` used to lose its tail. A prefix rewrite must only touch a
-  // name that starts with the prefix, never one that merely contains it.
   it("never rewrites a longer name that merely contains the prefix", () => {
     expect(stripPrefix("--foo--ds-x: 1;", "ds")).toBe("--foo--ds-x: 1;");
     expect(stripPrefix("--brand--ds-bg: #fff;", "ds")).toBe("--brand--ds-bg: #fff;");
   });
 
   it("still rewrites the prefix at a reference position", () => {
-    expect(stripPrefix("--color-text: var(--ds-color-bg);", "ds")).toBe(
-      "--color-text: var(--color-bg);",
+    expect(stripPrefix("--fg-default: var(--ds-bg-canvas);", "ds")).toBe(
+      "--fg-default: var(--bg-canvas);",
     );
   });
 });
 
 describe("near-miss suggestions", () => {
   it("scores an abbreviation of the same idea high", () => {
-    expect(nameSimilarity("--color-background", "--color-bg")).toBeGreaterThan(0.75);
+    expect(nameSimilarity("--background-canvas", "--bg-canvas")).toBeGreaterThan(0.75);
   });
 
   it("scores a different idea low", () => {
-    // One of the two segments matches (`color`), which is 0.5 — under the 0.75
-    // bar a suggestion needs, so it is reported as an extra, not as a rename.
-    expect(nameSimilarity("--color-background", "--color-surface")).toBeLessThan(0.75);
-    expect(suggestSchemaName("--color-background")).toBe("--color-bg");
+    expect(nameSimilarity("--background-canvas", "--bg-surface")).toBeLessThan(0.75);
+    expect(suggestSchemaName("--background-canvas")).toBe("--bg-canvas");
   });
 
   it("suggests the schema name for a rename", () => {
-    expect(suggestSchemaName("--color-background")).toBe("--color-bg");
-    expect(suggestSchemaName("--bg")).toBe("--color-bg");
+    expect(suggestSchemaName("--background-canvas")).toBe("--bg-canvas");
+    expect(suggestSchemaName("--bg")).toBe("--bg-canvas");
   });
 
   it("never suggests for a name the schema already has, or for noise", () => {
-    expect(suggestSchemaName("--color-bg")).toBeNull();
+    expect(suggestSchemaName("--bg-canvas")).toBeNull();
     expect(suggestSchemaName("--totally-unrelated-noise")).toBeNull();
   });
 
   it("lists the extras with their suggestions", () => {
-    expect(extraSuggestions("--color-bg: #fff;\n--color-background: #eee;")).toEqual([
-      { name: "--color-background", suggest: "--color-bg" },
+    expect(extraSuggestions("--bg-canvas: #fff;\n--background-canvas: #eee;")).toEqual([
+      { name: "--background-canvas", suggest: "--bg-canvas" },
     ]);
   });
 });
 
 describe("isSchemaName", () => {
   it("tells a schema name from an extra", () => {
-    expect(isSchemaName("--font-size-base")).toBe(true);
+    expect(isSchemaName("--text-base")).toBe(true);
     expect(isSchemaName("--color-background")).toBe(false);
   });
 });
@@ -146,10 +141,10 @@ describe("isSchemaName", () => {
 // Issue #125: merge mode's review step. A merge is last-write, so the counts
 // have to classify every incoming name against the target's current value.
 describe("mergePreview", () => {
-  const target = "--color-bg: #ffffff;\n--color-text: #000000;";
+  const target = "--bg-canvas: #ffffff;\n--fg-default: #000000;";
 
   it("classifies added, overridden and unchanged against the target", () => {
-    const incoming = "--color-bg: #000000;\n--color-text: #000000;\n--color-accent: #ff0000;";
+    const incoming = "--bg-canvas: #000000;\n--fg-default: #000000;\n--accent-solid: #ff0000;";
     expect(mergePreview(target, incoming)).toEqual({ added: 1, overridden: 1, unchanged: 1 });
   });
 
@@ -171,7 +166,7 @@ describe("JSON export round-trip (#214)", () => {
     const system = {
       name: "Aurora",
       slug: "aurora",
-      css: "--color-bg: #0a0a0f;\n--color-text: #f0f0f3;",
+      css: "--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;",
       createdAt: "2026-09-10T00:00:00.000Z",
       updatedAt: "2026-09-10T00:00:00.000Z",
     };

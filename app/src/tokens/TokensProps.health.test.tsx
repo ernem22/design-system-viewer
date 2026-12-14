@@ -27,7 +27,7 @@ interface SystemJson {
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
 
 function perpUltraV2(): DesignSystem {
-  const json = JSON.parse(read("../../../systems/perp-ultra-v2.json")) as SystemJson;
+  const json = JSON.parse(read("../../../systems/hydrogen-swiss.json")) as SystemJson;
   return {
     slug: json.slug,
     name: json.name,
@@ -83,7 +83,7 @@ describe("TokensProps health summary (issue #314 RED)", () => {
       row.textContent?.includes("Fonts"),
     );
     expect(fonts, "Health block shows a Fonts row").not.toBeUndefined();
-    expect(fonts!.textContent).toContain("Satoshi");
+    expect(fonts!.textContent).toContain("Newsreader");
   });
 
   it("shows a Tokens by kind row with per-kind counts", async () => {
@@ -172,7 +172,7 @@ describe("TokensProps health navigation (issue #314)", () => {
   it("the warnings count links to the gallery warnings details", async () => {
     const { scrollTo } = shellWith({ warns: true });
     const el = await renderView(
-      stubView({ warnings: [{ name: "--color-bg", value: "#zzz", msg: "suspicious value" }] }),
+      stubView({ warnings: [{ name: "--bg-canvas", value: "#zzz", msg: "suspicious value" }] }),
     );
     await act(async () => {
       healthButton(el, "Value warnings").click();

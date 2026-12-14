@@ -43,9 +43,9 @@ export default function CommandPaletteBody() {
         <div
           className="dsv-inline"
           style={{
-            gap: "var(--space-2)",
-            padding: "var(--space-3) var(--space-4)",
-            borderBottom: "var(--border-width-thin) solid var(--color-divider)",
+            gap: "0.5rem",
+            padding: "0.75rem 1rem",
+            borderBottom: "var(--border-width) solid var(--border-subtle)",
           }}
         >
           <Icon name="search" size={16} />
@@ -91,7 +91,7 @@ export default function CommandPaletteBody() {
           />
           <kbd className="dsv-kbd">Esc</kbd>
         </div>
-        <div id={listboxId} role="listbox" aria-label="Commands" style={{ padding: "var(--space-1-5)" }}>
+        <div id={listboxId} role="listbox" aria-label="Commands" style={{ padding: "0.375rem" }}>
           {groups.map(([group, items]) => (
             <div key={group} role="group" aria-label={group}>
               <div className="dsv-menu-label">{group}</div>
@@ -126,10 +126,10 @@ export default function CommandPaletteBody() {
           role="status"
           aria-live="polite"
           style={{
-            fontSize: "var(--font-size-xs)",
-            color: "var(--color-text-muted)",
-            padding: "var(--space-2) var(--space-4)",
-            borderTop: "var(--border-width-thin) solid var(--color-divider)",
+            fontSize: "var(--text-xs)",
+            color: "var(--fg-muted)",
+            padding: "0.5rem 1rem",
+            borderTop: "var(--border-width) solid var(--border-subtle)",
           }}
         >
           {ran ? `Ran “${ran}” · ↓↑ to move, ↵ to run, Esc to clear` : "↓↑ to move, ↵ to run, Esc to clear"}

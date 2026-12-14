@@ -15,6 +15,10 @@
 // covers them: each screen entry's tokens come from a body-source scan
 // (tokensForEntry) over the same import.meta.glob sources instead.
 
+import { REFERENCE } from "../../../src/core/schema.js";
+
+const ALL_REF_NAMES: string[] = (REFERENCE as { tokens: string[] }[]).flatMap((g) => g.tokens);
+
 const tsxSources = import.meta.glob<string>("../gallery/components/**/*.tsx", {
   query: "?raw",
   import: "default",
@@ -46,7 +50,9 @@ function buildClassTokenMap(css: string): Map<string, Set<string>> {
   let m: RegExpExecArray | null;
   while ((m = ruleRe.exec(noComments)) !== null) {
     const [, selectorList, body] = m;
-    const tokens = [...body.matchAll(/var\(\s*(--[\w-]+)/g)].map((t) => t[1]);
+    const tokens = [...body.matchAll(/var\(\s*(--[\w-]+)/g)]
+      .map((t) => t[1])
+      .filter((t) => !t.endsWith("-"));
     if (!tokens.length) continue;
     for (const selector of selectorList.split(",")) {
       for (const cls of selector.matchAll(/\.([a-zA-Z0-9_-]+)/g)) {
@@ -139,7 +145,16 @@ function tokensForSlice(
   for (const m of text.matchAll(/className="([^"]+)"/g)) {
     for (const c of m[1].split(/\s+/)) if (c) classes.add(c);
   }
-  for (const m of text.matchAll(/var\(\s*(--[\w-]+)/g)) directTokens.add(m[1]);
+  for (const m of text.matchAll(/var\(\s*(--[\w-]+)/g)) {
+    const tok = m[1];
+    if (tok.endsWith("-")) {
+      for (const ref of ALL_REF_NAMES) {
+        if (ref.startsWith(tok) && /\d+$/.test(ref)) directTokens.add(ref);
+      }
+    } else {
+      directTokens.add(tok);
+    }
+  }
 
   // <Button>/<Field> assemble their real classNames from props inside
   // gallery/ui.tsx, invisible to a plain className="…" scan — mirror that

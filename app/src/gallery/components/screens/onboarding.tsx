@@ -40,7 +40,7 @@ export default function OnboardingBody() {
     <div style={{ maxWidth: 480, margin: "0 auto" }}>
       <div
         className="dsv-steps dsv-steps--center"
-        style={{ marginBottom: "var(--space-5)" }}
+        style={{ marginBottom: "1.25rem" }}
         role="list"
         aria-label="Onboarding progress"
       >
@@ -61,7 +61,7 @@ export default function OnboardingBody() {
         className="dsv-progress"
         value={percent}
         aria-label="Onboarding completion"
-        style={{ width: "100%", marginBottom: "var(--space-5)" }}
+        style={{ width: "100%", marginBottom: "1.25rem" }}
       >
         <Progress.Indicator className="dsv-progress-indicator" style={{ width: `${percent}%` }} />
       </Progress.Root>
@@ -70,15 +70,15 @@ export default function OnboardingBody() {
           <div style={{ textAlign: "center" }}>
             <span
               className="dsv-feature-ico"
-              style={{ margin: "0 auto var(--space-4)" }}
+              style={{ margin: "0 auto 1rem" }}
               aria-hidden="true"
             >
               <Icon name="check" size={20} />
             </span>
-            <h3 style={{ margin: "0 0 var(--space-2)", fontSize: "var(--font-size-lg)" }}>
+            <h3 style={{ margin: "0 0 0.5rem", fontSize: "var(--text-lg)" }}>
               You're ready
             </h3>
-            <p className="dsv-muted" style={{ fontSize: "var(--font-size-sm)", margin: "0 0 var(--space-5)" }}>
+            <p className="dsv-muted" style={{ fontSize: "var(--text-sm)", margin: "0 0 1.25rem" }}>
               {values[0].trim() || "Your workspace"} is set up and ready to use.
             </p>
             <Button
@@ -95,10 +95,10 @@ export default function OnboardingBody() {
           </div>
         ) : (
           <>
-            <h3 style={{ margin: "0 0 var(--space-2)", fontSize: "var(--font-size-lg)" }}>
+            <h3 style={{ margin: "0 0 0.5rem", fontSize: "var(--text-lg)" }}>
               {LABELS[step]}
             </h3>
-            <p className="dsv-muted" style={{ fontSize: "var(--font-size-sm)", margin: "0 0 var(--space-4)" }}>
+            <p className="dsv-muted" style={{ fontSize: "var(--text-sm)", margin: "0 0 1rem" }}>
               Step {step + 1} of {LABELS.length}
             </p>
             <Field label={field.label} id={`${id}ob-v`} error={error}>
@@ -113,7 +113,7 @@ export default function OnboardingBody() {
                 onChange={(event) => setValue(event.target.value)}
               />
             </Field>
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "var(--space-5)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "1.25rem" }}>
               <Button
                 type="button"
                 variant="ghost"

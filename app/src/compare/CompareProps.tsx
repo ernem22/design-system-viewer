@@ -9,7 +9,7 @@ import type { CompareViewModel } from "./useCompareView.ts";
    surfaces do not state together: which system is the baseline and what
    "changed" means against it. */
 export function CompareProps({ view }: { view: CompareViewModel }) {
-  const { cols } = view;
+  const { cols, setReference } = view;
   const reference = cols[0];
   const pct = reference ? systemCoveragePercent(reference) : null;
 
@@ -33,6 +33,23 @@ export function CompareProps({ view }: { view: CompareViewModel }) {
               Every column and diff cell is compared against this system. In Token diff, only
               values that differ from it are marked changed.
             </p>
+            {cols.length > 1 && setReference && (
+              <div className="cmp-props-ref-list" role="radiogroup" aria-label="Reference system">
+                {cols.map((s, idx) => (
+                  <button
+                    key={s.slug}
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0}
+                    className={`cmp-props-ref-btn${idx === 0 ? " is-active" : ""}`}
+                    onClick={() => setReference(s.slug)}
+                  >
+                    <span className="cmp-props-ref-btn-name">{s.name}</span>
+                    {idx === 0 && <span className="cmp-ref-marker">Ref</span>}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <p className="cmp-props-empty">Select systems in the rail to compare them.</p>

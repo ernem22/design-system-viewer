@@ -14,10 +14,10 @@ function SettingRow({ title, desc, children }: { title: string; desc: string; ch
   return (
     <div className="dsv-setting-row">
       <div>
-        <div style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)" }}>
+        <div style={{ fontSize: "var(--text-sm)", fontWeight: "500" }}>
           {title}
         </div>
-        <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+        <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
           {desc}
         </div>
       </div>
@@ -59,7 +59,7 @@ export default function SettingsBody() {
             </Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content className="dsv-tabs-content" value="general">
-            <div className="dsv-stack" style={{ color: "var(--color-text)" }}>
+            <div className="dsv-stack" style={{ color: "var(--fg-default)" }}>
               <SettingRow title="Auto save" desc="Save instantly">
                 <Switch.Root
                   className="dsv-switch"
@@ -127,7 +127,7 @@ export default function SettingsBody() {
                 {deleted ? (
                   <span className="dsv-badge dsv-badge--danger">Workspace deleted</span>
                 ) : confirmingDelete ? (
-                  <span className="dsv-inline" style={{ gap: "var(--space-2)" }}>
+                  <span className="dsv-inline" style={{ gap: "0.5rem" }}>
                     <Button
                       variant="danger"
                       size="sm"
@@ -151,7 +151,7 @@ export default function SettingsBody() {
             </div>
           </Tabs.Content>
           <Tabs.Content className="dsv-tabs-content" value="notif">
-            <div className="dsv-stack" style={{ color: "var(--color-text)" }}>
+            <div className="dsv-stack" style={{ color: "var(--fg-default)" }}>
               <SettingRow title="Email alerts" desc="Build results and invoices">
                 <Switch.Root
                   className="dsv-switch"
@@ -184,7 +184,7 @@ export default function SettingsBody() {
                   <Switch.Thumb className="dsv-switch-thumb" />
                 </Switch.Root>
               </SettingRow>
-              <p className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+              <p className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                 {notif.email || notif.push
                   ? "At least one channel is on."
                   : "All channels off — you will miss updates."}
@@ -192,7 +192,7 @@ export default function SettingsBody() {
             </div>
           </Tabs.Content>
           <Tabs.Content className="dsv-tabs-content" value="appear">
-            <div className="dsv-stack" style={{ color: "var(--color-text)" }}>
+            <div className="dsv-stack" style={{ color: "var(--fg-default)" }}>
               <SettingRow title="Theme" desc="Follows the system's dark variant">
                 <RadioGroup.Root
                   className="dsv-inline"
@@ -221,7 +221,7 @@ export default function SettingsBody() {
                   <Switch.Thumb className="dsv-switch-thumb" />
                 </Switch.Root>
               </SettingRow>
-              <p className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+              <p className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                 Type scale and color settings follow the active design system's tokens.
               </p>
             </div>

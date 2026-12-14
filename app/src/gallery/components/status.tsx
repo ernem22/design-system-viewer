@@ -6,34 +6,34 @@ import { VarVal } from "./varVal.tsx";
 import "./status.css";
 
 const DURATION_SCALE: { label: string; name: string; token: string }[] = [
-  { label: "instant", name: "--duration-instant", token: "var(--duration-instant)" },
+  { label: "instant", name: "--duration-instant", token: "0ms" },
   { label: "fast", name: "--duration-fast", token: "var(--duration-fast)" },
   { label: "normal", name: "--duration-normal", token: "var(--duration-normal)" },
-  { label: "slow", name: "--duration-slow", token: "var(--duration-slow)" },
-  { label: "slower", name: "--duration-slower", token: "var(--duration-slower)" },
-  { label: "slowest", name: "--duration-slowest", token: "var(--duration-slowest)" },
+  { label: "slow", name: "--duration-slow", token: "var(--duration-overlay)" },
+  { label: "slower", name: "--duration-slower", token: "var(--duration-overlay)" },
+  { label: "slowest", name: "--duration-slowest", token: "var(--duration-overlay)" },
 ];
 
 function MotionInstantDemo() {
   const [instant, setInstant] = useState(false);
   return (
-    <div className="dsv-inline" style={{ gap: "var(--space-4)" }}>
+    <div className="dsv-inline" style={{ gap: "1rem" }}>
       <span
         className="dsv-spinner"
-        style={instant ? { animationDuration: "var(--duration-instant)" } : undefined}
+        style={instant ? { animationDuration: "0ms" } : undefined}
       />
-      <label className="dsv-control-label" style={{ fontSize: "var(--font-size-xs)" }}>
+      <label className="dsv-control-label" style={{ fontSize: "var(--text-xs)" }}>
         <input type="checkbox" checked={instant} onChange={(e) => setInstant(e.target.checked)} />{" "}
         --duration-instant
       </label>
-      <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
-        easing: var(--ease-linear) → var(--ease-spring)
+      <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
+        easing: linear → var(--ease-overlay)
       </span>
       <span
         className="dsv-inline"
         style={{
           transition:
-            "opacity var(--duration-fast) var(--ease-linear), transform var(--duration-normal) var(--ease-spring)",
+            "opacity var(--duration-fast) linear, transform var(--duration-normal) var(--ease-overlay)",
         }}
       >
         preview
@@ -149,10 +149,10 @@ export default function StatusBody() {
       <Demo title="Skeleton">
         <div className="dsv-card" style={{ width: 300 }} aria-busy="true">
           <VisuallyHidden.Root role="status">Loading…</VisuallyHidden.Root>
-          <div className="dsv-inline" style={{ marginBottom: "var(--space-3)" }}>
+          <div className="dsv-inline" style={{ marginBottom: "0.75rem" }}>
             <div
               className="dsv-skeleton"
-              style={{ width: 40, height: 40, borderRadius: "var(--radius-full)" }}
+              style={{ width: 40, height: 40, borderRadius: "9999px" }}
             />
             <div style={{ flex: 1 }}>
               <div className="dsv-skeleton" style={{ height: 10, width: "60%", marginBottom: 6 }} />
@@ -203,7 +203,7 @@ export default function StatusBody() {
         </div>
         <p
           className="dsv-muted"
-          style={{ fontSize: "var(--font-size-xs)", margin: "var(--space-2) 0 0" }}
+          style={{ fontSize: "var(--text-xs)", margin: "0.5rem 0 0" }}
         >
           Dot blinks and bar slides on the real token — instant jumps, slowest glides.
         </p>
@@ -218,12 +218,12 @@ export default function StatusBody() {
               {st === "busy" ? (
                 <span className="dsv-inline">
                   <span className="dsv-spinner dsv-spinner--xs" />
-                  <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+                  <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                     {meta}
                   </span>
                 </span>
               ) : (
-                <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+                <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                   {meta}
                 </span>
               )}
@@ -236,9 +236,9 @@ export default function StatusBody() {
         <div className="dsv-blur-grid">
           <div className="dsv-blur-card">
             <div className="dsv-blur-card-title">Blur scale</div>
-            <div className="dsv-inline" style={{ gap: "var(--space-3)", flexWrap: "wrap" }}>
+            <div className="dsv-inline" style={{ gap: "0.75rem", flexWrap: "wrap" }}>
               {BLUR_TILES.map(([s, token]) => (
-                <span key={s} className="dsv-stack" style={{ gap: "var(--space-1)", alignItems: "center" }}>
+                <span key={s} className="dsv-stack" style={{ gap: "0.25rem", alignItems: "center" }}>
                   <span className="dsv-blur-tile-wrap" aria-hidden="true">
                     <span className="dsv-blur-tile-bg">Aa</span>
                     <span className={`dsv-blur-tile-fg dsv-blur-${s}`}>Aa</span>
@@ -248,43 +248,43 @@ export default function StatusBody() {
                 </span>
               ))}
             </div>
-            <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+            <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
               backdrop &amp; filter blur ramp
             </div>
           </div>
           <div className="dsv-blur-card dsv-outline-card">
             <div className="dsv-blur-card-title">Outline &amp; focus</div>
-            <div className="dsv-inline" style={{ gap: "var(--space-3)", flexWrap: "wrap" }}>
+            <div className="dsv-inline" style={{ gap: "0.75rem", flexWrap: "wrap" }}>
               <span className="dsv-outline-chip">--shadow-outline</span>
               <button className="dsv-btn dsv-btn--outline dsv-btn--sm dsv-focus-demo">
                 Tab to focus
               </button>
             </div>
-            <div className="dsv-inline" style={{ gap: "var(--space-1)", flexWrap: "wrap" }}>
+            <div className="dsv-inline" style={{ gap: "0.25rem", flexWrap: "wrap" }}>
               <VarVal name="--shadow-outline" />
               <VarVal name="--color-focus-ring" />
             </div>
           </div>
           <div className="dsv-blur-card">
             <div className="dsv-blur-card-title">Bounce &amp; press</div>
-            <div className="dsv-inline" style={{ gap: "var(--space-4)", flexWrap: "wrap" }}>
-              <span className="dsv-stack" style={{ gap: "var(--space-1)", alignItems: "center" }}>
-                <span className="dsv-inline" style={{ gap: "var(--space-2)", alignItems: "flex-end" }}>
+            <div className="dsv-inline" style={{ gap: "1rem", flexWrap: "wrap" }}>
+              <span className="dsv-stack" style={{ gap: "0.25rem", alignItems: "center" }}>
+                <span className="dsv-inline" style={{ gap: "0.5rem", alignItems: "flex-end" }}>
                   <span className="dsv-bounce-dot dsv-bounce-dot--sm" />
                   <span className="dsv-bounce-dot" />
                   <span className="dsv-bounce-dot dsv-bounce-dot--lg" />
                 </span>
                 <VarVal name="--ease-bounce" />
               </span>
-              <span className="dsv-stack" style={{ gap: "var(--space-1)", alignItems: "center" }}>
+              <span className="dsv-stack" style={{ gap: "0.25rem", alignItems: "center" }}>
                 <span className="dsv-hover-fade dsv-tag">hover to fade</span>
-                <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+                <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                   --opacity-hover
                 </span>
               </span>
-              <span className="dsv-stack" style={{ gap: "var(--space-1)", alignItems: "center" }}>
+              <span className="dsv-stack" style={{ gap: "0.25rem", alignItems: "center" }}>
                 <button className="dsv-btn dsv-btn--soft dsv-btn--sm dsv-pressable">press me</button>
-                <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+                <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                   --motion-scale-active
                 </span>
               </span>

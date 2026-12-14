@@ -1,0 +1,1801 @@
+{
+  "name": "Obsidian Glass",
+  "slug": "obsidian-glass",
+  "createdAt": "2026-12-14T21:37:55.103Z",
+  "updatedAt": "2026-12-14T21:37:55.103Z",
+  "css": ":root {\n  --raw-neutral-1: #050b10;\n  --raw-neutral-2: #0b1218;\n  --raw-neutral-3: #141a20;\n  --raw-neutral-4: #1c2329;\n  --raw-neutral-5: #242b31;\n  --raw-neutral-6: #22292f;\n  --raw-neutral-7: #333a41;\n  --raw-neutral-8: #515960;\n  --raw-neutral-9: #6d767d;\n  --raw-neutral-10: #7f878f;\n  --raw-neutral-11: #a9adb0;\n  --raw-neutral-12: #e9edf1;\n  --raw-accent-1: #050d1e;\n  --raw-accent-2: #08152f;\n  --raw-accent-3: #0b1f48;\n  --raw-accent-4: #0d275e;\n  --raw-accent-5: #133275;\n  --raw-accent-6: #193c88;\n  --raw-accent-7: #2451af;\n  --raw-accent-8: #2e65db;\n  --raw-accent-9: #2563eb;\n  --raw-accent-10: #3877ff;\n  --raw-accent-11: #7da9ff;\n  --raw-accent-12: #dce8ff;\n  --raw-danger-surface: #2f090d;\n  --raw-danger-border: #782831;\n  --raw-danger-solid: #e11d48;\n  --raw-danger-hover: #f73a59;\n  --raw-danger-text: #ff888f;\n  --raw-success-surface: #031e12;\n  --raw-success-border: #17543b;\n  --raw-success-solid: #10b981;\n  --raw-success-text: #59e7ac;\n  --raw-warning-surface: #251400;\n  --raw-warning-border: #633f07;\n  --raw-warning-solid: #d98b00;\n  --raw-warning-text: #ffbc69;\n  --raw-info-surface: #031b29;\n  --raw-info-border: #184d6a;\n  --raw-info-solid: #0ea5e9;\n  --raw-info-text: #84d0ff;\n  --raw-font-serif: 'Newsreader', Georgia, serif;\n  --raw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;\n  --raw-font-mono: 'JetBrains Mono', ui-monospace, monospace;\n  --raw-radius-none: 0px;\n  --raw-radius-xs: 2px;\n  --raw-radius-sm: 4px;\n  --raw-radius-md: 8px;\n  --raw-radius-lg: 12px;\n  --raw-radius-full: 9999px;\n  --raw-space-1: 0.25rem;\n  --raw-space-2: 0.5rem;\n  --raw-space-3: 0.75rem;\n  --raw-space-4: 1rem;\n  --raw-space-5: 1.25rem;\n  --raw-space-6: 1.5rem;\n  --raw-space-8: 2rem;\n  --raw-space-10: 2.5rem;\n  --raw-space-12: 3rem;\n  --raw-space-16: 4rem;\n  --bg-canvas: var(--raw-neutral-1);\n  --bg-subtle: var(--raw-neutral-2);\n  --bg-surface: rgba(22, 26, 36, 0.72);\n  --bg-sunken: var(--raw-neutral-3);\n  --bg-inverse: var(--raw-neutral-12);\n  --bg-inverse-hover: var(--raw-neutral-11);\n  --bg-inverse-subtle: rgba(20, 22, 28, 0.14);\n  --bg-scrim: rgba(0, 0, 0, 0.64);\n  --bg-interactive: var(--raw-neutral-3);\n  --bg-interactive-hover: var(--raw-neutral-4);\n  --bg-interactive-active: var(--raw-neutral-5);\n  --bg-disabled: var(--raw-neutral-3);\n  --fg-default: var(--raw-neutral-12);\n  --fg-muted: var(--raw-neutral-11);\n  --fg-subtle: var(--raw-neutral-10);\n  --fg-disabled: var(--raw-neutral-11);\n  --fg-inverse: var(--raw-neutral-1);\n  --fg-link: var(--raw-accent-11);\n  --fg-link-hover: var(--raw-accent-12);\n  --accent-solid: var(--raw-accent-9);\n  --accent-solid-hover: var(--raw-accent-10);\n  --accent-subtle: var(--raw-accent-2);\n  --accent-subtle-hover: var(--raw-accent-3);\n  --accent-border: var(--raw-accent-6);\n  --accent-text: var(--raw-accent-11);\n  --accent-on-solid: #FFFFFF;\n  --danger-surface: var(--raw-danger-surface);\n  --danger-border: var(--raw-danger-border);\n  --danger-solid: var(--raw-danger-solid);\n  --danger-hover: var(--raw-danger-hover);\n  --danger-text: var(--raw-danger-text);\n  --danger-on-solid: #FFFFFF;\n  --success-surface: var(--raw-success-surface);\n  --success-border: var(--raw-success-border);\n  --success-solid: var(--raw-success-solid);\n  --success-text: var(--raw-success-text);\n  --success-on-solid: #111214;\n  --warning-surface: var(--raw-warning-surface);\n  --warning-border: var(--raw-warning-border);\n  --warning-solid: var(--raw-warning-solid);\n  --warning-text: var(--raw-warning-text);\n  --warning-on-solid: #111214;\n  --info-surface: var(--raw-info-surface);\n  --info-border: var(--raw-info-border);\n  --info-solid: var(--raw-info-solid);\n  --info-text: var(--raw-info-text);\n  --info-on-solid: #111214;\n  --border-subtle: var(--raw-neutral-6);\n  --border-default: var(--raw-neutral-7);\n  --border-hover: var(--raw-neutral-8);\n  --border-strong: var(--raw-neutral-9);\n  --border-focus: var(--raw-accent-8);\n  --border-width: 1px;\n  --border-width-strong: 1.5px;\n  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.12);\n  --shadow-surface: 0 8px 28px rgba(0, 0, 0, 0.36);\n  --shadow-popover: 0 12px 36px rgba(0, 0, 0, 0.48);\n  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.64);\n  --backdrop-surface: blur(14px) saturate(140%);\n  --backdrop-overlay: blur(10px);\n  --focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);\n  --font-heading: var(--raw-font-sans);\n  --font-body: var(--raw-font-sans);\n  --font-mono: var(--raw-font-mono);\n  --heading-weight: 600;\n  --heading-tracking: -0.02em;\n  --label-font: var(--font-body);\n  --label-transform: none;\n  --label-tracking: 0em;\n  --text-xs: 0.75rem;\n  --text-sm: 0.875rem;\n  --text-base: 1rem;\n  --text-lg: 1.125rem;\n  --text-xl: 1.25rem;\n  --text-2xl: 1.5rem;\n  --text-3xl: 1.875rem;\n  --leading-tight: 1.2;\n  --leading-normal: 1.5;\n  --leading-relaxed: 1.7;\n  --radius-control: var(--raw-radius-md);\n  --radius-surface: var(--raw-radius-lg);\n  --radius-overlay: var(--raw-radius-lg);\n  --radius-badge: var(--raw-radius-sm);\n  --control-h-sm: 2rem;\n  --control-h-md: 2.375rem;\n  --control-h-lg: 2.75rem;\n  --control-px-sm: var(--raw-space-3);\n  --control-px-md: var(--raw-space-4);\n  --control-px-lg: var(--raw-space-5);\n  --space-gap: var(--raw-space-3);\n  --space-card: var(--raw-space-5);\n  --space-dialog: var(--raw-space-6);\n  --space-section: var(--raw-space-10);\n  --duration-fast: 140ms;\n  --duration-normal: 220ms;\n  --duration-overlay: 260ms;\n  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-overlay: cubic-bezier(0.16, 1, 0.3, 1);\n  --motion-press-transform: scale(0.98);\n  --motion-hover-transform: translateY(-1px);\n  --chart-1: var(--accent-solid);\n  --chart-2: var(--info-solid);\n  --chart-3: var(--success-solid);\n  --chart-4: var(--warning-solid);\n  --chart-5: var(--danger-solid);\n  --chart-6: #a975e0;\n  --chart-grid: var(--border-subtle);\n  --chart-axis: var(--fg-muted);\n  --z-sticky: 1100;\n  --z-overlay: 1200;\n  --z-modal: 1300;\n  --z-popover: 1400;\n  --z-toast: 1500;\n  --z-tooltip: 1600;\n  --btn-radius: var(--radius-control);\n  --btn-font: var(--font-body);\n  --btn-weight: 500;\n  --btn-primary-bg: var(--accent-solid);\n  --btn-primary-bg-hover: var(--accent-solid-hover);\n  --btn-primary-fg: var(--accent-on-solid);\n  --btn-primary-border: var(--accent-solid);\n  --btn-secondary-bg: var(--accent-subtle);\n  --btn-secondary-bg-hover: var(--accent-subtle-hover);\n  --btn-secondary-fg: var(--accent-text);\n  --btn-secondary-border: var(--accent-border);\n  --btn-primary-shadow: var(--shadow-control);\n  --btn-outline-bg: transparent;\n  --btn-outline-bg-hover: var(--bg-interactive);\n  --btn-outline-fg: var(--fg-default);\n  --btn-outline-border: var(--border-default);\n  --btn-ghost-bg: transparent;\n  --btn-ghost-bg-hover: var(--bg-interactive);\n  --btn-ghost-fg: var(--fg-default);\n  --btn-danger-bg: var(--danger-solid);\n  --btn-danger-bg-hover: var(--danger-hover);\n  --btn-danger-fg: var(--danger-on-solid);\n  --btn-danger-border: var(--danger-solid);\n  --card-bg: var(--bg-surface);\n  --card-fg: var(--fg-default);\n  --card-border: rgba(255, 255, 255, 0.14);\n  --card-border-width: var(--border-width);\n  --card-shadow: var(--shadow-surface);\n  --card-backdrop: var(--backdrop-surface);\n  --card-radius: var(--radius-surface);\n  --card-padding: var(--space-card);\n  --input-bg: var(--bg-surface);\n  --input-bg-hover: var(--bg-subtle);\n  --input-fg: var(--fg-default);\n  --input-placeholder: var(--fg-muted);\n  --input-border: var(--border-default);\n  --input-border-hover: var(--border-hover);\n  --input-border-focus: var(--border-focus);\n  --input-radius: var(--radius-control);\n  --control-track-bg: var(--bg-interactive);\n  --control-track-border: var(--border-default);\n  --control-checked-bg: var(--accent-solid);\n  --control-checked-border: var(--accent-solid);\n  --control-indicator-fg: var(--accent-on-solid);\n  --control-thumb-bg: var(--bg-surface);\n  --control-thumb-border: var(--border-default);\n  --nav-height: 3.75rem;\n  --nav-bg: var(--bg-surface);\n  --nav-fg: var(--fg-default);\n  --nav-border: var(--border-subtle);\n  --nav-item-hover-bg: var(--bg-interactive);\n  --nav-item-active-bg: var(--accent-subtle);\n  --nav-item-active-fg: var(--accent-text);\n  --tabs-list-bg: var(--bg-sunken);\n  --tabs-list-border: var(--border-subtle);\n  --tabs-trigger-fg: var(--fg-muted);\n  --tabs-trigger-active-bg: var(--bg-surface);\n  --tabs-trigger-active-fg: var(--fg-default);\n  --tabs-indicator: var(--accent-solid);\n  --dialog-bg: var(--bg-surface);\n  --dialog-fg: var(--fg-default);\n  --dialog-border: var(--border-default);\n  --dialog-shadow: var(--shadow-modal);\n  --dialog-scrim: var(--bg-scrim);\n  --dialog-backdrop: var(--backdrop-overlay);\n  --dialog-radius: var(--radius-overlay);\n  --dialog-padding: var(--space-dialog);\n  --popover-bg: var(--bg-surface);\n  --popover-fg: var(--fg-default);\n  --popover-border: var(--border-default);\n  --popover-shadow: var(--shadow-popover);\n  --popover-backdrop: var(--backdrop-surface);\n  --popover-radius: var(--radius-overlay);\n  --popover-item-highlighted-bg: var(--accent-subtle);\n  --popover-item-highlighted-fg: var(--accent-text);\n  --tooltip-bg: var(--bg-inverse);\n  --tooltip-fg: var(--fg-inverse);\n  --tooltip-radius: var(--radius-control);\n  --badge-bg: var(--bg-interactive);\n  --badge-fg: var(--fg-default);\n  --badge-border: var(--border-subtle);\n  --badge-accent-bg: var(--accent-subtle);\n  --badge-accent-fg: var(--accent-text);\n  --badge-radius: var(--radius-badge);\n  --badge-font: var(--label-font);\n  --table-header-bg: var(--bg-subtle);\n  --table-header-fg: var(--fg-muted);\n  --table-row-hover: var(--bg-interactive);\n  --table-border: var(--border-subtle);\n}",
+  "tokenCount": 263,
+  "knownCount": 263,
+  "unmatched": [],
+  "groups": [
+    {
+      "id": "raw-neutral",
+      "label": "Tier 1 / Neutral 1–12",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--raw-neutral-1",
+          "value": "#050b10"
+        },
+        {
+          "name": "--raw-neutral-2",
+          "value": "#0b1218"
+        },
+        {
+          "name": "--raw-neutral-3",
+          "value": "#141a20"
+        },
+        {
+          "name": "--raw-neutral-4",
+          "value": "#1c2329"
+        },
+        {
+          "name": "--raw-neutral-5",
+          "value": "#242b31"
+        },
+        {
+          "name": "--raw-neutral-6",
+          "value": "#22292f"
+        },
+        {
+          "name": "--raw-neutral-7",
+          "value": "#333a41"
+        },
+        {
+          "name": "--raw-neutral-8",
+          "value": "#515960"
+        },
+        {
+          "name": "--raw-neutral-9",
+          "value": "#6d767d"
+        },
+        {
+          "name": "--raw-neutral-10",
+          "value": "#7f878f"
+        },
+        {
+          "name": "--raw-neutral-11",
+          "value": "#a9adb0"
+        },
+        {
+          "name": "--raw-neutral-12",
+          "value": "#e9edf1"
+        }
+      ]
+    },
+    {
+      "id": "raw-accent",
+      "label": "Tier 1 / Accent 1–12",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--raw-accent-1",
+          "value": "#050d1e"
+        },
+        {
+          "name": "--raw-accent-2",
+          "value": "#08152f"
+        },
+        {
+          "name": "--raw-accent-3",
+          "value": "#0b1f48"
+        },
+        {
+          "name": "--raw-accent-4",
+          "value": "#0d275e"
+        },
+        {
+          "name": "--raw-accent-5",
+          "value": "#133275"
+        },
+        {
+          "name": "--raw-accent-6",
+          "value": "#193c88"
+        },
+        {
+          "name": "--raw-accent-7",
+          "value": "#2451af"
+        },
+        {
+          "name": "--raw-accent-8",
+          "value": "#2e65db"
+        },
+        {
+          "name": "--raw-accent-9",
+          "value": "#2563eb"
+        },
+        {
+          "name": "--raw-accent-10",
+          "value": "#3877ff"
+        },
+        {
+          "name": "--raw-accent-11",
+          "value": "#7da9ff"
+        },
+        {
+          "name": "--raw-accent-12",
+          "value": "#dce8ff"
+        }
+      ]
+    },
+    {
+      "id": "raw-status",
+      "label": "Tier 1 / Status Primitives",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--raw-danger-surface",
+          "value": "#2f090d"
+        },
+        {
+          "name": "--raw-danger-border",
+          "value": "#782831"
+        },
+        {
+          "name": "--raw-danger-solid",
+          "value": "#e11d48"
+        },
+        {
+          "name": "--raw-danger-hover",
+          "value": "#f73a59"
+        },
+        {
+          "name": "--raw-danger-text",
+          "value": "#ff888f"
+        },
+        {
+          "name": "--raw-success-surface",
+          "value": "#031e12"
+        },
+        {
+          "name": "--raw-success-border",
+          "value": "#17543b"
+        },
+        {
+          "name": "--raw-success-solid",
+          "value": "#10b981"
+        },
+        {
+          "name": "--raw-success-text",
+          "value": "#59e7ac"
+        },
+        {
+          "name": "--raw-warning-surface",
+          "value": "#251400"
+        },
+        {
+          "name": "--raw-warning-border",
+          "value": "#633f07"
+        },
+        {
+          "name": "--raw-warning-solid",
+          "value": "#d98b00"
+        },
+        {
+          "name": "--raw-warning-text",
+          "value": "#ffbc69"
+        },
+        {
+          "name": "--raw-info-surface",
+          "value": "#031b29"
+        },
+        {
+          "name": "--raw-info-border",
+          "value": "#184d6a"
+        },
+        {
+          "name": "--raw-info-solid",
+          "value": "#0ea5e9"
+        },
+        {
+          "name": "--raw-info-text",
+          "value": "#84d0ff"
+        }
+      ]
+    },
+    {
+      "id": "raw-font",
+      "label": "Tier 1 / Font Stacks",
+      "kind": "type",
+      "tokens": [
+        {
+          "name": "--raw-font-serif",
+          "value": "'Newsreader', Georgia, serif"
+        },
+        {
+          "name": "--raw-font-sans",
+          "value": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        {
+          "name": "--raw-font-mono",
+          "value": "'JetBrains Mono', ui-monospace, monospace"
+        }
+      ]
+    },
+    {
+      "id": "raw-radius",
+      "label": "Tier 1 / Radius Scale",
+      "kind": "length",
+      "tokens": [
+        {
+          "name": "--raw-radius-none",
+          "value": "0px"
+        },
+        {
+          "name": "--raw-radius-xs",
+          "value": "2px"
+        },
+        {
+          "name": "--raw-radius-sm",
+          "value": "4px"
+        },
+        {
+          "name": "--raw-radius-md",
+          "value": "8px"
+        },
+        {
+          "name": "--raw-radius-lg",
+          "value": "12px"
+        },
+        {
+          "name": "--raw-radius-full",
+          "value": "9999px"
+        }
+      ]
+    },
+    {
+      "id": "raw-space",
+      "label": "Tier 1 / Space Scale",
+      "kind": "length",
+      "tokens": [
+        {
+          "name": "--raw-space-1",
+          "value": "0.25rem"
+        },
+        {
+          "name": "--raw-space-2",
+          "value": "0.5rem"
+        },
+        {
+          "name": "--raw-space-3",
+          "value": "0.75rem"
+        },
+        {
+          "name": "--raw-space-4",
+          "value": "1rem"
+        },
+        {
+          "name": "--raw-space-5",
+          "value": "1.25rem"
+        },
+        {
+          "name": "--raw-space-6",
+          "value": "1.5rem"
+        },
+        {
+          "name": "--raw-space-8",
+          "value": "2rem"
+        },
+        {
+          "name": "--raw-space-10",
+          "value": "2.5rem"
+        },
+        {
+          "name": "--raw-space-12",
+          "value": "3rem"
+        },
+        {
+          "name": "--raw-space-16",
+          "value": "4rem"
+        }
+      ]
+    },
+    {
+      "id": "component-button",
+      "label": "Tier 3 / Button",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--btn-radius",
+          "value": "var(--radius-control)"
+        },
+        {
+          "name": "--btn-font",
+          "value": "var(--font-body)"
+        },
+        {
+          "name": "--btn-weight",
+          "value": "500"
+        },
+        {
+          "name": "--btn-primary-bg",
+          "value": "var(--accent-solid)"
+        },
+        {
+          "name": "--btn-primary-bg-hover",
+          "value": "var(--accent-solid-hover)"
+        },
+        {
+          "name": "--btn-primary-fg",
+          "value": "var(--accent-on-solid)"
+        },
+        {
+          "name": "--btn-primary-border",
+          "value": "var(--accent-solid)"
+        },
+        {
+          "name": "--btn-secondary-bg",
+          "value": "var(--accent-subtle)"
+        },
+        {
+          "name": "--btn-secondary-bg-hover",
+          "value": "var(--accent-subtle-hover)"
+        },
+        {
+          "name": "--btn-secondary-fg",
+          "value": "var(--accent-text)"
+        },
+        {
+          "name": "--btn-secondary-border",
+          "value": "var(--accent-border)"
+        },
+        {
+          "name": "--btn-primary-shadow",
+          "value": "var(--shadow-control)"
+        },
+        {
+          "name": "--btn-outline-bg",
+          "value": "transparent"
+        },
+        {
+          "name": "--btn-outline-bg-hover",
+          "value": "var(--bg-interactive)"
+        },
+        {
+          "name": "--btn-outline-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--btn-outline-border",
+          "value": "var(--border-default)"
+        },
+        {
+          "name": "--btn-ghost-bg",
+          "value": "transparent"
+        },
+        {
+          "name": "--btn-ghost-bg-hover",
+          "value": "var(--bg-interactive)"
+        },
+        {
+          "name": "--btn-ghost-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--btn-danger-bg",
+          "value": "var(--danger-solid)"
+        },
+        {
+          "name": "--btn-danger-bg-hover",
+          "value": "var(--danger-hover)"
+        },
+        {
+          "name": "--btn-danger-fg",
+          "value": "var(--danger-on-solid)"
+        },
+        {
+          "name": "--btn-danger-border",
+          "value": "var(--danger-solid)"
+        }
+      ]
+    },
+    {
+      "id": "component-card",
+      "label": "Tier 3 / Card",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--card-bg",
+          "value": "var(--bg-surface)"
+        },
+        {
+          "name": "--card-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--card-border",
+          "value": "rgba(255, 255, 255, 0.14)"
+        },
+        {
+          "name": "--card-border-width",
+          "value": "var(--border-width)"
+        },
+        {
+          "name": "--card-shadow",
+          "value": "var(--shadow-surface)"
+        },
+        {
+          "name": "--card-backdrop",
+          "value": "var(--backdrop-surface)"
+        },
+        {
+          "name": "--card-radius",
+          "value": "var(--radius-surface)"
+        },
+        {
+          "name": "--card-padding",
+          "value": "var(--space-card)"
+        }
+      ]
+    },
+    {
+      "id": "component-input",
+      "label": "Tier 3 / Input",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--input-bg",
+          "value": "var(--bg-surface)"
+        },
+        {
+          "name": "--input-bg-hover",
+          "value": "var(--bg-subtle)"
+        },
+        {
+          "name": "--input-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--input-placeholder",
+          "value": "var(--fg-muted)"
+        },
+        {
+          "name": "--input-border",
+          "value": "var(--border-default)"
+        },
+        {
+          "name": "--input-border-hover",
+          "value": "var(--border-hover)"
+        },
+        {
+          "name": "--input-border-focus",
+          "value": "var(--border-focus)"
+        },
+        {
+          "name": "--input-radius",
+          "value": "var(--radius-control)"
+        }
+      ]
+    },
+    {
+      "id": "component-controls",
+      "label": "Tier 3 / Radix Controls",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--control-track-bg",
+          "value": "var(--bg-interactive)"
+        },
+        {
+          "name": "--control-track-border",
+          "value": "var(--border-default)"
+        },
+        {
+          "name": "--control-checked-bg",
+          "value": "var(--accent-solid)"
+        },
+        {
+          "name": "--control-checked-border",
+          "value": "var(--accent-solid)"
+        },
+        {
+          "name": "--control-indicator-fg",
+          "value": "var(--accent-on-solid)"
+        },
+        {
+          "name": "--control-thumb-bg",
+          "value": "var(--bg-surface)"
+        },
+        {
+          "name": "--control-thumb-border",
+          "value": "var(--border-default)"
+        }
+      ]
+    },
+    {
+      "id": "component-nav",
+      "label": "Tier 3 / Navigation",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--nav-height",
+          "value": "3.75rem"
+        },
+        {
+          "name": "--nav-bg",
+          "value": "var(--bg-surface)"
+        },
+        {
+          "name": "--nav-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--nav-border",
+          "value": "var(--border-subtle)"
+        },
+        {
+          "name": "--nav-item-hover-bg",
+          "value": "var(--bg-interactive)"
+        },
+        {
+          "name": "--nav-item-active-bg",
+          "value": "var(--accent-subtle)"
+        },
+        {
+          "name": "--nav-item-active-fg",
+          "value": "var(--accent-text)"
+        }
+      ]
+    },
+    {
+      "id": "component-tabs",
+      "label": "Tier 3 / Tabs & Accordion",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--tabs-list-bg",
+          "value": "var(--bg-sunken)"
+        },
+        {
+          "name": "--tabs-list-border",
+          "value": "var(--border-subtle)"
+        },
+        {
+          "name": "--tabs-trigger-fg",
+          "value": "var(--fg-muted)"
+        },
+        {
+          "name": "--tabs-trigger-active-bg",
+          "value": "var(--bg-surface)"
+        },
+        {
+          "name": "--tabs-trigger-active-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--tabs-indicator",
+          "value": "var(--accent-solid)"
+        }
+      ]
+    },
+    {
+      "id": "component-dialog",
+      "label": "Tier 3 / Dialog & Sheet",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--dialog-bg",
+          "value": "var(--bg-surface)"
+        },
+        {
+          "name": "--dialog-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--dialog-border",
+          "value": "var(--border-default)"
+        },
+        {
+          "name": "--dialog-shadow",
+          "value": "var(--shadow-modal)"
+        },
+        {
+          "name": "--dialog-scrim",
+          "value": "var(--bg-scrim)"
+        },
+        {
+          "name": "--dialog-backdrop",
+          "value": "var(--backdrop-overlay)"
+        },
+        {
+          "name": "--dialog-radius",
+          "value": "var(--radius-overlay)"
+        },
+        {
+          "name": "--dialog-padding",
+          "value": "var(--space-dialog)"
+        }
+      ]
+    },
+    {
+      "id": "component-popover",
+      "label": "Tier 3 / Popover & Menu",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--popover-bg",
+          "value": "var(--bg-surface)"
+        },
+        {
+          "name": "--popover-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--popover-border",
+          "value": "var(--border-default)"
+        },
+        {
+          "name": "--popover-shadow",
+          "value": "var(--shadow-popover)"
+        },
+        {
+          "name": "--popover-backdrop",
+          "value": "var(--backdrop-surface)"
+        },
+        {
+          "name": "--popover-radius",
+          "value": "var(--radius-overlay)"
+        },
+        {
+          "name": "--popover-item-highlighted-bg",
+          "value": "var(--accent-subtle)"
+        },
+        {
+          "name": "--popover-item-highlighted-fg",
+          "value": "var(--accent-text)"
+        }
+      ]
+    },
+    {
+      "id": "component-tooltip",
+      "label": "Tier 3 / Tooltip",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--tooltip-bg",
+          "value": "var(--bg-inverse)"
+        },
+        {
+          "name": "--tooltip-fg",
+          "value": "var(--fg-inverse)"
+        },
+        {
+          "name": "--tooltip-radius",
+          "value": "var(--radius-control)"
+        }
+      ]
+    },
+    {
+      "id": "component-badge-table",
+      "label": "Tier 3 / Badge & Table",
+      "kind": "component",
+      "tokens": [
+        {
+          "name": "--badge-bg",
+          "value": "var(--bg-interactive)"
+        },
+        {
+          "name": "--badge-fg",
+          "value": "var(--fg-default)"
+        },
+        {
+          "name": "--badge-border",
+          "value": "var(--border-subtle)"
+        },
+        {
+          "name": "--badge-accent-bg",
+          "value": "var(--accent-subtle)"
+        },
+        {
+          "name": "--badge-accent-fg",
+          "value": "var(--accent-text)"
+        },
+        {
+          "name": "--badge-radius",
+          "value": "var(--radius-badge)"
+        },
+        {
+          "name": "--badge-font",
+          "value": "var(--label-font)"
+        },
+        {
+          "name": "--table-header-bg",
+          "value": "var(--bg-subtle)"
+        },
+        {
+          "name": "--table-header-fg",
+          "value": "var(--fg-muted)"
+        },
+        {
+          "name": "--table-row-hover",
+          "value": "var(--bg-interactive)"
+        },
+        {
+          "name": "--table-border",
+          "value": "var(--border-subtle)"
+        }
+      ]
+    },
+    {
+      "id": "semantic-surface",
+      "label": "Tier 2 / Surfaces",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--bg-canvas",
+          "value": "var(--raw-neutral-1)"
+        },
+        {
+          "name": "--bg-subtle",
+          "value": "var(--raw-neutral-2)"
+        },
+        {
+          "name": "--bg-surface",
+          "value": "rgba(22, 26, 36, 0.72)"
+        },
+        {
+          "name": "--bg-sunken",
+          "value": "var(--raw-neutral-3)"
+        },
+        {
+          "name": "--bg-inverse",
+          "value": "var(--raw-neutral-12)"
+        },
+        {
+          "name": "--bg-inverse-hover",
+          "value": "var(--raw-neutral-11)"
+        },
+        {
+          "name": "--bg-inverse-subtle",
+          "value": "rgba(20, 22, 28, 0.14)"
+        },
+        {
+          "name": "--bg-scrim",
+          "value": "rgba(0, 0, 0, 0.64)"
+        },
+        {
+          "name": "--bg-interactive",
+          "value": "var(--raw-neutral-3)"
+        },
+        {
+          "name": "--bg-interactive-hover",
+          "value": "var(--raw-neutral-4)"
+        },
+        {
+          "name": "--bg-interactive-active",
+          "value": "var(--raw-neutral-5)"
+        },
+        {
+          "name": "--bg-disabled",
+          "value": "var(--raw-neutral-3)"
+        }
+      ]
+    },
+    {
+      "id": "semantic-foreground",
+      "label": "Tier 2 / Foreground",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--fg-default",
+          "value": "var(--raw-neutral-12)"
+        },
+        {
+          "name": "--fg-muted",
+          "value": "var(--raw-neutral-11)"
+        },
+        {
+          "name": "--fg-subtle",
+          "value": "var(--raw-neutral-10)"
+        },
+        {
+          "name": "--fg-disabled",
+          "value": "var(--raw-neutral-11)"
+        },
+        {
+          "name": "--fg-inverse",
+          "value": "var(--raw-neutral-1)"
+        },
+        {
+          "name": "--fg-link",
+          "value": "var(--raw-accent-11)"
+        },
+        {
+          "name": "--fg-link-hover",
+          "value": "var(--raw-accent-12)"
+        }
+      ]
+    },
+    {
+      "id": "semantic-accent",
+      "label": "Tier 2 / Accent",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--accent-solid",
+          "value": "var(--raw-accent-9)"
+        },
+        {
+          "name": "--accent-solid-hover",
+          "value": "var(--raw-accent-10)"
+        },
+        {
+          "name": "--accent-subtle",
+          "value": "var(--raw-accent-2)"
+        },
+        {
+          "name": "--accent-subtle-hover",
+          "value": "var(--raw-accent-3)"
+        },
+        {
+          "name": "--accent-border",
+          "value": "var(--raw-accent-6)"
+        },
+        {
+          "name": "--accent-text",
+          "value": "var(--raw-accent-11)"
+        },
+        {
+          "name": "--accent-on-solid",
+          "value": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "semantic-status",
+      "label": "Tier 2 / Status",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--danger-surface",
+          "value": "var(--raw-danger-surface)"
+        },
+        {
+          "name": "--danger-border",
+          "value": "var(--raw-danger-border)"
+        },
+        {
+          "name": "--danger-solid",
+          "value": "var(--raw-danger-solid)"
+        },
+        {
+          "name": "--danger-hover",
+          "value": "var(--raw-danger-hover)"
+        },
+        {
+          "name": "--danger-text",
+          "value": "var(--raw-danger-text)"
+        },
+        {
+          "name": "--danger-on-solid",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "--success-surface",
+          "value": "var(--raw-success-surface)"
+        },
+        {
+          "name": "--success-border",
+          "value": "var(--raw-success-border)"
+        },
+        {
+          "name": "--success-solid",
+          "value": "var(--raw-success-solid)"
+        },
+        {
+          "name": "--success-text",
+          "value": "var(--raw-success-text)"
+        },
+        {
+          "name": "--success-on-solid",
+          "value": "#111214"
+        },
+        {
+          "name": "--warning-surface",
+          "value": "var(--raw-warning-surface)"
+        },
+        {
+          "name": "--warning-border",
+          "value": "var(--raw-warning-border)"
+        },
+        {
+          "name": "--warning-solid",
+          "value": "var(--raw-warning-solid)"
+        },
+        {
+          "name": "--warning-text",
+          "value": "var(--raw-warning-text)"
+        },
+        {
+          "name": "--warning-on-solid",
+          "value": "#111214"
+        },
+        {
+          "name": "--info-surface",
+          "value": "var(--raw-info-surface)"
+        },
+        {
+          "name": "--info-border",
+          "value": "var(--raw-info-border)"
+        },
+        {
+          "name": "--info-solid",
+          "value": "var(--raw-info-solid)"
+        },
+        {
+          "name": "--info-text",
+          "value": "var(--raw-info-text)"
+        },
+        {
+          "name": "--info-on-solid",
+          "value": "#111214"
+        }
+      ]
+    },
+    {
+      "id": "semantic-border",
+      "label": "Tier 2 / Borders",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--border-subtle",
+          "value": "var(--raw-neutral-6)"
+        },
+        {
+          "name": "--border-default",
+          "value": "var(--raw-neutral-7)"
+        },
+        {
+          "name": "--border-hover",
+          "value": "var(--raw-neutral-8)"
+        },
+        {
+          "name": "--border-strong",
+          "value": "var(--raw-neutral-9)"
+        },
+        {
+          "name": "--border-focus",
+          "value": "var(--raw-accent-8)"
+        },
+        {
+          "name": "--border-width",
+          "value": "1px"
+        },
+        {
+          "name": "--border-width-strong",
+          "value": "1.5px"
+        }
+      ]
+    },
+    {
+      "id": "semantic-elevation",
+      "label": "Tier 2 / Elevation & Material",
+      "kind": "shadow",
+      "tokens": [
+        {
+          "name": "--shadow-control",
+          "value": "0 1px 2px rgba(0, 0, 0, 0.12)"
+        },
+        {
+          "name": "--shadow-surface",
+          "value": "0 8px 28px rgba(0, 0, 0, 0.36)"
+        },
+        {
+          "name": "--shadow-popover",
+          "value": "0 12px 36px rgba(0, 0, 0, 0.48)"
+        },
+        {
+          "name": "--shadow-modal",
+          "value": "0 24px 60px rgba(0, 0, 0, 0.64)"
+        },
+        {
+          "name": "--backdrop-surface",
+          "value": "blur(14px) saturate(140%)"
+        },
+        {
+          "name": "--backdrop-overlay",
+          "value": "blur(10px)"
+        },
+        {
+          "name": "--focus-ring",
+          "value": "0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus)"
+        }
+      ]
+    },
+    {
+      "id": "semantic-typography",
+      "label": "Tier 2 / Typography",
+      "kind": "type",
+      "tokens": [
+        {
+          "name": "--font-heading",
+          "value": "var(--raw-font-sans)"
+        },
+        {
+          "name": "--font-body",
+          "value": "var(--raw-font-sans)"
+        },
+        {
+          "name": "--font-mono",
+          "value": "var(--raw-font-mono)"
+        },
+        {
+          "name": "--heading-weight",
+          "value": "600"
+        },
+        {
+          "name": "--heading-tracking",
+          "value": "-0.02em"
+        },
+        {
+          "name": "--label-font",
+          "value": "var(--font-body)"
+        },
+        {
+          "name": "--label-transform",
+          "value": "none"
+        },
+        {
+          "name": "--label-tracking",
+          "value": "0em"
+        },
+        {
+          "name": "--text-xs",
+          "value": "0.75rem"
+        },
+        {
+          "name": "--text-sm",
+          "value": "0.875rem"
+        },
+        {
+          "name": "--text-base",
+          "value": "1rem"
+        },
+        {
+          "name": "--text-lg",
+          "value": "1.125rem"
+        },
+        {
+          "name": "--text-xl",
+          "value": "1.25rem"
+        },
+        {
+          "name": "--text-2xl",
+          "value": "1.5rem"
+        },
+        {
+          "name": "--text-3xl",
+          "value": "1.875rem"
+        },
+        {
+          "name": "--leading-tight",
+          "value": "1.2"
+        },
+        {
+          "name": "--leading-normal",
+          "value": "1.5"
+        },
+        {
+          "name": "--leading-relaxed",
+          "value": "1.7"
+        }
+      ]
+    },
+    {
+      "id": "semantic-geometry",
+      "label": "Tier 2 / Geometry & Density",
+      "kind": "length",
+      "tokens": [
+        {
+          "name": "--radius-control",
+          "value": "var(--raw-radius-md)"
+        },
+        {
+          "name": "--radius-surface",
+          "value": "var(--raw-radius-lg)"
+        },
+        {
+          "name": "--radius-overlay",
+          "value": "var(--raw-radius-lg)"
+        },
+        {
+          "name": "--radius-badge",
+          "value": "var(--raw-radius-sm)"
+        },
+        {
+          "name": "--control-h-sm",
+          "value": "2rem"
+        },
+        {
+          "name": "--control-h-md",
+          "value": "2.375rem"
+        },
+        {
+          "name": "--control-h-lg",
+          "value": "2.75rem"
+        },
+        {
+          "name": "--control-px-sm",
+          "value": "var(--raw-space-3)"
+        },
+        {
+          "name": "--control-px-md",
+          "value": "var(--raw-space-4)"
+        },
+        {
+          "name": "--control-px-lg",
+          "value": "var(--raw-space-5)"
+        },
+        {
+          "name": "--space-gap",
+          "value": "var(--raw-space-3)"
+        },
+        {
+          "name": "--space-card",
+          "value": "var(--raw-space-5)"
+        },
+        {
+          "name": "--space-dialog",
+          "value": "var(--raw-space-6)"
+        },
+        {
+          "name": "--space-section",
+          "value": "var(--raw-space-10)"
+        }
+      ]
+    },
+    {
+      "id": "semantic-motion",
+      "label": "Tier 2 / Motion",
+      "kind": "motion",
+      "tokens": [
+        {
+          "name": "--duration-fast",
+          "value": "140ms"
+        },
+        {
+          "name": "--duration-normal",
+          "value": "220ms"
+        },
+        {
+          "name": "--duration-overlay",
+          "value": "260ms"
+        },
+        {
+          "name": "--ease-default",
+          "value": "cubic-bezier(0.16, 1, 0.3, 1)"
+        },
+        {
+          "name": "--ease-overlay",
+          "value": "cubic-bezier(0.16, 1, 0.3, 1)"
+        },
+        {
+          "name": "--motion-press-transform",
+          "value": "scale(0.98)"
+        },
+        {
+          "name": "--motion-hover-transform",
+          "value": "translateY(-1px)"
+        }
+      ]
+    },
+    {
+      "id": "semantic-charts",
+      "label": "Tier 2 / Charts",
+      "kind": "color",
+      "tokens": [
+        {
+          "name": "--chart-1",
+          "value": "var(--accent-solid)"
+        },
+        {
+          "name": "--chart-2",
+          "value": "var(--info-solid)"
+        },
+        {
+          "name": "--chart-3",
+          "value": "var(--success-solid)"
+        },
+        {
+          "name": "--chart-4",
+          "value": "var(--warning-solid)"
+        },
+        {
+          "name": "--chart-5",
+          "value": "var(--danger-solid)"
+        },
+        {
+          "name": "--chart-6",
+          "value": "#a975e0"
+        },
+        {
+          "name": "--chart-grid",
+          "value": "var(--border-subtle)"
+        },
+        {
+          "name": "--chart-axis",
+          "value": "var(--fg-muted)"
+        }
+      ]
+    },
+    {
+      "id": "semantic-z",
+      "label": "Tier 2 / Z-Index",
+      "kind": "number",
+      "tokens": [
+        {
+          "name": "--z-sticky",
+          "value": "1100"
+        },
+        {
+          "name": "--z-overlay",
+          "value": "1200"
+        },
+        {
+          "name": "--z-modal",
+          "value": "1300"
+        },
+        {
+          "name": "--z-popover",
+          "value": "1400"
+        },
+        {
+          "name": "--z-toast",
+          "value": "1500"
+        },
+        {
+          "name": "--z-tooltip",
+          "value": "1600"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "groups": [
+      {
+        "id": "raw-neutral",
+        "label": "Tier 1 / Neutral 1–12",
+        "tier": 1,
+        "expected": 12,
+        "present": [
+          "--raw-neutral-1",
+          "--raw-neutral-2",
+          "--raw-neutral-3",
+          "--raw-neutral-4",
+          "--raw-neutral-5",
+          "--raw-neutral-6",
+          "--raw-neutral-7",
+          "--raw-neutral-8",
+          "--raw-neutral-9",
+          "--raw-neutral-10",
+          "--raw-neutral-11",
+          "--raw-neutral-12"
+        ],
+        "missing": []
+      },
+      {
+        "id": "raw-accent",
+        "label": "Tier 1 / Accent 1–12",
+        "tier": 1,
+        "expected": 12,
+        "present": [
+          "--raw-accent-1",
+          "--raw-accent-2",
+          "--raw-accent-3",
+          "--raw-accent-4",
+          "--raw-accent-5",
+          "--raw-accent-6",
+          "--raw-accent-7",
+          "--raw-accent-8",
+          "--raw-accent-9",
+          "--raw-accent-10",
+          "--raw-accent-11",
+          "--raw-accent-12"
+        ],
+        "missing": []
+      },
+      {
+        "id": "raw-status",
+        "label": "Tier 1 / Status Primitives",
+        "tier": 1,
+        "expected": 17,
+        "present": [
+          "--raw-danger-surface",
+          "--raw-danger-border",
+          "--raw-danger-solid",
+          "--raw-danger-hover",
+          "--raw-danger-text",
+          "--raw-success-surface",
+          "--raw-success-border",
+          "--raw-success-solid",
+          "--raw-success-text",
+          "--raw-warning-surface",
+          "--raw-warning-border",
+          "--raw-warning-solid",
+          "--raw-warning-text",
+          "--raw-info-surface",
+          "--raw-info-border",
+          "--raw-info-solid",
+          "--raw-info-text"
+        ],
+        "missing": []
+      },
+      {
+        "id": "raw-font",
+        "label": "Tier 1 / Font Stacks",
+        "tier": 1,
+        "expected": 3,
+        "present": [
+          "--raw-font-serif",
+          "--raw-font-sans",
+          "--raw-font-mono"
+        ],
+        "missing": []
+      },
+      {
+        "id": "raw-radius",
+        "label": "Tier 1 / Radius Scale",
+        "tier": 1,
+        "expected": 6,
+        "present": [
+          "--raw-radius-none",
+          "--raw-radius-xs",
+          "--raw-radius-sm",
+          "--raw-radius-md",
+          "--raw-radius-lg",
+          "--raw-radius-full"
+        ],
+        "missing": []
+      },
+      {
+        "id": "raw-space",
+        "label": "Tier 1 / Space Scale",
+        "tier": 1,
+        "expected": 10,
+        "present": [
+          "--raw-space-1",
+          "--raw-space-2",
+          "--raw-space-3",
+          "--raw-space-4",
+          "--raw-space-5",
+          "--raw-space-6",
+          "--raw-space-8",
+          "--raw-space-10",
+          "--raw-space-12",
+          "--raw-space-16"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-surface",
+        "label": "Tier 2 / Surfaces",
+        "tier": 2,
+        "expected": 12,
+        "present": [
+          "--bg-canvas",
+          "--bg-subtle",
+          "--bg-surface",
+          "--bg-sunken",
+          "--bg-inverse",
+          "--bg-inverse-hover",
+          "--bg-inverse-subtle",
+          "--bg-scrim",
+          "--bg-interactive",
+          "--bg-interactive-hover",
+          "--bg-interactive-active",
+          "--bg-disabled"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-foreground",
+        "label": "Tier 2 / Foreground",
+        "tier": 2,
+        "expected": 7,
+        "present": [
+          "--fg-default",
+          "--fg-muted",
+          "--fg-subtle",
+          "--fg-disabled",
+          "--fg-inverse",
+          "--fg-link",
+          "--fg-link-hover"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-accent",
+        "label": "Tier 2 / Accent",
+        "tier": 2,
+        "expected": 7,
+        "present": [
+          "--accent-solid",
+          "--accent-solid-hover",
+          "--accent-subtle",
+          "--accent-subtle-hover",
+          "--accent-border",
+          "--accent-text",
+          "--accent-on-solid"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-status",
+        "label": "Tier 2 / Status",
+        "tier": 2,
+        "expected": 21,
+        "present": [
+          "--danger-surface",
+          "--danger-border",
+          "--danger-solid",
+          "--danger-hover",
+          "--danger-text",
+          "--danger-on-solid",
+          "--success-surface",
+          "--success-border",
+          "--success-solid",
+          "--success-text",
+          "--success-on-solid",
+          "--warning-surface",
+          "--warning-border",
+          "--warning-solid",
+          "--warning-text",
+          "--warning-on-solid",
+          "--info-surface",
+          "--info-border",
+          "--info-solid",
+          "--info-text",
+          "--info-on-solid"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-border",
+        "label": "Tier 2 / Borders",
+        "tier": 2,
+        "expected": 7,
+        "present": [
+          "--border-subtle",
+          "--border-default",
+          "--border-hover",
+          "--border-strong",
+          "--border-focus",
+          "--border-width",
+          "--border-width-strong"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-elevation",
+        "label": "Tier 2 / Elevation & Material",
+        "tier": 2,
+        "expected": 7,
+        "present": [
+          "--shadow-control",
+          "--shadow-surface",
+          "--shadow-popover",
+          "--shadow-modal",
+          "--backdrop-surface",
+          "--backdrop-overlay",
+          "--focus-ring"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-typography",
+        "label": "Tier 2 / Typography",
+        "tier": 2,
+        "expected": 18,
+        "present": [
+          "--font-heading",
+          "--font-body",
+          "--font-mono",
+          "--heading-weight",
+          "--heading-tracking",
+          "--label-font",
+          "--label-transform",
+          "--label-tracking",
+          "--text-xs",
+          "--text-sm",
+          "--text-base",
+          "--text-lg",
+          "--text-xl",
+          "--text-2xl",
+          "--text-3xl",
+          "--leading-tight",
+          "--leading-normal",
+          "--leading-relaxed"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-geometry",
+        "label": "Tier 2 / Geometry & Density",
+        "tier": 2,
+        "expected": 14,
+        "present": [
+          "--radius-control",
+          "--radius-surface",
+          "--radius-overlay",
+          "--radius-badge",
+          "--control-h-sm",
+          "--control-h-md",
+          "--control-h-lg",
+          "--control-px-sm",
+          "--control-px-md",
+          "--control-px-lg",
+          "--space-gap",
+          "--space-card",
+          "--space-dialog",
+          "--space-section"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-motion",
+        "label": "Tier 2 / Motion",
+        "tier": 2,
+        "expected": 7,
+        "present": [
+          "--duration-fast",
+          "--duration-normal",
+          "--duration-overlay",
+          "--ease-default",
+          "--ease-overlay",
+          "--motion-press-transform",
+          "--motion-hover-transform"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-charts",
+        "label": "Tier 2 / Charts",
+        "tier": 2,
+        "expected": 8,
+        "present": [
+          "--chart-1",
+          "--chart-2",
+          "--chart-3",
+          "--chart-4",
+          "--chart-5",
+          "--chart-6",
+          "--chart-grid",
+          "--chart-axis"
+        ],
+        "missing": []
+      },
+      {
+        "id": "semantic-z",
+        "label": "Tier 2 / Z-Index",
+        "tier": 2,
+        "expected": 6,
+        "present": [
+          "--z-sticky",
+          "--z-overlay",
+          "--z-modal",
+          "--z-popover",
+          "--z-toast",
+          "--z-tooltip"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-button",
+        "label": "Tier 3 / Button",
+        "tier": 3,
+        "expected": 23,
+        "present": [
+          "--btn-radius",
+          "--btn-font",
+          "--btn-weight",
+          "--btn-primary-bg",
+          "--btn-primary-bg-hover",
+          "--btn-primary-fg",
+          "--btn-primary-border",
+          "--btn-primary-shadow",
+          "--btn-secondary-bg",
+          "--btn-secondary-bg-hover",
+          "--btn-secondary-fg",
+          "--btn-secondary-border",
+          "--btn-outline-bg",
+          "--btn-outline-bg-hover",
+          "--btn-outline-fg",
+          "--btn-outline-border",
+          "--btn-ghost-bg",
+          "--btn-ghost-bg-hover",
+          "--btn-ghost-fg",
+          "--btn-danger-bg",
+          "--btn-danger-bg-hover",
+          "--btn-danger-fg",
+          "--btn-danger-border"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-card",
+        "label": "Tier 3 / Card",
+        "tier": 3,
+        "expected": 8,
+        "present": [
+          "--card-bg",
+          "--card-fg",
+          "--card-border",
+          "--card-border-width",
+          "--card-shadow",
+          "--card-backdrop",
+          "--card-radius",
+          "--card-padding"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-input",
+        "label": "Tier 3 / Input",
+        "tier": 3,
+        "expected": 8,
+        "present": [
+          "--input-bg",
+          "--input-bg-hover",
+          "--input-fg",
+          "--input-placeholder",
+          "--input-border",
+          "--input-border-hover",
+          "--input-border-focus",
+          "--input-radius"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-controls",
+        "label": "Tier 3 / Radix Controls",
+        "tier": 3,
+        "expected": 7,
+        "present": [
+          "--control-track-bg",
+          "--control-track-border",
+          "--control-checked-bg",
+          "--control-checked-border",
+          "--control-indicator-fg",
+          "--control-thumb-bg",
+          "--control-thumb-border"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-nav",
+        "label": "Tier 3 / Navigation",
+        "tier": 3,
+        "expected": 7,
+        "present": [
+          "--nav-height",
+          "--nav-bg",
+          "--nav-fg",
+          "--nav-border",
+          "--nav-item-hover-bg",
+          "--nav-item-active-bg",
+          "--nav-item-active-fg"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-tabs",
+        "label": "Tier 3 / Tabs & Accordion",
+        "tier": 3,
+        "expected": 6,
+        "present": [
+          "--tabs-list-bg",
+          "--tabs-list-border",
+          "--tabs-trigger-fg",
+          "--tabs-trigger-active-bg",
+          "--tabs-trigger-active-fg",
+          "--tabs-indicator"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-dialog",
+        "label": "Tier 3 / Dialog & Sheet",
+        "tier": 3,
+        "expected": 8,
+        "present": [
+          "--dialog-bg",
+          "--dialog-fg",
+          "--dialog-border",
+          "--dialog-shadow",
+          "--dialog-scrim",
+          "--dialog-backdrop",
+          "--dialog-radius",
+          "--dialog-padding"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-popover",
+        "label": "Tier 3 / Popover & Menu",
+        "tier": 3,
+        "expected": 8,
+        "present": [
+          "--popover-bg",
+          "--popover-fg",
+          "--popover-border",
+          "--popover-shadow",
+          "--popover-backdrop",
+          "--popover-radius",
+          "--popover-item-highlighted-bg",
+          "--popover-item-highlighted-fg"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-tooltip",
+        "label": "Tier 3 / Tooltip",
+        "tier": 3,
+        "expected": 3,
+        "present": [
+          "--tooltip-bg",
+          "--tooltip-fg",
+          "--tooltip-radius"
+        ],
+        "missing": []
+      },
+      {
+        "id": "component-badge-table",
+        "label": "Tier 3 / Badge & Table",
+        "tier": 3,
+        "expected": 11,
+        "present": [
+          "--badge-bg",
+          "--badge-fg",
+          "--badge-border",
+          "--badge-accent-bg",
+          "--badge-accent-fg",
+          "--badge-radius",
+          "--badge-font",
+          "--table-header-bg",
+          "--table-header-fg",
+          "--table-row-hover",
+          "--table-border"
+        ],
+        "missing": []
+      }
+    ],
+    "extra": [],
+    "expected": 263,
+    "present": 263,
+    "missing": 0,
+    "extraCount": 0,
+    "pct": 100
+  },
+  "warnings": [],
+  "dna": {
+    "format": "dsv-dna-v2",
+    "slug": "obsidian-glass",
+    "name": "Obsidian Glass",
+    "mode": "dark",
+    "traits": {
+      "surface": "glass",
+      "ctaStrategy": "accent",
+      "navStyle": "surface",
+      "corners": "rounded",
+      "density": "comfortable",
+      "motion": "fluid",
+      "labelStyle": "plain"
+    },
+    "seeds": {
+      "neutral": {
+        "hue": 245,
+        "chroma": 0.018
+      },
+      "accent": "#2563EB",
+      "danger": "#E11D48",
+      "info": "#0EA5E9",
+      "success": "#10B981",
+      "warning": "#F59E0B"
+    },
+    "typography": {
+      "heading": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+      "body": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+      "mono": "'JetBrains Mono', ui-monospace, monospace"
+    }
+  }
+}

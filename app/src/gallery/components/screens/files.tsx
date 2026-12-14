@@ -12,10 +12,10 @@ const FILES: [string, string, string, number][] = [
 export default function FilesBody() {
   return (
     <div style={{ maxWidth: 640, margin: "0 auto" }}>
-      <div className="dsv-inline" style={{ justifyContent: "space-between", marginBottom: "var(--space-4)" }}>
+      <div className="dsv-inline" style={{ justifyContent: "space-between", marginBottom: "1rem" }}>
         <div>
-          <strong style={{ fontSize: "var(--font-size-sm)" }}>Storage</strong>
-          <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+          <strong style={{ fontSize: "var(--text-sm)" }}>Storage</strong>
+          <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
             6.1 of 10 GB used
           </div>
         </div>
@@ -27,13 +27,13 @@ export default function FilesBody() {
         className="dsv-progress"
         value={61}
         aria-label="Storage usage"
-        style={{ width: "100%", marginBottom: "var(--space-5)" }}
+        style={{ width: "100%", marginBottom: "1.25rem" }}
       >
         <Progress.Indicator className="dsv-progress-indicator" style={{ width: "61%" }} />
       </Progress.Root>
       <div
         className="dsv-muted"
-        style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-medium)", marginBottom: "var(--space-2)" }}
+        style={{ fontSize: "var(--text-xs)", fontWeight: "500", marginBottom: "0.5rem" }}
       >
         Recent uploads
       </div>
@@ -44,8 +44,8 @@ export default function FilesBody() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div
                 style={{
-                  fontSize: "var(--font-size-sm)",
-                  fontWeight: "var(--font-weight-medium)",
+                  fontSize: "var(--text-sm)",
+                  fontWeight: "500",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
@@ -53,18 +53,18 @@ export default function FilesBody() {
               >
                 {name}
               </div>
-              <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+              <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                 {size} · {who}
               </div>
             </div>
             {pct === 100 ? (
               <span className="dsv-badge dsv-badge--success">Synced</span>
             ) : (
-              <span className="dsv-inline" style={{ gap: "var(--space-2)", flex: "none" }}>
+              <span className="dsv-inline" style={{ gap: "0.5rem", flex: "none" }}>
                 <span className="dsv-spinner dsv-spinner--sm" />
                 <span
                   className="dsv-muted"
-                  style={{ fontSize: "var(--font-size-xs)", fontVariantNumeric: "tabular-nums" }}
+                  style={{ fontSize: "var(--text-xs)", fontVariantNumeric: "tabular-nums" }}
                 >
                   {pct}%
                 </span>

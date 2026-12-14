@@ -5,7 +5,7 @@
 .tok-rows {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 0.25rem;
 }
 
 /* One row, one grid: name, value and demo are fixed tracks, so the value
@@ -16,26 +16,26 @@
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr);
   align-items: center;
-  column-gap: var(--space-4);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
+  column-gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-surface);
   cursor: pointer;
 }
 
 .tok-row:hover {
-  background: var(--color-hover-overlay);
+  background: var(--bg-interactive);
 }
 
 .tok-row[aria-selected="true"] {
-  background: var(--color-accent-subtle);
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  background: var(--accent-subtle);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-row-name {
   min-width: 0;
   font-family: var(--font-mono);
-  font-weight: var(--font-weight-medium);
+  font-weight: 500;
   font-size: var(--app-font-size-sm);
   white-space: nowrap;
   overflow: hidden;
@@ -46,16 +46,16 @@
 .tok-row-value {
   min-width: 0;
   font-size: var(--app-font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--fg-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .tok-ref {
-  color: var(--color-accent-text);
+  color: var(--accent-text);
   font-size: var(--app-font-size-xs);
-  font-weight: var(--font-weight-semibold);
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -63,39 +63,39 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 0.75rem;
 }
 
 .tok-swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--space-3);
+  gap: 0.75rem;
 }
 
 .tok-swatch {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  padding: 0.75rem;
   cursor: pointer;
-  background: var(--color-surface);
+  background: var(--bg-surface);
 }
 
 .tok-swatch:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--border-strong);
 }
 
 .tok-swatch[aria-selected="true"] {
-  border-color: var(--color-focus-ring);
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  border-color: var(--border-focus);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-chip {
-  height: var(--space-10);
-  border-radius: var(--radius-sm);
+  height: 2.5rem;
+  border-radius: var(--radius-control);
   background: var(--val);
-  border: 1px solid var(--color-border-subtle);
-  margin-bottom: var(--space-2);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 0.5rem;
 }
 
 .tok-swatch-name {
@@ -103,7 +103,7 @@
   font-size: var(--app-font-size-xs);
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: 0.25rem;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -112,7 +112,7 @@
 
 .tok-swatch-value {
   font-size: var(--app-font-size-xs);
-  color: var(--color-text-muted);
+  color: var(--fg-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -125,7 +125,7 @@
 .tok-scale {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 0.75rem;
 }
 
 /* The strip's own scroll container: below 600 px cells hold a token
@@ -133,9 +133,9 @@
 .tok-ramp-scroll {
   overflow-x: auto;
   max-width: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
 }
 
 .tok-ramp {
@@ -152,38 +152,38 @@
 }
 
 .tok-ramp-cell:hover .tok-ramp-meta {
-  background: var(--color-hover-overlay);
+  background: var(--bg-interactive);
 }
 
 .tok-ramp-cell[aria-selected="true"] {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-ramp-cell[aria-selected="true"] .tok-ramp-meta {
-  background: var(--color-accent-subtle);
+  background: var(--accent-subtle);
 }
 
 /* Full-bleed swatch: no margin, radius or border, so neighbouring chips meet
    into one unbroken color strip. */
 .tok-ramp-chip {
-  height: var(--space-10);
+  height: 2.5rem;
   background: var(--val);
 }
 
 .tok-ramp-meta {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-2);
+  gap: 0.25rem;
+  padding: 0.5rem;
   min-width: 0;
 }
 
 .tok-ramp-step {
   font-family: var(--font-mono);
   font-size: var(--app-font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
+  font-weight: 600;
+  color: var(--fg-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -191,7 +191,7 @@
 
 .tok-ramp-value {
   font-size: var(--app-font-size-xs);
-  color: var(--color-text-muted);
+  color: var(--fg-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -200,20 +200,20 @@
 .tok-ramp-ratio {
   font-size: var(--app-font-size-xs);
   font-variant-numeric: tabular-nums;
-  color: var(--color-text-muted);
+  color: var(--fg-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .tok-ramp-ratio[data-pass="true"] {
-  color: var(--color-accent-text);
-  font-weight: var(--font-weight-semibold);
+  color: var(--accent-text);
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {
   .tok-ramp-cell {
-    min-width: var(--space-16);
+    min-width: 4rem;
   }
 
   /* Narrow viewport (issue #311): a row is two lines — the name spans the
@@ -226,7 +226,7 @@
     grid-template-areas:
       "name name"
       "value demo";
-    row-gap: var(--space-1);
+    row-gap: 0.25rem;
     align-items: start;
   }
 
@@ -249,24 +249,24 @@
 }
 
 .tok-bar {
-  height: var(--space-3);
+  height: 0.75rem;
   max-width: 100%;
-  border-radius: var(--radius-sm);
-  background: var(--color-accent);
+  border-radius: var(--radius-control);
+  background: var(--accent-solid);
 }
 
 .tok-radiusbox {
-  width: var(--space-10);
-  height: var(--space-10);
-  background: var(--color-accent-subtle);
-  border: 1px solid var(--color-accent-border);
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-border);
 }
 
 .tok-shadowbox {
-  width: var(--space-10);
-  height: var(--space-10);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
 }
 
 /* Shadow specimens (issue #310): the old 40px dark square on a dark page hid
@@ -280,39 +280,39 @@
 .tok-shadowgroup {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 0.75rem;
 }
 
 .tok-shadowtoggle {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
 }
 
 .tok-shadowcaption {
   font-size: var(--app-font-size-xs);
-  color: var(--color-text-muted);
+  color: var(--fg-muted);
 }
 
 .tok-shadowtoggle button {
   font-size: var(--app-font-size-xs);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text-muted);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--fg-muted);
   cursor: pointer;
 }
 
 .tok-shadowtoggle button[aria-pressed="true"] {
-  background: var(--color-accent-subtle);
-  color: var(--color-accent-text);
-  border-color: var(--color-accent-border);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  border-color: var(--accent-border);
 }
 
 .tok-shadowtoggle button:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-shadowstage {
@@ -321,28 +321,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-bg);
+  padding: 2rem;
+  border-radius: var(--radius-surface);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
   overflow: visible;
 }
 
 .tok-shadowstage[data-stage="inverse"] {
-  background: var(--color-surface-inverse);
+  background: var(--bg-inverse);
 }
 
 .tok-shadowcard {
-  width: var(--space-16);
-  min-width: var(--space-16);
-  height: var(--space-12);
-  min-height: var(--space-12);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-raised);
+  width: 4rem;
+  min-width: 4rem;
+  height: 3rem;
+  min-height: 3rem;
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
 }
 
 .tok-shadowstage[data-stage="inverse"] .tok-shadowcard {
-  background: var(--color-surface-inverse);
+  background: var(--bg-inverse);
 }
 
 /* Opacity specimens (issue #310): the accent square sits over a checkerboard
@@ -352,26 +352,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-2);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
+  padding: 0.5rem;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-surface);
   background-image: repeating-conic-gradient(
-    var(--color-border-subtle) 0% 25%,
-    var(--color-surface) 0% 50%
+    var(--border-subtle) 0% 25%,
+    var(--bg-surface) 0% 50%
   );
-  background-size: var(--space-4) var(--space-4);
+  background-size: 1rem 1rem;
 }
 
 .tok-motionbox {
-  width: var(--space-10);
-  height: var(--space-4);
-  border-radius: var(--radius-full);
-  background: var(--color-accent);
+  width: 2.5rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background: var(--accent-solid);
 }
 
 .tok-typespec {
-  font-size: var(--font-size-base);
-  color: var(--color-text);
+  font-size: var(--text-base);
+  color: var(--fg-default);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -384,7 +384,7 @@
 .tok-typespec-fit {
   min-width: 0;
   max-width: 100%;
-  color: var(--color-text);
+  color: var(--fg-default);
   overflow: hidden;
   white-space: nowrap;
 }
@@ -409,7 +409,7 @@
 .tok-typeresolved {
   display: block;
   font-size: var(--app-font-size-xs);
-  color: var(--color-text-muted);
+  color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
@@ -418,18 +418,18 @@
 
 .tok-lineheight {
   white-space: normal;
-  background: var(--color-surface-raised);
-  padding: var(--space-2);
-  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  padding: 0.5rem;
+  border-radius: var(--radius-control);
 }
 
 .tok-num {
   font-family: var(--font-mono);
   font-size: var(--app-font-size-sm);
   font-variant-numeric: tabular-nums;
-  background: var(--color-surface-raised);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-control);
 }
 
 /* Keyboard focus must be visible without changing the resting look: the
@@ -439,6 +439,6 @@
 .tok-swatch:focus-visible,
 .tok-ramp-cell:focus-visible,
 .tok-raw tr[data-token]:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }

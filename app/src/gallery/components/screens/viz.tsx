@@ -8,8 +8,8 @@ export default function VizBody() {
   return (
     <div className="dsv-stack">
       <div className="dsv-inline" style={{ justifyContent: "space-between" }}>
-        <h3 style={{ margin: 0, fontSize: "var(--font-size-lg)" }}>Channel mix</h3>
-        <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+        <h3 style={{ margin: 0, fontSize: "var(--text-lg)" }}>Channel mix</h3>
+        <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
           Q2 · all channels
         </span>
       </div>
@@ -18,9 +18,9 @@ export default function VizBody() {
           className="dsv-inline"
           style={{
             alignItems: "flex-end",
-            gap: "var(--space-2)",
+            gap: "0.5rem",
             height: 150,
-            borderBottom: "var(--border-width-thick) solid var(--color-chart-axis)",
+            borderBottom: "var(--border-width-strong) solid var(--chart-axis)",
           }}
           role="img"
           aria-label={`Channel mix: ${CHANNELS.map((c, i) => `${c} ${BARS[i]}%`).join(", ")}`}
@@ -33,21 +33,21 @@ export default function VizBody() {
               style={{
                 flex: 1,
                 height: `${h}%`,
-                background: `var(--color-chart-${i + 1})`,
-                borderRadius: "var(--radius-sm) var(--radius-sm) 0 0",
+                background: `var(--chart-${(i % 6) + 1})`,
+                borderRadius: "var(--radius-control) var(--radius-control) 0 0",
               }}
             />
           ))}
         </div>
-        <div className="dsv-inline" style={{ gap: "var(--space-3)", marginTop: "var(--space-3)", flexWrap: "wrap" }}>
+        <div className="dsv-inline" style={{ gap: "0.75rem", marginTop: "0.75rem", flexWrap: "wrap" }}>
           {CHANNELS.map((l, i) => (
-            <span key={l} className="dsv-inline" style={{ fontSize: "var(--font-size-xs)" }}>
+            <span key={l} className="dsv-inline" style={{ fontSize: "var(--text-xs)" }}>
               <span
                 style={{
-                  width: "var(--space-2-5)",
-                  height: "var(--space-2-5)",
-                  borderRadius: "var(--radius-sm)",
-                  background: `var(--color-chart-${i + 1})`,
+                  width: "0.625rem",
+                  height: "0.625rem",
+                  borderRadius: "var(--radius-control)",
+                  background: `var(--chart-${(i % 6) + 1})`,
                 }}
               />
               {l}

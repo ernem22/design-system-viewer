@@ -45,7 +45,7 @@ export default function SearchBody() {
           e.preventDefault();
           setPage(1);
         }}
-        style={{ marginBottom: "var(--space-3)" }}
+        style={{ marginBottom: "0.75rem" }}
       >
         <div className="dsv-input-wrap dsv-input-wrap--prefix">
           <span className="dsv-adorn dsv-adorn--prefix">
@@ -74,7 +74,7 @@ export default function SearchBody() {
         }}
         aria-label="Filter results by type"
         className="dsv-segmented"
-        style={{ marginBottom: "var(--space-4)" }}
+        style={{ marginBottom: "1rem" }}
       >
         {FACETS.map((f) => (
           <ToggleGroup.Item key={f} value={f}>
@@ -82,7 +82,7 @@ export default function SearchBody() {
           </ToggleGroup.Item>
         ))}
       </ToggleGroup.Root>
-      <p className="dsv-muted" role="status" style={{ fontSize: "var(--font-size-sm)", margin: "0 0 var(--space-3)" }}>
+      <p className="dsv-muted" role="status" style={{ fontSize: "var(--text-sm)", margin: "0 0 0.75rem" }}>
         {filtered.length} result{filtered.length === 1 ? "" : "s"}
         {facet === "All" ? "" : ` in ${facet}`}
       </p>
@@ -90,29 +90,29 @@ export default function SearchBody() {
         role="list"
         aria-label="Search results"
         className="dsv-stack"
-        style={{ gap: "var(--space-4)", listStyle: "none", margin: 0, padding: 0 }}
+        style={{ gap: "1rem", listStyle: "none", margin: 0, padding: 0 }}
       >
         {visible.map(([t, b, href]) => (
           <li key={t}>
             <a
               className="dsv-link"
               href={href}
-              style={{ fontSize: "var(--font-size-base)", fontWeight: "var(--font-weight-medium)" }}
+              style={{ fontSize: "var(--text-base)", fontWeight: "500" }}
             >
               {t}
             </a>
-            <p className="dsv-muted" style={{ fontSize: "var(--font-size-sm)", margin: "var(--space-1) 0 0" }}>
+            <p className="dsv-muted" style={{ fontSize: "var(--text-sm)", margin: "0.25rem 0 0" }}>
               {b}
             </p>
           </li>
         ))}
       </ul>
       {visible.length === 0 && (
-        <p className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>
+        <p className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>
           No results match this query.
         </p>
       )}
-      <div className="dsv-pagination" aria-label="Result pages" style={{ marginTop: "var(--space-5)" }}>
+      <div className="dsv-pagination" aria-label="Result pages" style={{ marginTop: "1.25rem" }}>
         {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
           <button
             key={n}

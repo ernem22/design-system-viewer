@@ -10,16 +10,16 @@ export default function ChatBody() {
         <div
           className="dsv-inline"
           style={{
-            padding: "var(--space-3) var(--space-4)",
-            borderBottom: "var(--border-width-thin) solid var(--color-divider)",
+            padding: "0.75rem 1rem",
+            borderBottom: "var(--border-width) solid var(--border-subtle)",
           }}
         >
           <Avat name="Grace Hopper" decorative />
           <div>
-            <div style={{ fontSize: "var(--font-size-sm)", fontWeight: "var(--font-weight-medium)" }}>
+            <div style={{ fontSize: "var(--text-sm)", fontWeight: "500" }}>
               Grace Hopper
             </div>
-            <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+            <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
               online
             </div>
           </div>
@@ -29,9 +29,9 @@ export default function ChatBody() {
           role="log"
           aria-label="Conversation with Grace Hopper"
           aria-live="polite"
-          style={{ padding: "var(--space-4)" }}
+          style={{ padding: "1rem" }}
         >
-          <div className="dsv-muted" style={{ textAlign: "center", fontSize: "var(--font-size-xs)" }}>
+          <div className="dsv-muted" style={{ textAlign: "center", fontSize: "var(--text-xs)" }}>
             Today
           </div>
           <div className="dsv-bubble dsv-bubble--them">Is token bridge working?</div>
@@ -45,9 +45,9 @@ export default function ChatBody() {
         <div
           className="dsv-inline"
           style={{
-            padding: "var(--space-3)",
-            borderTop: "var(--border-width-thin) solid var(--color-divider)",
-            gap: "var(--space-2)",
+            padding: "0.75rem",
+            borderTop: "var(--border-width) solid var(--border-subtle)",
+            gap: "0.5rem",
           }}
         >
           <input

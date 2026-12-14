@@ -57,67 +57,67 @@ afterEach(() => {
 
 describe("SchemaFill", () => {
   it("renders one section per schema group and keeps the rows collapsed", async () => {
-    await renderFill("--color-bg: #fff;");
+    await renderFill("--bg-canvas: #fff;");
     expect(document.querySelectorAll(".app-fill-group")).toHaveLength(GROUP_COUNT);
     expect(document.querySelectorAll(".app-fill-row")).toHaveLength(0);
-    expect(document.querySelector(".app-fill-summary")?.textContent).toContain(`1/${432}`);
+    expect(document.querySelector(".app-fill-summary")?.textContent).toContain(`1/${263}`);
   });
 
   it("opens the groups a filter matches and shows only those rows", async () => {
-    await renderFill("--color-bg: #fff;");
+    await renderFill("--bg-canvas: #fff;");
     const search = document.querySelector<HTMLInputElement>(".app-fill-search")!;
-    await act(async () => setValue(search, "--color-bg"));
-    expect(row("--color-bg")).not.toBeNull();
+    await act(async () => setValue(search, "--bg-canvas"));
+    expect(row("--bg-canvas")).not.toBeNull();
     expect(document.querySelectorAll(".app-fill-group")).toHaveLength(1);
   });
 
   it("writes a typed value into the CSS text", async () => {
     await renderFill("");
-    await act(async () => setValue(document.querySelector<HTMLInputElement>(".app-fill-search")!, "--color-bg"));
-    await act(async () => setValue(row("--color-bg")!, "#111"));
-    expect(lastCss).toBe("--color-bg: #111;\n");
+    await act(async () => setValue(document.querySelector<HTMLInputElement>(".app-fill-search")!, "--bg-canvas"));
+    await act(async () => setValue(row("--bg-canvas")!, "#111"));
+    expect(lastCss).toBe("--bg-canvas: #111;\n");
   });
 
   it("hides the rows that already have a value when 'Only missing' is on", async () => {
-    await renderFill("--color-bg: #fff;");
-    await act(async () => setValue(document.querySelector<HTMLInputElement>(".app-fill-search")!, "--color-bg"));
-    expect(row("--color-bg")).not.toBeNull();
+    await renderFill("--bg-canvas: #fff;");
+    await act(async () => setValue(document.querySelector<HTMLInputElement>(".app-fill-search")!, "--bg-canvas"));
+    expect(row("--bg-canvas")).not.toBeNull();
     await act(async () => document.querySelector<HTMLInputElement>(".app-fill-check input")!.click());
-    expect(row("--color-bg")).toBeNull();
+    expect(row("--bg-canvas")).toBeNull();
   });
 
   it("clears a declaration instead of writing an empty one", async () => {
-    await renderFill("--color-bg: #fff;\n--color-text: #000;");
-    await act(async () => setValue(document.querySelector<HTMLInputElement>(".app-fill-search")!, "--color-bg"));
-    await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Clear --color-bg"]')!.click());
-    expect(lastCss).toBe("--color-text: #000;");
+    await renderFill("--bg-canvas: #fff;\n--fg-default: #000;");
+    await act(async () => setValue(document.querySelector<HTMLInputElement>(".app-fill-search")!, "--bg-canvas"));
+    await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="Clear --bg-canvas"]')!.click());
+    expect(lastCss).toBe("--fg-default: #000;");
   });
 
   it("lists the extras with a suggestion that renames them", async () => {
-    await renderFill("--color-bg: #fff;\n--color-background: #eee;");
+    await renderFill("--bg-canvas: #fff;\n--background-canvas: #eee;");
     const extras = document.querySelector(".app-fill-extras")!;
-    expect(extras.textContent).toContain("--color-background");
+    expect(extras.textContent).toContain("--background-canvas");
     const rename = [...extras.querySelectorAll<HTMLButtonElement>("button")].find((b) =>
       b.textContent?.startsWith("rename to"),
     )!;
-    expect(rename.textContent).toBe("rename to --color-bg");
+    expect(rename.textContent).toBe("rename to --bg-canvas");
     await act(async () => rename.click());
-    expect(lastCss).toBe("--color-bg: #eee;\n");
+    expect(lastCss).toBe("--bg-canvas: #eee;\n");
   });
 
   it("jumps to a single group from the group filter", async () => {
-    await renderFill("--color-bg: #fff;");
+    await renderFill("--bg-canvas: #fff;");
     const select = document.querySelector<HTMLSelectElement>(".app-fill-groups")!;
-    const surface = [...select.options].find((o) => o.text.startsWith("Surface / Elevation"))!;
+    const surface = [...select.options].find((o) => o.text.startsWith("Tier 2 / Surfaces"))!;
     await act(async () => setValue(select, surface.value));
     expect(document.querySelectorAll(".app-fill-group")).toHaveLength(1);
-    expect(row("--color-bg")).not.toBeNull();
+    expect(row("--bg-canvas")).not.toBeNull();
   });
 
   // Issue #285: one toggle, not two buttons, so "Collapse all" can never wrap
   // alone onto a second row at desktop width.
   it("expands and collapses all groups from a single toggle", async () => {
-    await renderFill("--color-bg: #fff;");
+    await renderFill("--bg-canvas: #fff;");
     const toggle = () => document.querySelector<HTMLButtonElement>(".app-fill-expand")!;
     expect(document.querySelectorAll(".app-fill-controls button")).toHaveLength(1);
     expect(toggle().textContent?.trim()).toBe("Expand all");

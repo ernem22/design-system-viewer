@@ -11,7 +11,7 @@ import { ImportSheet } from "./ImportSheet.tsx";
 const JSON_EXPORT = JSON.stringify({
   name: "Aurora",
   slug: "aurora",
-  css: "--color-bg: #0a0a0f;\n--color-text: #f0f0f3;",
+  css: "--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;",
 });
 
 let root: Root | null = null;
@@ -97,14 +97,14 @@ describe("ImportSheet composition", () => {
   it("reads a pasted JSON export into the buffer and the name", async () => {
     await renderSheet();
     await act(async () => setValue(textPane()!, JSON_EXPORT));
-    expect(textPane()!.value).toBe("--color-bg: #0a0a0f;\n--color-text: #f0f0f3;");
+    expect(textPane()!.value).toBe("--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;");
     expect(nameField()!.value).toBe("Aurora");
     expect(document.querySelector(".app-import-source")?.textContent).toContain("JSON export");
   });
 
   it("opens a dropped JSON export with its css and name", async () => {
     await renderSheet(JSON_EXPORT);
-    expect(textPane()!.value).toBe("--color-bg: #0a0a0f;\n--color-text: #f0f0f3;");
+    expect(textPane()!.value).toBe("--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;");
     expect(nameField()!.value).toBe("Aurora");
   });
 });
@@ -120,17 +120,17 @@ describe("ImportSheet write gate", () => {
 
   it("writes on the primary action with the name in the field", async () => {
     await renderSheet();
-    await act(async () => setValue(textPane()!, "--color-bg: #fff;"));
+    await act(async () => setValue(textPane()!, "--bg-canvas: #fff;"));
     await act(async () => setValue(nameField()!, "Probe"));
     await click(button("Save system"));
-    expect(added).toEqual([{ name: "Probe", css: "--color-bg: #fff;" }]);
+    expect(added).toEqual([{ name: "Probe", css: "--bg-canvas: #fff;" }]);
     expect(opened).toEqual([false]);
     expect(saved).toHaveLength(1);
   });
 
   it("asks before discarding a non-empty buffer", async () => {
     await renderSheet();
-    await act(async () => setValue(textPane()!, "--color-bg: #fff;"));
+    await act(async () => setValue(textPane()!, "--bg-canvas: #fff;"));
     await click(button("Cancel"));
     // The close was intercepted, not performed.
     expect(opened).toHaveLength(0);
@@ -147,7 +147,7 @@ describe("ImportSheet write gate", () => {
 
   it("reviews the real diff inline before saving", async () => {
     await renderSheet();
-    await act(async () => setValue(textPane()!, "--color-bg: #fff;\n--color-accent: #111;"));
+    await act(async () => setValue(textPane()!, "--bg-canvas: #fff;\n--accent-solid: #111;"));
     const review = document.querySelector(".app-import-review")!;
     expect(review.textContent).toContain("Added 2");
     expect(review.textContent).toContain("Overridden 0");

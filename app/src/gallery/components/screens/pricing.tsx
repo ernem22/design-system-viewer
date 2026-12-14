@@ -18,8 +18,8 @@ export default function PricingBody() {
   const [yearly, setYearly] = useState(true);
   return (
     <div>
-      <div style={{ textAlign: "center", marginBottom: "var(--space-6)" }}>
-        <h3 style={{ margin: "0 0 var(--space-3)", fontSize: "var(--font-size-2xl)" }}>
+      <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
+        <h3 style={{ margin: "0 0 0.75rem", fontSize: "var(--text-2xl)" }}>
           Simple pricing
         </h3>
         <label className="dsv-control-label" style={{ justifyContent: "center" }}>
@@ -39,33 +39,33 @@ export default function PricingBody() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          gap: "var(--space-4)",
+          gap: "1rem",
         }}
       >
         {PLANS.map(([name, yearlyPrice, monthlyPrice, feats], i) => (
           <div
             key={name}
             className={`dsv-card ${i === 1 ? "dsv-card--raised" : ""}`}
-            style={i === 1 ? { borderColor: "var(--color-accent-border)" } : undefined}
+            style={i === 1 ? { borderColor: "var(--accent-border)" } : undefined}
           >
             {i === 1 && (
-              <span className="dsv-badge" style={{ marginBottom: "var(--space-2)" }}>
+              <span className="dsv-badge" style={{ marginBottom: "0.5rem" }}>
                 Most popular
               </span>
             )}
-            <div style={{ fontWeight: "var(--font-weight-semibold)" }}>{name}</div>
-            <div style={{ margin: "var(--space-2) 0" }}>
-              <span style={{ fontSize: "var(--font-size-3xl)", fontWeight: "var(--font-weight-bold)" }}>
+            <div style={{ fontWeight: "600" }}>{name}</div>
+            <div style={{ margin: "0.5rem 0" }}>
+              <span style={{ fontSize: "var(--text-3xl)", fontWeight: "700" }}>
                 ₺{intPrice.format(yearly ? yearlyPrice : monthlyPrice)}
               </span>
-              <span className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>
+              <span className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>
                 /mo
               </span>
             </div>
             <Button
               variant={i === 1 ? "solid" : "outline"}
               aria-label={`Choose ${name}`}
-              style={{ width: "100%", marginBottom: "var(--space-3)" }}
+              style={{ width: "100%", marginBottom: "0.75rem" }}
             >
               Choose
             </Button>
@@ -76,8 +76,8 @@ export default function PricingBody() {
                 padding: 0,
                 display: "flex",
                 flexDirection: "column",
-                gap: "var(--space-2)",
-                fontSize: "var(--font-size-sm)",
+                gap: "0.5rem",
+                fontSize: "var(--text-sm)",
               }}
             >
               {feats.map((f) => (

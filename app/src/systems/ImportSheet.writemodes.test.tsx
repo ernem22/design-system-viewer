@@ -16,7 +16,7 @@ function sys(slug: string, name: string, css: string): DesignSystem {
   };
 }
 
-const SYSTEMS: DesignSystem[] = [sys("aurora", "Aurora", "--color-bg: #ffffff;\n--color-text: #000000;")];
+const SYSTEMS: DesignSystem[] = [sys("aurora", "Aurora", "--bg-canvas: #ffffff;\n--fg-default: #000000;")];
 
 let root: Root | null = null;
 let host: HTMLDivElement | null = null;
@@ -93,7 +93,7 @@ afterEach(() => {
 describe("ImportSheet write modes", () => {
   it("merges into a chosen system and reviews added / overridden / unchanged", async () => {
     await renderSheet();
-    await act(async () => setValue(textPane()!, "--color-bg: #111111;\n--color-accent: #ff0000;"));
+    await act(async () => setValue(textPane()!, "--bg-canvas: #111111;\n--accent-solid: #ff0000;"));
     await click(mode("Merge into"));
     const select = document.querySelector<HTMLSelectElement>('select[aria-label="System to merge into"]')!;
     await act(async () => setValue(select, "aurora"));
@@ -106,7 +106,7 @@ describe("ImportSheet write modes", () => {
     await click(button("Merge system"));
     expect(merged).toHaveLength(1);
     expect(merged[0].slug).toBe("aurora");
-    expect(merged[0].css).toContain("--color-accent: #ff0000;");
+    expect(merged[0].css).toContain("--accent-solid: #ff0000;");
     expect(closed).toBe(1);
   });
 
@@ -128,26 +128,26 @@ describe("ImportSheet write modes", () => {
     await click(mode("Clone from"));
     const select = document.querySelector<HTMLSelectElement>('select[aria-label="System to clone from"]')!;
     await act(async () => setValue(select, "aurora"));
-    expect(textPane()!.value).toContain("--color-bg: #ffffff;");
+    expect(textPane()!.value).toContain("--bg-canvas: #ffffff;");
 
     const filter = document.querySelector<HTMLInputElement>('input[aria-label="Filter tokens by name"]')!;
-    await act(async () => setValue(filter, "--color-accent"));
-    const row = document.querySelector<HTMLInputElement>('input[aria-label="--color-accent"]')!;
+    await act(async () => setValue(filter, "--accent-solid"));
+    const row = document.querySelector<HTMLInputElement>('input[aria-label="--accent-solid"]')!;
     await act(async () => setValue(row, "#ff0000"));
     await act(async () => setValue(nameField()!, "Aurora copy"));
 
     await click(button("Clone system"));
     expect(added).toHaveLength(1);
     expect(added[0].name).toBe("Aurora copy");
-    expect(added[0].css).toContain("--color-bg: #ffffff;");
-    expect(added[0].css).toContain("--color-accent: #ff0000;");
-    expect(added[0].css.match(/--color-bg:/g)).toHaveLength(1);
+    expect(added[0].css).toContain("--bg-canvas: #ffffff;");
+    expect(added[0].css).toContain("--accent-solid: #ff0000;");
+    expect(added[0].css.match(/--bg-canvas:/g)).toHaveLength(1);
     expect(added[0].source).toMatchObject({ kind: "clone" });
   });
 
   it("records the import source on a plain new-system write", async () => {
     await renderSheet();
-    await act(async () => setValue(textPane()!, "--color-bg: #123456;"));
+    await act(async () => setValue(textPane()!, "--bg-canvas: #123456;"));
     await act(async () => setValue(nameField()!, "Probe"));
     await click(button("Save system"));
 
@@ -160,7 +160,7 @@ describe("ImportSheet write modes", () => {
 describe("ImportSheet slug-collision resolution", () => {
   async function collide(): Promise<void> {
     await renderSheet();
-    await act(async () => setValue(textPane()!, "--color-bg: #111111;"));
+    await act(async () => setValue(textPane()!, "--bg-canvas: #111111;"));
     await act(async () => setValue(nameField()!, "Aurora"));
     await click(button("Save system"));
   }

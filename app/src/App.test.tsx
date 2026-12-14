@@ -14,7 +14,7 @@ import { getInspectorState, selectScope } from "./lib/tokenOverrides.ts";
 // Issue #37, App-wiring follow-up: the Tokens model and the Preview inspector
 // share one token-value source (see PreviewProps.test.tsx).
 
-const TOKEN = "--color-accent";
+const TOKEN = "--accent-solid";
 
 const darkThemed = {
   slug: "wire-dark",
@@ -48,8 +48,8 @@ async function mountApp(): Promise<HTMLDivElement> {
 
 beforeEach(() => {
   localStorage.clear();
-  localStorage.setItem("dsv.app.systems", JSON.stringify([darkThemed]));
-  localStorage.setItem("dsv.app.active", darkThemed.slug);
+  localStorage.setItem("dsv.app.systems.v2", JSON.stringify([darkThemed]));
+  localStorage.setItem("dsv.app.active.v2", darkThemed.slug);
 });
 
 afterEach(() => {

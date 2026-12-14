@@ -16,13 +16,13 @@ import type { DesignSystem } from "./systems/store.ts";
 const seeded = {
   slug: "wire-house",
   name: "Wire house",
-  css: ":root { --color-accent: #111111; }",
+  css: ":root { --accent-solid: #111111; }",
   groups: [
     {
       id: "color-accent",
       label: "Accent / Brand",
       kind: "color",
-      tokens: [{ name: "--color-accent", value: "#111111" }],
+      tokens: [{ name: "--accent-solid", value: "#111111" }],
     },
   ],
   createdAt: "2026-01-01T00:00:00.000Z",
@@ -62,8 +62,8 @@ async function waitForBanner(el: HTMLElement): Promise<HTMLElement | null> {
 
 beforeEach(() => {
   localStorage.clear();
-  localStorage.setItem("dsv.app.systems", JSON.stringify([seeded]));
-  localStorage.setItem("dsv.app.active", seeded.slug);
+  localStorage.setItem("dsv.app.systems.v2", JSON.stringify([seeded]));
+  localStorage.setItem("dsv.app.active.v2", seeded.slug);
   window.history.replaceState(null, "", "/");
 });
 
@@ -120,7 +120,7 @@ describe("shared-system link (issue #337)", () => {
     expect(el.querySelector('[data-token="--shr-two"]')).not.toBeNull();
     expect(el.querySelector('[data-token="--shr-three"]')).not.toBeNull();
     // Nothing saved: the stored list still holds only the seeded system.
-    const stored = JSON.parse(localStorage.getItem("dsv.app.systems") ?? "[]") as unknown[];
+    const stored = JSON.parse(localStorage.getItem("dsv.app.systems.v2") ?? "[]") as unknown[];
     expect(stored).toHaveLength(1);
     expect(new URLSearchParams(window.location.search).has("s")).toBe(false);
   });
@@ -134,7 +134,7 @@ describe("shared-system link (issue #337)", () => {
     expect(banner).not.toBeNull();
     await clickButton(banner!, "Add to my systems");
 
-    const stored = JSON.parse(localStorage.getItem("dsv.app.systems") ?? "[]") as { name: string }[];
+    const stored = JSON.parse(localStorage.getItem("dsv.app.systems.v2") ?? "[]") as { name: string }[];
     expect(stored.map((s) => s.name)).toContain("Shared Three");
 
     // A reload (fresh mount, no `s`) has no banner and names the system in

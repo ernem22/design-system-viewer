@@ -65,19 +65,41 @@ export const ALL_TOKENS: Array<{ name: string; group: string }> = (
 ).flatMap((g) => g.tokens.map((name) => ({ name, group: g.label })));
 
 const KIND_CACHE = new Map<string, TokenKind>();
+const LENGTH_RE =
+  /^(border-width|space-|radius-|control-h-|control-px-|raw-radius-|raw-space-)|-(width|height|radius|padding|gap|size)(-|$)/;
+const SHADOW_RE = /(^|-)shadow(-|$)|(^|-)focus-ring$/;
+const MOTION_RE = /^(duration|ease|motion)-/;
+const TYPE_RE = /^(font|text|heading-tracking|label-font|label-tracking|raw-font)-|-(font)$/;
+const NUMBER_RE = /^(z-|leading-|heading-weight$|btn-weight$)/;
+const COLOR_RE =
+  /^(bg|fg|accent|danger|success|warning|info|chart|raw-neutral|raw-accent|raw-danger|raw-success|raw-warning|raw-info)-|-(bg|fg|border|scrim|indicator|hover|solid|surface|text|muted|subtle|default|strong|focus|axis|grid)(-|$)/;
+
 /** color | type | length | shadow | motion | number | raw */
 export function kindOf(name: string): TokenKind {
   const bare = name.replace(/^--/, "");
   const cached = KIND_CACHE.get(bare);
   if (cached) return cached;
-  const hit = (CATEGORIES as Array<{ kind: TokenKind; test: (n: string) => boolean }>).find((c) => {
-    try {
-      return c.test(bare);
-    } catch {
-      return false;
-    }
-  });
-  const kind = hit?.kind ?? "raw";
+  let kind: TokenKind | null = null;
+  if (LENGTH_RE.test(bare)) kind = "length";
+  else if (SHADOW_RE.test(bare)) kind = "shadow";
+  else if (MOTION_RE.test(bare)) kind = "motion";
+  else if (NUMBER_RE.test(bare)) kind = "number";
+  else if (TYPE_RE.test(bare)) kind = "type";
+  else if (COLOR_RE.test(bare)) kind = "color";
+  else {
+    const hit = (CATEGORIES as Array<{ kind: string; test: (n: string) => boolean }>).find((c) => {
+      try {
+        return c.test(bare);
+      } catch {
+        return false;
+      }
+    });
+    const k = hit?.kind;
+    kind =
+      k === "color" || k === "type" || k === "length" || k === "shadow" || k === "motion" || k === "number"
+        ? k
+        : "raw";
+  }
   KIND_CACHE.set(bare, kind);
   return kind;
 }

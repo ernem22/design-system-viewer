@@ -73,10 +73,10 @@ function bodiesFor(css: string, selector: string): string[] {
 }
 
 describe("off-screen group containment (issue #279)", () => {
-  it("skips rendering off-screen token groups while keeping them in the DOM", () => {
+  it("keeps real layout heights on .tok-group so scrollToContrast lands accurately", () => {
     const body = bodiesFor(tokenGroupCss, ".tok-group").join("\n");
-    expect(body).toMatch(/content-visibility\s*:\s*auto/);
-    expect(body).toMatch(/contain-intrinsic-size\s*:\s*auto\s+\S+/);
+    expect(body).not.toMatch(/content-visibility\s*:\s*auto/);
+    expect(body).not.toMatch(/contain-intrinsic-size/);
   });
 
   it("renders one tbody per diff category, with the category row first", async () => {

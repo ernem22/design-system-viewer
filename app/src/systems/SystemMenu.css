@@ -3,47 +3,47 @@
    from the viewer's tokens — no literals. */
 
 .sys-menu {
-  min-width: var(--space-56);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-overlay);
-  padding: var(--space-1);
-  box-shadow: var(--shadow-md);
+  min-width: 14rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
+  padding: 0.25rem;
+  box-shadow: var(--shadow-surface);
   z-index: var(--z-modal);
 }
 
 .sys-menu-item {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  color: var(--fg-default);
   cursor: pointer;
 }
 
 .sys-menu-item code {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
 }
 
 .sys-menu-item[data-highlighted] {
-  background: var(--color-accent-subtle);
+  background: var(--accent-subtle);
 }
 
 .sys-menu-separator {
-  height: var(--space-px);
-  background: var(--color-border);
-  margin: var(--space-1) var(--space-2);
+  height: 1px;
+  background: var(--border-default);
+  margin: 0.25rem 0.5rem;
 }
 
 .sys-dialog-overlay {
   position: fixed;
   inset: 0;
-  background: var(--color-hover-overlay);
+  background: var(--bg-interactive);
   z-index: var(--z-overlay);
   /* Wheel/touch chains must stop at the modal, not scroll the page behind. */
   overscroll-behavior: contain;
@@ -56,13 +56,13 @@
   transform: translate(-50%, -50%);
   /* The width itself is a token; the viewport clamp only keeps the fixed
      dialog on-screen on narrow viewports. */
-  width: var(--space-96);
-  max-width: calc(100vw - var(--space-8));
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-overlay);
-  padding: var(--space-5);
-  box-shadow: var(--shadow-md);
+  width: 24rem;
+  max-width: calc(100vw - 2rem);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-overlay);
+  background: var(--bg-surface);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-surface);
   z-index: var(--z-modal);
   max-height: 90vh;
   overflow-y: auto;
@@ -71,60 +71,60 @@
 }
 
 .sys-dialog-title {
-  margin: 0 0 var(--space-1);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
+  margin: 0 0 0.25rem;
+  font-size: var(--text-base);
+  font-weight: 600;
 }
 
 .sys-dialog-desc {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  margin: 0 0 1rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
 }
 
 .sys-dialog-actions {
   display: flex;
   justify-content: flex-end;
-  gap: var(--space-2);
+  gap: 0.5rem;
 }
 
 .sys-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  margin-bottom: var(--space-3);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
 }
 
 .sys-input {
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-md);
-  background: var(--color-input-bg);
-  color: var(--color-input-text);
-  font-size: var(--font-size-sm);
-  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-surface);
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font-size: var(--text-sm);
+  padding: 0.5rem 0.75rem;
   width: 100%;
   box-sizing: border-box;
 }
 
 .sys-btn {
-  height: var(--space-8);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
+  color: var(--fg-default);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   touch-action: manipulation;
 }
 
 .sys-btn:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--border-strong);
 }
 
 .sys-btn:disabled {
@@ -133,15 +133,15 @@
 }
 
 .sys-btn-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: var(--accent-on-solid);
 }
 
 /* The danger treatment lives only here, inside the delete confirm — the
    menu's Delete… row itself carries no red. Same pairing as the toolbar's
    retired danger button: danger text on its designed -subtle surface. */
 .sys-btn-danger {
-  color: var(--color-danger-text);
-  background: var(--color-danger-subtle);
+  color: var(--danger-text);
+  background: var(--danger-surface);
 }

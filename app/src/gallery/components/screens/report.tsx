@@ -6,20 +6,20 @@ export default function ReportBody() {
       style={{
         maxWidth: 560,
         margin: "0 auto",
-        fontFamily: "var(--font-serif)",
-        lineHeight: "var(--line-height-relaxed)",
+        fontFamily: "var(--font-heading)",
+        lineHeight: "var(--leading-relaxed)",
       }}
     >
-      <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)", fontFamily: "var(--font-sans)" }}>
+      <div className="dsv-muted" style={{ fontSize: "var(--text-xs)", fontFamily: "var(--font-body)" }}>
         Q2 · Design systems report
       </div>
       <h3
         className="dsv-display dsv-display--serif"
-        style={{ margin: "var(--space-3) 0", fontSize: "var(--font-size-3xl)" }}
+        style={{ margin: "0.75rem 0", fontSize: "var(--text-3xl)" }}
       >
         Coverage is up, drift is down
       </h3>
-      <p className="dsv-prose" style={{ fontSize: "var(--font-size-base)" }}>
+      <p className="dsv-prose" style={{ fontSize: "var(--text-base)" }}>
         Token adoption rose from 61% to 84% this quarter. The preview now exercises every scale —
         color, type, spacing, radius, shadow and motion — so drift surfaces before it ships.
       </p>

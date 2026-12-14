@@ -55,7 +55,7 @@ function InteractiveTableDemo() {
     <div style={{ width: "100%", maxWidth: 520 }}>
       <label
         className="dsv-control-label"
-        style={{ fontSize: "var(--font-size-xs)", marginBottom: "var(--space-2)" }}
+        style={{ fontSize: "var(--text-xs)", marginBottom: "0.5rem" }}
       >
         <input type="checkbox" checked={compact} onChange={(e) => setCompact(e.target.checked)} />{" "}
         compact density
@@ -63,7 +63,7 @@ function InteractiveTableDemo() {
       <div className="dsv-table-wrap" style={{ maxHeight: 240, overflowY: "auto" }}>
         <table
           className="dsv-table dsv-table--zebra"
-          style={compact ? { fontSize: "var(--font-size-xs)" } : undefined}
+          style={compact ? { fontSize: "var(--text-xs)" } : undefined}
         >
           <thead>
             <tr>
@@ -107,7 +107,7 @@ function InteractiveTableDemo() {
                 <td
                   style={
                     compact
-                      ? { paddingTop: "var(--space-1)", paddingBottom: "var(--space-1)" }
+                      ? { paddingTop: "0.25rem", paddingBottom: "0.25rem" }
                       : undefined
                   }
                 >
@@ -128,9 +128,9 @@ function InteractiveTableDemo() {
       </div>
       <div
         className="dsv-inline"
-        style={{ justifyContent: "space-between", marginTop: "var(--space-2)" }}
+        style={{ justifyContent: "space-between", marginTop: "0.5rem" }}
       >
-        <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+        <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
           {selected.length} of {rows.length} selected
         </span>
         {selected.length > 0 && (
@@ -148,9 +148,9 @@ function InteractiveTableDemo() {
 }
 
 const CARD_TINTS: [string, string, string, string | null][] = [
-  ["dsv-card--tint", "Tint wash", "--color-tint-subtle", null],
-  ["dsv-card--lift", "Hover to lift", "--color-shadow", "shadow-lg"],
-  ["is-picked", "Selected", "--color-selected", "--color-accent-border"],
+  ["dsv-card--tint", "Tint wash", "--bg-subtle", null],
+  ["dsv-card--lift", "Hover to lift", "--shadow-surface", "--shadow-popover"],
+  ["is-picked", "Selected", "--accent-subtle", "--accent-border"],
 ];
 
 const STATS: [string, string, string, string, string][] = [
@@ -185,23 +185,23 @@ export default function DataDisplayBody() {
 
       <Demo title="Card — tint wash & colored shadow">
         {CARD_TINTS.map(([cls, title, token, extra]) => (
-          <div key={title} className="dsv-stack" style={{ gap: "var(--space-1)", maxWidth: 300 }}>
+          <div key={title} className="dsv-stack" style={{ gap: "0.25rem", maxWidth: 300 }}>
             <div
               className={`dsv-card ${cls}`}
               style={
                 cls === "is-picked"
                   ? {
-                      borderColor: "var(--color-accent-border)",
-                      background: "var(--color-selected)",
+                      borderColor: "var(--accent-border)",
+                      background: "var(--accent-subtle)",
                     }
                   : undefined
               }
             >
-              <div style={{ fontWeight: "var(--font-weight-semibold)", fontSize: "var(--font-size-sm)" }}>
+              <div style={{ fontWeight: "600", fontSize: "var(--text-sm)" }}>
                 {title}
                 {extra === "shadow-lg" ? " — hover me" : ""}
               </div>
-              <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+              <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                 {token}
                 {extra && extra !== "shadow-lg" ? ` · ${extra}` : ""}
               </div>
@@ -233,7 +233,7 @@ export default function DataDisplayBody() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))",
-            gap: "var(--space-3)",
+            gap: "0.75rem",
             width: "100%",
           }}
         >
@@ -249,12 +249,12 @@ export default function DataDisplayBody() {
                 preserveAspectRatio="none"
                 role="img"
                 aria-label={`${k} trend`}
-                style={{ marginTop: "var(--space-2)", display: "block" }}
+                style={{ marginTop: "0.5rem", display: "block" }}
               >
                 <path
                   d={line}
                   fill="none"
-                  stroke={dir === "up" ? "var(--color-success)" : "var(--color-danger)"}
+                  stroke={dir === "up" ? "var(--success-solid)" : "var(--danger-solid)"}
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
@@ -267,17 +267,17 @@ export default function DataDisplayBody() {
       <Demo title="Stat — hero numbers">
         <div
           className="dsv-inline"
-          style={{ gap: "var(--space-8)", alignItems: "baseline", flexWrap: "wrap" }}
+          style={{ gap: "2rem", alignItems: "baseline", flexWrap: "wrap" }}
         >
           <div>
             <div className="dsv-display dsv-display--4xl">$124k</div>
-            <div className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>
+            <div className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>
               MRR · bold / tight / tight tracking
             </div>
           </div>
           <div>
             <div className="dsv-display dsv-display--3xl">84%</div>
-            <div className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>
+            <div className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>
               adoption
             </div>
           </div>
@@ -298,25 +298,25 @@ export default function DataDisplayBody() {
           <div className="dsv-display dsv-display--dxl">Display xl</div>
           <div
             className="dsv-light"
-            style={{ fontSize: "var(--font-size-lg)", marginTop: "var(--space-2)" }}
+            style={{ fontSize: "var(--text-lg)", marginTop: "0.5rem" }}
           >
             Light weight sample (--font-weight-light)
           </div>
           <div
             className="dsv-tracking-wider"
-            style={{ fontSize: "var(--font-size-sm)", marginTop: "var(--space-1)" }}
+            style={{ fontSize: "var(--text-sm)", marginTop: "0.25rem" }}
           >
             WIDER TRACKING SAMPLE (--letter-spacing-wider)
           </div>
           <div
             className="dsv-tracking-tighter"
-            style={{ fontSize: "var(--font-size-sm)", marginTop: "var(--space-1)" }}
+            style={{ fontSize: "var(--text-sm)", marginTop: "0.25rem" }}
           >
             Tighter tracking sample (--letter-spacing-tighter)
           </div>
           <div
             className="dsv-leading-loose"
-            style={{ fontSize: "var(--font-size-sm)", marginTop: "var(--space-1)" }}
+            style={{ fontSize: "var(--text-sm)", marginTop: "0.25rem" }}
           >
             Loose leading
             <br />
@@ -324,7 +324,7 @@ export default function DataDisplayBody() {
           </div>
           <div
             className="dsv-leading-none"
-            style={{ fontSize: "var(--font-size-sm)", marginTop: "var(--space-1)" }}
+            style={{ fontSize: "var(--text-sm)", marginTop: "0.25rem" }}
           >
             None leading
             <br />
@@ -333,52 +333,59 @@ export default function DataDisplayBody() {
         </div>
       </Demo>
 
-      <Demo title="Neutral ramp">
-        <div className="dsv-inline" style={{ flexWrap: "wrap", gap: "var(--space-2)" }}>
-          {["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950", "1000"].map(
-            (s) => (
-              <span key={s} className="dsv-neutral-chip">
-                <span
-                  style={{
-                    width: "var(--space-6)",
-                    height: "var(--space-6)",
-                    borderRadius: "var(--radius-md)",
-                    background: `var(--color-neutral-${s})`,
-                    border: "var(--border-width-thin) solid var(--color-border)",
-                  }}
-                />
-                {s}
-              </span>
-            ),
-          )}
-          <span className="dsv-neutral-chip">
-            <span
-              style={{
-                width: "var(--space-6)",
-                height: "var(--space-6)",
-                borderRadius: "var(--radius-md)",
-                background: "var(--color-accent-secondary)",
-              }}
-            />
-            secondary
-          </span>
+      <Demo title="Semantic surface & accent palette">
+        <div className="dsv-inline" style={{ flexWrap: "wrap", gap: "0.5rem" }}>
+          {[
+            ["canvas", "--bg-canvas"],
+            ["subtle", "--bg-subtle"],
+            ["surface", "--bg-surface"],
+            ["sunken", "--bg-sunken"],
+            ["interactive", "--bg-interactive"],
+            ["hover", "--bg-interactive-hover"],
+            ["active", "--bg-interactive-active"],
+            ["inverse", "--bg-inverse"],
+          ].map(([label, token]) => (
+            <span key={label} className="dsv-neutral-chip">
+              <span
+                style={{
+                  width: "1.5rem",
+                  height: "1.5rem",
+                  borderRadius: "var(--radius-surface)",
+                  background: `var(${token})`,
+                  border: "var(--border-width) solid var(--border-default)",
+                }}
+              />
+              {label}
+            </span>
+          ))}
         </div>
         <div
           className="dsv-inline"
-          style={{ flexWrap: "wrap", gap: "var(--space-2)", marginTop: "var(--space-3)" }}
+          style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem" }}
         >
-          {["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"].map((s) => (
-            <span key={s} className="dsv-neutral-chip">
+          {[
+            ["subtle", "--accent-subtle"],
+            ["subtle-hover", "--accent-subtle-hover"],
+            ["border", "--accent-border"],
+            ["solid", "--accent-solid"],
+            ["solid-hover", "--accent-solid-hover"],
+            ["text", "--accent-text"],
+            ["info", "--info-solid"],
+            ["success", "--success-solid"],
+            ["warning", "--warning-solid"],
+            ["danger", "--danger-solid"],
+          ].map(([label, token]) => (
+            <span key={label} className="dsv-neutral-chip">
               <span
                 style={{
-                  width: "var(--space-6)",
-                  height: "var(--space-6)",
-                  borderRadius: "var(--radius-md)",
-                  background: `var(--color-brand-${s})`,
-                  border: "var(--border-width-thin) solid var(--color-border)",
+                  width: "1.5rem",
+                  height: "1.5rem",
+                  borderRadius: "var(--radius-surface)",
+                  background: `var(${token})`,
+                  border: "var(--border-width) solid var(--border-default)",
                 }}
               />
-              {s}
+              {label}
             </span>
           ))}
         </div>
@@ -386,9 +393,9 @@ export default function DataDisplayBody() {
 
       <Demo title="Code">
         <div style={{ maxWidth: 460, width: "100%" }}>
-          <pre className="dsv-code">{`npm run build\n# creates preview/dist/\nnpm start`}</pre>
-          <p style={{ fontSize: "var(--font-size-sm)", marginTop: "var(--space-2)" }}>
-            Inline: <code className="dsv-code-inline">--color-accent</code> token.
+          <pre className="dsv-code">{`npm run build\n# creates dist/\nnpm start`}</pre>
+          <p style={{ fontSize: "var(--text-sm)", marginTop: "0.5rem" }}>
+            Inline: <code className="dsv-code-inline">--accent-solid</code> token.
           </p>
         </div>
       </Demo>
@@ -413,7 +420,7 @@ export default function DataDisplayBody() {
           </span>
         ))}
         {!tags.length && (
-          <span className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>
+          <span className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>
             all removed
           </span>
         )}

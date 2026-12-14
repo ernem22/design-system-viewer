@@ -92,7 +92,7 @@ describe("coverage ring three-digit label (issue #283)", () => {
     expect(bodies.trim().length > 0, "stylesheet must size the three-digit label").toBe(true);
     // Smaller label for three digits, read from the tokens already used in
     // this file — no new literal size.
-    expect(bodies).toContain("var(--font-size-xs)");
+    expect(bodies).toContain("var(--text-xs)");
     expect(bodies).not.toMatch(/font-size:\s*\d/);
   });
 

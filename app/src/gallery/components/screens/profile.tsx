@@ -13,13 +13,13 @@ export default function ProfileBody() {
   return (
     <div style={{ maxWidth: 620, margin: "0 auto" }}>
       <div className="dsv-card">
-        <div className="dsv-inline" style={{ gap: "var(--space-4)", marginBottom: "var(--space-5)" }}>
+        <div className="dsv-inline" style={{ gap: "1rem", marginBottom: "1.25rem" }}>
           <Avat name="Ada Lovelace" size="xl" decorative />
           <div style={{ flex: 1 }}>
-            <h3 style={{ margin: 0, fontSize: "var(--font-size-lg)", fontWeight: "var(--font-weight-semibold)" }}>
+            <h3 style={{ margin: 0, fontSize: "var(--text-lg)", fontWeight: "600" }}>
               Ada Lovelace
             </h3>
-            <div className="dsv-muted" style={{ fontSize: "var(--font-size-sm)" }}>
+            <div className="dsv-muted" style={{ fontSize: "var(--text-sm)" }}>
               @ada · Joined March 2024
             </div>
           </div>
@@ -49,9 +49,9 @@ export default function ProfileBody() {
         <h4
           style={{
             margin: 0,
-            fontSize: "var(--font-size-sm)",
-            fontWeight: "var(--font-weight-medium)",
-            marginBottom: "var(--space-3)",
+            fontSize: "var(--text-sm)",
+            fontWeight: "500",
+            marginBottom: "0.75rem",
           }}
         >
           Recent activity

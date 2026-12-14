@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { coverage } from "../../../src/core/schema.js";
 import { slugify } from "../../../src/core/parse.js";
+import { buildAiPrompt } from "../../../src/core/compiler.js";
 import type { AppTab } from "../shell/Shell.tsx";
 import type { PushToast } from "../lib/toasts.ts";
 import { Icon } from "../lib/icons.tsx";
@@ -137,6 +138,7 @@ export function ImportSheet({
   const [confirmReplace, setConfirmReplace] = useState(false);
   /** A close that would discard a non-empty buffer asks first. */
   const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [promptCopied, setPromptCopied] = useState(false);
   const [source, setSource] = useState<SourceDescriptor | null>(null);
   const cssFileRef = useRef<HTMLInputElement>(null);
   const jsonFileRef = useRef<HTMLInputElement>(null);
@@ -287,20 +289,39 @@ export function ImportSheet({
     setStrippedPrefixes([]);
   };
 
-  /** A JSON export is read into its `css` + `name`; anything else is kept as
-      the CSS text it claims to be. */
+  const copyAiPrompt = () => {
+    const prompt = buildAiPrompt();
+    const done = () => {
+      setPromptCopied(true);
+      onToast("AI prompt copied", "ok");
+      window.setTimeout(() => setPromptCopied(false), 1800);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(prompt).then(done, () => onToast("Clipboard unavailable", "warn"));
+    } else {
+      onToast("Clipboard unavailable", "warn");
+    }
+  };
+
+  /** A JSON export or `dsv-dna-v2` DNA is compiled/read into its `css` + `name`;
+      anything else is kept as the CSS text it claims to be. */
   const applyText = (text: string) => {
     cancelImport();
     setError(null);
     setCollision(null);
-    if (detectImportFormat(text) === "system-json") {
+    const fmt = detectImportFormat(text);
+    if (fmt === "system-json" || fmt === "dna-json") {
       try {
         const imported = readSystemJson(text);
         load(
           imported.css,
-          { kind: "JSON export", detail: imported.name, bytes: imported.css.length },
+          {
+            kind: fmt === "dna-json" ? "DNA JSON" : "JSON export",
+            detail: imported.name,
+            bytes: imported.css.length,
+          },
           imported.name,
-          { kind: "json" },
+          { kind: fmt === "dna-json" ? "dna" : "json" },
         );
         return;
       } catch (e) {
@@ -313,7 +334,7 @@ export function ImportSheet({
     setSource({ kind: "paste" });
     setStatus({
       kind: "Pasted text",
-      detail: detectImportFormat(text) === "css" ? "CSS" : "unrecognised",
+      detail: fmt === "css" ? "CSS" : "unrecognised",
       bytes: text.length,
     });
   };
@@ -602,7 +623,14 @@ export function ImportSheet({
                   aria-expanded={sourceRow === "json"}
                   onClick={() => setSourceRow((row) => (row === "json" ? null : "json"))}
                 >
-                  Paste JSON export
+                  Paste JSON / DNA
+                </button>
+                <button
+                  type="button"
+                  className="app-import-sourcebtn"
+                  onClick={copyAiPrompt}
+                >
+                  {promptCopied ? "Prompt copied ✓" : "Copy AI Prompt"}
                 </button>
                 {status && (
                   <p className="app-import-source" role="status">
@@ -665,7 +693,7 @@ export function ImportSheet({
                     value={jsonDraft}
                     spellCheck={false}
                     aria-label="System JSON"
-                    placeholder='{"name":"Aurora","css":"--color-bg: #0a0a0f;"}'
+                    placeholder='{"format":"dsv-dna-v2","name":"My System","mode":"light","traits":{...},"seeds":{...}}'
                     onChange={(e) => setJsonDraft(e.target.value)}
                   />
                   <button type="button" className="tok-btn" onClick={() => jsonFileRef.current?.click()}>
@@ -696,7 +724,7 @@ export function ImportSheet({
                 spellCheck={false}
                 aria-label="CSS text"
                 placeholder={
-                  "--color-bg: #0a0a0f;\n--color-text: #f0f0f3;\n\n…or paste a CSS file or JSON export…"
+                  "--bg-canvas: #f4f1ea;\n--fg-default: #161614;\n\n…or paste a CSS file, JSON export, or dsv-dna-v2 JSON…"
                 }
                 onChange={(e) => applyText(e.target.value)}
               />
@@ -724,10 +752,10 @@ export function ImportSheet({
               {isEmpty ? (
                 <div className="app-import-empty" role="note">
                   <p className="app-import-emptyhint">
-                    Paste a token block or a full stylesheet — one line is enough to
-                    start:
+                    Paste a v2 CSS token block or a <code>dsv-dna-v2</code> JSON from
+                    any LLM — one line is enough to start:
                   </p>
-                  <code className="app-import-emptyexample">--color-bg: #0a0a0f;</code>
+                  <code className="app-import-emptyexample">--bg-canvas: #f4f1ea;</code>
                 </div>
               ) : (
                 <CssPreview css={css} baseCss={baseCss} />

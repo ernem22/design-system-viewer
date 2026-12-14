@@ -10,6 +10,7 @@ import { copyLinkToView } from "./lib/copyLink.ts";
 import { decodeSystem, type DecodedSharedSystem } from "./lib/shareLink.ts";
 import { SharedSystemBanner } from "./shell/SharedSystemBanner.tsx";
 import { buildSystem, parseTokens } from "../../src/core/parse.js";
+import { isDarkTokenMap } from "../../src/core/compiler.js";
 import { isJsonFile, readCssFile, useCssFileDrop } from "./lib/cssImport.ts";
 import { readSystemJson } from "./lib/systemImport.ts";
 import { useGoogleFonts } from "./lib/googleFonts.ts";
@@ -404,20 +405,30 @@ function App() {
   );
   const dragging = useCssFileDrop(importFile);
 
+  const [darkPreview, setDarkPreview] = useState(false);
+  const hasDarkTheme = (active?.themes?.dark?.length ?? 0) > 0;
+  const previewDark = hasDarkTheme && darkPreview;
+
   // Previously applied token names — removed individually when they drop
   // out of the active system so stale props never accumulate on <html>.
   const appliedTokensRef = useRef<string[]>([]);
   useLayoutEffect(() => {
-    const tokens = resolveSystemTokens(active);
+    const baseTokens = resolveSystemTokens(active);
+    const tokenMap = new Map<string, string>();
+    for (const t of baseTokens) {
+      if (!t.name.startsWith("--app-")) tokenMap.set(t.name, t.value);
+    }
+    if (previewDark && active?.themes?.dark) {
+      for (const t of active.themes.dark) {
+        if (!t.name.startsWith("--app-")) tokenMap.set(t.name, t.value);
+      }
+    }
     const style = document.documentElement.style;
-    const names = new Set(tokens.map((t) => t.name));
-    // Drop props from the previous system/variant that the new list no
-    // longer defines; anything else on style (unrelated inline styles)
-    // is left untouched — bulk cssText assignment would wipe it.
-    for (const n of appliedTokensRef.current) if (!names.has(n)) style.removeProperty(n);
-    for (const t of tokens) style.setProperty(t.name, t.value);
-    appliedTokensRef.current = tokens.map((t) => t.name);
-  }, [active]);
+    for (const n of appliedTokensRef.current) if (!tokenMap.has(n)) style.removeProperty(n);
+    for (const [name, value] of tokenMap) style.setProperty(name, value);
+    style.colorScheme = isDarkTokenMap(tokenMap) ? "dark" : "light";
+    appliedTokensRef.current = [...tokenMap.keys()];
+  }, [active, previewDark]);
 
   useEffect(() => {
     document.title = active ? `${active.name} — ${APP_TITLE}` : APP_TITLE;
@@ -685,6 +696,15 @@ function App() {
                 onExportJson={handleExportJson}
                 onDelete={handleDelete}
               />
+              {hasDarkTheme && (
+                <IconToggleButton
+                  pressed={previewDark}
+                  onPressedChange={setDarkPreview}
+                  icon={<Icon name={previewDark ? "sun" : "moon"} size={15} />}
+                  labelWhenOn="Switch to light mode"
+                  labelWhenOff="Switch to dark mode"
+                />
+              )}
             </>
           }
           actions={

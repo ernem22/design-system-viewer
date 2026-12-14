@@ -23,9 +23,9 @@ function TokensHarness({ system }: { system: DesignSystem }) {
 const system: DesignSystem = {
   slug: "contrast-fixture",
   name: "Contrast fixture",
-  css: ":root { --color-text: rgb(0, 0, 0); --color-bg: rgb(255, 255, 255); }",
+  css: ":root { --fg-default: rgb(0, 0, 0); --bg-canvas: rgb(255, 255, 255); }",
   groups: [],
-  themes: { dark: [{ name: "--color-text", value: "rgb(153, 153, 153)" }] },
+  themes: { dark: [{ name: "--fg-default", value: "rgb(153, 153, 153)" }] },
   createdAt: "",
   updatedAt: "",
 };

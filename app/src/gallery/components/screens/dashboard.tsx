@@ -33,8 +33,8 @@ export default function DashboardBody() {
     <div className="dsv-stack">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: "var(--font-size-lg)" }}>Overview</h3>
-          <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+          <h3 style={{ margin: 0, fontSize: "var(--text-lg)" }}>Overview</h3>
+          <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
             Last 30 days
           </div>
         </div>
@@ -51,7 +51,7 @@ export default function DashboardBody() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-          gap: "var(--space-4)",
+          gap: "1rem",
         }}
       >
         {STATS.map(({ label, value, dir, change, tone }) => (
@@ -65,9 +65,9 @@ export default function DashboardBody() {
         ))}
       </div>
       <div className="dsv-card">
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "var(--space-3)" }}>
-          <strong style={{ fontSize: "var(--font-size-sm)" }}>Monthly goal</strong>
-          <span className="dsv-mono dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.75rem" }}>
+          <strong style={{ fontSize: "var(--text-sm)" }}>Monthly goal</strong>
+          <span className="dsv-mono dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
             66 / 100
           </span>
         </div>
@@ -82,25 +82,25 @@ export default function DashboardBody() {
         <Separator.Root className="dsv-sep" />
         <div
           className="dsv-muted"
-          style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-medium)", marginBottom: "var(--space-2)" }}
+          style={{ fontSize: "var(--text-xs)", fontWeight: "500", marginBottom: "0.5rem" }}
         >
           Recent activity
         </div>
-        <div className="dsv-inline" style={{ justifyContent: "space-between", fontSize: "var(--font-size-xs)" }}>
+        <div className="dsv-inline" style={{ justifyContent: "space-between", fontSize: "var(--text-xs)" }}>
           <span className="dsv-muted">Deploy succeeded · 2m ago</span>
           <span className="dsv-badge dsv-badge--success">Live</span>
         </div>
-        <div className="dsv-inline" style={{ justifyContent: "space-between", fontSize: "var(--font-size-xs)" }}>
+        <div className="dsv-inline" style={{ justifyContent: "space-between", fontSize: "var(--text-xs)" }}>
           <span className="dsv-muted">Quota warning · 3h ago</span>
           <span className="dsv-badge dsv-badge--warning">Pending</span>
         </div>
         <div
           className="dsv-muted"
-          style={{ fontSize: "var(--font-size-xs)", fontWeight: "var(--font-weight-medium)", margin: "var(--space-4) 0 var(--space-2)" }}
+          style={{ fontSize: "var(--text-xs)", fontWeight: "500", margin: "1rem 0 0.5rem" }}
         >
           Contributors
         </div>
-        <div style={{ display: "flex", gap: "var(--space-2)" }}>
+        <div style={{ display: "flex", gap: "0.5rem" }}>
           {["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson"].map((name) => (
             <HoverCard.Root key={name} openDelay={120}>
               <HoverCard.Trigger asChild>

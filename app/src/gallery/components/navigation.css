@@ -3,47 +3,56 @@
    Overlays' DropdownMenu/ContextMenu.) Ported from
    preview/src/styles/components.css. */
 
-.dsv-nav { display: flex; gap: var(--nav-gap); background: var(--color-surface); padding: var(--nav-padding-x); border-radius: var(--radius-md); border: var(--border-width-thin) solid var(--color-border-subtle); position: relative; min-height: var(--nav-height); align-items: center; }
+.dsv-nav {
+  display: flex; gap: 0.25rem; background: var(--nav-bg); color: var(--nav-fg);
+  padding: 0.5rem; border-radius: var(--radius-surface);
+  border: var(--border-width) solid var(--nav-border);
+  position: relative; min-height: var(--nav-height); align-items: center;
+  -webkit-backdrop-filter: var(--card-backdrop); backdrop-filter: var(--card-backdrop);
+}
 .dsv-nav-trigger, .dsv-nav-link {
-  appearance: none; background: none; border: none; font: inherit; font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium); color: var(--color-text-secondary);
-  padding: var(--space-2) var(--space-3); border-radius: var(--nav-item-radius); cursor: pointer;
-  min-height: var(--nav-item-height); display: inline-flex; align-items: center;
+  appearance: none; background: none; border: none; font: inherit; font-size: var(--text-sm);
+  font-weight: 500; color: var(--nav-fg);
+  padding: 0.5rem 0.75rem; border-radius: var(--radius-control); cursor: pointer;
+  min-height: 2.25rem; display: inline-flex; align-items: center;
+  transition: background var(--duration-fast) var(--ease-default);
 }
 .dsv-nav-link { text-decoration: none; }
-.dsv-nav-trigger:hover, .dsv-nav-link:hover { background: var(--color-hover-overlay); color: var(--color-text); }
-.dsv-nav-trigger[data-state="open"] { background: var(--color-accent-subtle); color: var(--color-accent-text); }
-.dsv-nav-list { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+.dsv-nav-trigger:hover, .dsv-nav-link:hover { background: var(--nav-item-hover-bg); }
+.dsv-nav-trigger[data-state="open"], .dsv-nav-link[data-active] { background: var(--nav-item-active-bg); color: var(--nav-item-active-fg); }
+.dsv-nav-list { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
 .dsv-nav-viewport-wrap { position: absolute; top: 100%; left: 0; display: flex; justify-content: center; }
 .dsv-nav-viewport {
-  margin-top: var(--space-2); background: var(--color-surface-raised);
-  border: var(--border-width-thin) solid var(--color-border-subtle);
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); padding: var(--space-4);
-  width: 320px; max-width: calc(100vw - var(--space-8));
+  margin-top: 0.5rem; background: var(--popover-bg); color: var(--popover-fg);
+  border: var(--border-width) solid var(--popover-border);
+  border-radius: var(--popover-radius); box-shadow: var(--popover-shadow);
+  -webkit-backdrop-filter: var(--popover-backdrop); backdrop-filter: var(--popover-backdrop);
+  padding: 1rem; width: 320px; max-width: calc(100vw - 2rem);
 }
-.dsv-nav-content { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2); }
+.dsv-nav-content { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem; }
 
-.dsv-tabs-root { width: var(--space-96); max-width: 100%; }
-.dsv-tabs-list { display: flex; gap: var(--space-1); border-bottom: var(--border-width-thin) solid var(--color-divider); }
+.dsv-tabs-root { width: 24rem; max-width: 100%; }
+.dsv-tabs-list { display: flex; gap: 0.25rem; background: var(--tabs-list-bg); border-bottom: var(--border-width) solid var(--tabs-list-border); padding: 0.25rem; border-radius: var(--radius-control); }
 .dsv-tabs-trigger {
   appearance: none; background: none; border: none; font: inherit;
-  font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);
-  color: var(--color-text-muted); padding: var(--space-2) var(--space-3);
-  cursor: pointer; border-bottom: var(--border-width-thick) solid transparent;
-  margin-bottom: calc(-1 * var(--border-width-thin));
+  font-size: var(--text-sm); font-weight: 500;
+  color: var(--tabs-trigger-fg); padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  cursor: pointer; border-bottom: var(--border-width-strong) solid transparent;
+  transition: background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
 }
-.dsv-tabs-trigger:hover { color: var(--color-text); }
-.dsv-tabs-trigger[data-state="active"] { color: var(--color-accent-text); border-bottom-color: var(--color-accent); }
-.dsv-tabs-content { padding-top: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.dsv-tabs-trigger:hover { color: var(--tabs-trigger-active-fg); }
+.dsv-tabs-trigger[data-state="active"] { background: var(--tabs-trigger-active-bg); color: var(--tabs-trigger-active-fg); border-bottom-color: var(--tabs-indicator); }
+.dsv-tabs-content { padding-top: 1rem; font-size: var(--text-sm); color: var(--fg-muted); }
 
-.dsv-toolbar { display: flex; align-items: center; gap: var(--space-1); background: var(--color-surface); padding: var(--space-1); border: var(--border-width-thin) solid var(--color-border-subtle); border-radius: var(--radius-md); }
-.dsv-toolbar-sep { width: var(--border-width-thin); align-self: stretch; background: var(--color-divider); margin: var(--space-1) var(--space-1); }
+.dsv-toolbar { display: flex; align-items: center; gap: 0.25rem; background: var(--bg-surface); padding: 0.25rem; border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-surface); }
+.dsv-toolbar-sep { width: var(--border-width); align-self: stretch; background: var(--border-subtle); margin: 0.25rem 0.25rem; }
 
 /* Shared token focus ring for nav triggers/links and tabs. Toolbar buttons
    reuse .dsv-toggle, which carries the ring in gallery.css. */
 .dsv-nav-trigger:focus-visible,
 .dsv-nav-link:focus-visible,
 .dsv-tabs-trigger:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }

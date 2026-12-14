@@ -66,7 +66,7 @@ export default function SignupBody() {
     <div>
       <div
         className="dsv-steps dsv-steps--center"
-        style={{ maxWidth: 560, margin: "0 auto var(--space-5)" }}
+        style={{ maxWidth: 560, margin: "0 auto 1.25rem" }}
         role="list"
         aria-label="Signup progress"
       >
@@ -88,15 +88,15 @@ export default function SignupBody() {
           <div style={{ textAlign: "center" }}>
             <span
               className="dsv-feature-ico"
-              style={{ margin: "0 auto var(--space-4)" }}
+              style={{ margin: "0 auto 1rem" }}
               aria-hidden="true"
             >
               <Icon name="check" size={20} />
             </span>
-            <h3 style={{ margin: "0 0 var(--space-2)", fontSize: "var(--font-size-lg)" }}>
+            <h3 style={{ margin: "0 0 0.5rem", fontSize: "var(--text-lg)" }}>
               You're all set
             </h3>
-            <p className="dsv-muted" style={{ fontSize: "var(--font-size-sm)", margin: "0 0 var(--space-5)" }}>
+            <p className="dsv-muted" style={{ fontSize: "var(--text-sm)", margin: "0 0 1.25rem" }}>
               {values.team.trim() || "Your workspace"} is ready for {values.email || "your team"}.
             </p>
             <Button type="button" variant="outline" onClick={reset}>
@@ -105,7 +105,7 @@ export default function SignupBody() {
           </div>
         ) : (
           <>
-            <h3 style={{ margin: "0 0 var(--space-4)", fontSize: "var(--font-size-lg)" }}>
+            <h3 style={{ margin: "0 0 1rem", fontSize: "var(--text-lg)" }}>
               {LABELS[step]}
             </h3>
             <div className="dsv-stack">
@@ -193,7 +193,7 @@ export default function SignupBody() {
                 </dl>
               )}
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "var(--space-6)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "1.5rem" }}>
               <Button type="button" variant="ghost" disabled={step === 0} onClick={back}>
                 Back
               </Button>

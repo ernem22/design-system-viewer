@@ -114,9 +114,8 @@ export function CompareRail({
                     <Icon name="check" size={14} />
                   </Checkbox.Indicator>
                 </Checkbox.Root>
-                <span className="cmp-dot" aria-hidden="true" />
                 <span className="cmp-chip-name">{s.name}</span>
-                {index === 0 && <span className="cmp-ref-marker">Reference</span>}
+                {index === 0 && <span className="cmp-ref-marker">Ref</span>}
               </label>
             ))}
             <p className="cmp-rail-hint" aria-live="polite">
@@ -143,6 +142,7 @@ export function CompareRail({
                 id={systemFilterId}
                 type="search"
                 aria-label="Filter systems"
+                placeholder="Search systems…"
                 value={systemQuery}
                 onChange={(e) => setSystemQuery(e.target.value)}
                 onKeyDown={(e) => {
@@ -172,7 +172,6 @@ export function CompareRail({
                       <Icon name="check" size={14} />
                     </Checkbox.Indicator>
                   </Checkbox.Root>
-                  <span className="cmp-dot" aria-hidden="true" />
                   <span className="cmp-chip-name">{s.name}</span>
                   {pct != null && pct < 100 && (
                     <span
@@ -199,6 +198,7 @@ export function CompareRail({
               id={componentFilterId}
               type="search"
               aria-label="Filter components"
+              placeholder="Search components…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {

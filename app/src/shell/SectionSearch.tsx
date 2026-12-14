@@ -17,7 +17,7 @@ export interface SectionSearchProps {
 export function SectionSearch({
   value,
   onChange,
-  placeholder = "Search components...",
+  placeholder = "Search…",
   ariaLabel = "Search components",
   name,
 }: SectionSearchProps) {

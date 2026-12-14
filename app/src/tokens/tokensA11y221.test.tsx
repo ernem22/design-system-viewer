@@ -24,7 +24,7 @@ const read = (rel: string) =>
   readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
 
 const token: Token = { name: "--space-1", value: "0.25rem" };
-const colorToken: Token = { name: "--color-accent", value: "#4f46e5" };
+const colorToken: Token = { name: "--accent-solid", value: "#4f46e5" };
 
 let root: Root | null = null;
 let host: HTMLDivElement | null = null;
@@ -128,7 +128,7 @@ describe("issue #221 RED: schema rows are keyboard-operable inside a grid", () =
     const system = {
       slug: "demo",
       name: "Demo",
-      css: ":root { --color-accent: #4f46e5; }",
+      css: ":root { --accent-solid: #4f46e5; }",
     } as unknown as DesignSystem;
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
@@ -137,13 +137,13 @@ describe("issue #221 RED: schema rows are keyboard-operable inside a grid", () =
     });
     const onPick = vi.fn();
     const el = await mount(<SchemaHarness system={system} push={vi.fn()} onPick={onPick} />);
-    const row = el.querySelector<HTMLElement>("[data-token='--color-accent']")!;
+    const row = el.querySelector<HTMLElement>("[data-token='--accent-solid']")!;
     expect(row, "schema row renders").not.toBeNull();
     expect(row.tabIndex, "schema row is Tab-reachable").toBeGreaterThanOrEqual(0);
     expect(row.closest("table")?.getAttribute("role"), "schema table is a grid").toBe("grid");
     keydown(row, "Enter");
     expect(onPick, "Enter selects the schema token").toHaveBeenCalledWith({
-      name: "--color-accent",
+      name: "--accent-solid",
       value: "#4f46e5",
     });
     expect(writeText, "Enter must not copy").not.toHaveBeenCalled();

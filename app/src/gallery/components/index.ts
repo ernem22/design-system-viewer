@@ -110,7 +110,7 @@ export const COMPONENT_ENTRIES: GalleryEntry[] = [
   {
     id: "foundation",
     label: "Foundation tokens",
-    desc: "Gradient, glow, motion, rhythm, media and layout scales — driven by the expanded token schema.",
+    desc: "Elevation, material, motion, rhythm, spacing and density scales — driven by the v2 token schema.",
     Body: lazyBody(BODY_LOADERS.foundation),
   },
   {

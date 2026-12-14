@@ -22,12 +22,12 @@ export default function NotificationsBody() {
           className="dsv-inline"
           style={{
             justifyContent: "space-between",
-            padding: "var(--space-3) var(--space-4)",
-            borderBottom: "var(--border-width-thin) solid var(--color-divider)",
+            padding: "0.75rem 1rem",
+            borderBottom: "var(--border-width) solid var(--border-subtle)",
           }}
         >
-          <div className="dsv-inline" style={{ gap: "var(--space-2)" }}>
-            <h3 style={{ margin: 0, fontSize: "var(--font-size-sm)" }}>Notifications</h3>
+          <div className="dsv-inline" style={{ gap: "0.5rem" }}>
+            <h3 style={{ margin: 0, fontSize: "var(--text-sm)" }}>Notifications</h3>
             {unreadCount > 0 && (
               <span className="dsv-badge dsv-badge--info">{unreadCount} unread</span>
             )}
@@ -49,17 +49,17 @@ export default function NotificationsBody() {
               className="dsv-inline"
               style={{
                 alignItems: "flex-start",
-                gap: "var(--space-3)",
-                padding: "var(--space-3) var(--space-4)",
+                gap: "0.75rem",
+                padding: "0.75rem 1rem",
                 borderBottom:
                   i < ITEMS.length - 1
-                    ? "var(--border-width-thin) solid var(--color-border-subtle)"
+                    ? "var(--border-width) solid var(--border-subtle)"
                     : "none",
               }}
             >
               <span
                 className={`dsv-badge dsv-badge--${tone}`}
-                style={{ borderRadius: "var(--radius-full)", padding: "var(--space-1)" }}
+                style={{ borderRadius: "9999px", padding: "0.25rem" }}
               >
                 <Icon name={ic} size={12} />
               </span>
@@ -68,9 +68,9 @@ export default function NotificationsBody() {
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "var(--space-2)",
-                    fontSize: "var(--font-size-sm)",
-                    fontWeight: unread[i] ? "var(--font-weight-semibold)" : "var(--font-weight-medium)",
+                    gap: "0.5rem",
+                    fontSize: "var(--text-sm)",
+                    fontWeight: unread[i] ? "600" : "500",
                   }}
                 >
                   {!unread[i] ? null : (
@@ -78,21 +78,21 @@ export default function NotificationsBody() {
                       aria-label="Unread"
                       role="img"
                       style={{
-                        width: "var(--space-2)",
-                        height: "var(--space-2)",
-                        borderRadius: "var(--radius-full)",
-                        background: "var(--color-accent)",
+                        width: "0.5rem",
+                        height: "0.5rem",
+                        borderRadius: "9999px",
+                        background: "var(--accent-solid)",
                         flex: "none",
                       }}
                     />
                   )}
                   {title}
                 </div>
-                <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+                <div className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                   {body}
                 </div>
               </div>
-              <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+              <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                 {when}
               </span>
             </div>

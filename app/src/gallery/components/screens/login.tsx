@@ -18,10 +18,10 @@ export default function LoginBody() {
   return (
     <div style={{ maxWidth: 360, margin: "0 auto" }}>
       <div className="dsv-card dsv-card--raised">
-        <h3 style={{ margin: "0 0 var(--space-1)", fontSize: "var(--font-size-xl)" }}>
+        <h3 style={{ margin: "0 0 0.25rem", fontSize: "var(--text-xl)" }}>
           Welcome back
         </h3>
-        <p className="dsv-muted" style={{ margin: "0 0 var(--space-5)", fontSize: "var(--font-size-sm)" }}>
+        <p className="dsv-muted" style={{ margin: "0 0 1.25rem", fontSize: "var(--text-sm)" }}>
           Sign in to your account
         </p>
         <form
@@ -53,7 +53,7 @@ export default function LoginBody() {
               required
             />
           </Field>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--space-3)" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem" }}>
             <label className="dsv-control-label">
               <Checkbox.Root className="dsv-check">
                 <Checkbox.Indicator>
@@ -75,7 +75,7 @@ export default function LoginBody() {
       </div>
       <p
         className="dsv-muted"
-        style={{ textAlign: "center", fontSize: "var(--font-size-sm)", marginTop: "var(--space-4)" }}
+        style={{ textAlign: "center", fontSize: "var(--text-sm)", marginTop: "1rem" }}
       >
         No account? <ScreenLink to="#screen-signup">Sign up</ScreenLink>
       </p>

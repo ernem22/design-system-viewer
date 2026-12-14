@@ -21,10 +21,10 @@ function CalendarDemo() {
     <div>
       <div
         className="dsv-inline"
-        style={{ justifyContent: "space-between", maxWidth: 320, marginBottom: "var(--space-2)" }}
+        style={{ justifyContent: "space-between", maxWidth: 320, marginBottom: "0.5rem" }}
       >
-        <strong style={{ fontSize: "var(--font-size-sm)" }}>{title}</strong>
-        <span className="dsv-inline" style={{ gap: "var(--space-1)" }}>
+        <strong style={{ fontSize: "var(--text-sm)" }}>{title}</strong>
+        <span className="dsv-inline" style={{ gap: "0.25rem" }}>
           <button
             className="dsv-btn dsv-btn--ghost dsv-btn--sm dsv-icon-btn"
             aria-label="Previous month"
@@ -51,7 +51,7 @@ function CalendarDemo() {
         </span>
       </div>
       {isJune && (
-        <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)", marginBottom: "var(--space-2)" }}>
+        <div className="dsv-muted" style={{ fontSize: "var(--text-xs)", marginBottom: "0.5rem" }}>
           range 12–18 · today 9
         </div>
       )}
@@ -77,7 +77,7 @@ function CalendarDemo() {
           </button>
         ))}
       </div>
-      <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)", marginTop: "var(--space-2)" }}>
+      <div className="dsv-muted" style={{ fontSize: "var(--text-xs)", marginTop: "0.5rem" }}>
         Selected: {sel != null ? `${title} ${sel}` : "—"}
       </div>
     </div>
@@ -93,7 +93,7 @@ function ComboboxDemo() {
   return (
     <Popover.Root>
       <div style={{ minWidth: 260 }}>
-        <div className="dsv-row" style={{ marginBottom: "var(--space-2)" }}>
+        <div className="dsv-row" style={{ marginBottom: "0.5rem" }}>
           {picked.map((t) => (
             <span key={t} className="dsv-tag">
               {t}
@@ -280,7 +280,7 @@ function InlineEditDemo() {
     </div>
   ) : (
     <div className="dsv-inline">
-      <strong style={{ fontSize: "var(--font-size-sm)" }}>{val}</strong>
+      <strong style={{ fontSize: "var(--text-sm)" }}>{val}</strong>
       <Button
         ref={triggerRef}
         variant="ghost"
@@ -371,11 +371,11 @@ function DropzoneDemo() {
         }}
       >
         {st === "done" ? "✓ report.pdf uploaded" : st === "over" ? "Drop to upload" : "Drag files here or browse"}
-        <div className="dsv-muted" style={{ fontSize: "var(--font-size-xs)", marginTop: "var(--space-1)" }}>
+        <div className="dsv-muted" style={{ fontSize: "var(--text-xs)", marginTop: "0.25rem" }}>
           idle / drag-over / done — inset well below
         </div>
       </div>
-      <div className="dsv-well" style={{ marginTop: "var(--space-3)", fontSize: "var(--font-size-xs)" }}>
+      <div className="dsv-well" style={{ marginTop: "0.75rem", fontSize: "var(--text-xs)" }}>
         <code className="dsv-code-inline">--shadow-inner</code> pressed / drop-target well
       </div>
     </div>
@@ -386,24 +386,24 @@ function ChartsDemo() {
   const bars = [34, 58, 46, 80, 64, 92, 70];
   const line = "M0,60 L20,52 L40,56 L60,38 L80,44 L100,22 L120,30";
   return (
-    <div className="dsv-inline" style={{ gap: "var(--space-6)", alignItems: "flex-end" }}>
+    <div className="dsv-inline" style={{ gap: "1.5rem", alignItems: "flex-end" }}>
       <div className="dsv-inline" style={{ alignItems: "flex-end", gap: 4, height: 90 }}>
         {bars.map((h, i) => (
           <div
             key={i}
             className={`dsv-chart-bar ${i === 5 ? "dsv-chart-bar--hot" : ""}`}
-            style={{ width: "var(--space-3)", height: h }}
+            style={{ width: "0.75rem", height: h }}
           />
         ))}
       </div>
       <svg width="140" height="70" viewBox="0 0 140 70" role="img" aria-label="sparkline">
-        <path d={line} fill="none" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="100" cy="22" r="3" fill="var(--color-accent)" />
+        <path d={line} fill="none" stroke="var(--accent-solid)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="100" cy="22" r="3" fill="var(--accent-solid)" />
       </svg>
       <svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="donut">
-        <circle cx="36" cy="36" r="28" fill="none" stroke="var(--color-surface-sunken)" strokeWidth="10" />
-        <circle cx="36" cy="36" r="28" fill="none" stroke="var(--color-success)" strokeWidth="10" strokeDasharray="120 176" strokeLinecap="round" transform="rotate(-90 36 36)" />
-        <circle cx="36" cy="36" r="28" fill="none" stroke="var(--color-warning)" strokeWidth="10" strokeDasharray="30 176" strokeDashoffset="-120" strokeLinecap="round" transform="rotate(-90 36 36)" />
+        <circle cx="36" cy="36" r="28" fill="none" stroke="var(--bg-sunken)" strokeWidth="10" />
+        <circle cx="36" cy="36" r="28" fill="none" stroke="var(--success-solid)" strokeWidth="10" strokeDasharray="120 176" strokeLinecap="round" transform="rotate(-90 36 36)" />
+        <circle cx="36" cy="36" r="28" fill="none" stroke="var(--warning-solid)" strokeWidth="10" strokeDasharray="30 176" strokeDashoffset="-120" strokeLinecap="round" transform="rotate(-90 36 36)" />
       </svg>
     </div>
   );
@@ -413,23 +413,23 @@ function ChartThemeDemo() {
   const bars = [38, 62, 48, 80, 56, 90, 70, 66];
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
-      <div className="dsv-inline" style={{ alignItems: "flex-end", gap: "var(--space-2)", height: 110 }}>
+      <div className="dsv-inline" style={{ alignItems: "flex-end", gap: "0.5rem", height: 110 }}>
         {bars.map((h, i) => (
           <div
             key={i}
             style={{
               flex: 1,
               height: h,
-              background: `var(--color-chart-${i + 1})`,
-              borderRadius: "var(--radius-sm) var(--radius-sm) 0 0",
+              background: `var(--chart-${(i % 6) + 1})`,
+              borderRadius: "var(--radius-control) var(--radius-control) 0 0",
             }}
           />
         ))}
       </div>
-      <div className="dsv-chart-grid" style={{ height: "var(--space-4)" }} />
+      <div className="dsv-chart-grid" style={{ height: "1rem" }} />
       <div className="dsv-chart-axis" />
-      <div className="dsv-inline" style={{ justifyContent: "space-between", marginTop: "var(--space-2)" }}>
-        <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+      <div className="dsv-inline" style={{ justifyContent: "space-between", marginTop: "0.5rem" }}>
+        <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
           grid + axis tokens
         </span>
         <span className="dsv-chart-tip">1,284 visits</span>
@@ -487,7 +487,7 @@ export default function PatternsBody() {
           <tbody>
             {SHORTCUTS.map(([label, keys]) => (
               <tr key={label}>
-                <th scope="row" style={{ fontWeight: "inherit", textAlign: "left", padding: "var(--space-2) var(--space-3)", borderBottom: "var(--border-width-thin) solid var(--color-border-subtle)" }}>{label}</th>
+                <th scope="row" style={{ fontWeight: "inherit", textAlign: "left", padding: "0.5rem 0.75rem", borderBottom: "var(--border-width) solid var(--border-subtle)" }}>{label}</th>
                 <td style={{ textAlign: "right" }}>
                   {keys.map((k) => (
                     <kbd key={k} className="dsv-kbd" style={{ marginLeft: 4 }}>

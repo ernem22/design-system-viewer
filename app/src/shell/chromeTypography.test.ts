@@ -47,16 +47,16 @@ const CHROME_CSS: Array<[string, string]> = [
 describe("viewer chrome typography (issue #112)", () => {
   it("resolves :root font-family from the token layer, not a platform literal", () => {
     const root = declarationsFor(indexCss, ":root").join("\n");
-    expect(root).toMatch(/font-family:\s*var\(--font-sans\)/);
+    expect(root).toMatch(/font-family:\s*var\(--font-body\)/);
     expect(root).not.toMatch(/\bArial\b|\bHelvetica\b|\bAvenir\b/);
   });
 
-  it("keeps the system's fallback chain on --font-sans", () => {
+  it("keeps the system's fallback chain on --font-body", () => {
     const root = declarationsFor(tokensCss, ":root").join("\n");
-    const declared = root.match(/--font-sans:\s*([^;]+);/);
+    const declared = root.match(/--raw-font-sans:\s*([^;]+);/);
     expect(declared).not.toBeNull();
-    // A generic family last so a system with no font tokens still renders.
     expect(declared![1]).toMatch(/sans-serif\s*$/);
+    expect(root).toMatch(/--font-body:\s*var\(--raw-font-sans\)/);
   });
 
   it("makes native controls inherit the system stack instead of the UA Arial", () => {
@@ -67,15 +67,15 @@ describe("viewer chrome typography (issue #112)", () => {
     }
   });
 
-  it("routes the chrome root and its controls through --font-sans", () => {
+  it("routes the chrome root and its controls through --font-body", () => {
     expect(declarationsFor(shellCss, ".app-shell").join("\n")).toMatch(
-      /font-family:\s*var\(--font-sans\)/,
+      /font-family:\s*var\(--font-body\)/,
     );
     expect(declarationsFor(shellCss, ".app-tabs button").join("\n")).toMatch(
-      /font-family:\s*var\(--font-sans\)/,
+      /font-family:\s*var\(--font-body\)/,
     );
     expect(declarationsFor(toolbarCss, ".tok-btn").join("\n")).toMatch(
-      /font-family:\s*var\(--font-sans\)/,
+      /font-family:\s*var\(--font-body\)/,
     );
   });
 
@@ -98,7 +98,7 @@ describe("viewer chrome typography (issue #112)", () => {
         // The shell chrome reads the viewer-private floor tokens so a compact
         // inspected system cannot shrink the chrome below legible size; both
         // the shared scale and the --app- floor resolve through the token root.
-        if (!/var\(--(app-)?font-size-/.test(m[1])) {
+        if (!/var\(--(app-font-size-|text-|app-heading-)/.test(m[1])) {
           offenders.push(`${name}: font-size: ${m[1].trim()}`);
         }
       }
@@ -109,9 +109,9 @@ describe("viewer chrome typography (issue #112)", () => {
   it("floors the chrome type scale above the inspected system's compact sizes", () => {
     const root = declarationsFor(tokensCss, ":root").join("\n");
     for (const [name, role] of [
-      ["--app-font-size-xs", "--font-size-xs"],
-      ["--app-font-size-sm", "--font-size-sm"],
-      ["--app-font-size-base", "--font-size-base"],
+      ["--app-font-size-xs", "--text-xs"],
+      ["--app-font-size-sm", "--text-sm"],
+      ["--app-font-size-base", "--text-base"],
     ] as const) {
       const m = root.match(new RegExp(`${name}\\s*:\\s*([^;]+);`));
       expect(m, `${name} is declared in tokens.css`).not.toBeNull();
@@ -123,7 +123,7 @@ describe("viewer chrome typography (issue #112)", () => {
   it("gives the rail's Accordion heading a token size, not the UA default", () => {
     const heading = declarationsFor(shellCss, ".app-rail-group > h2").join("\n");
     expect(heading).toMatch(/font-size:\s*var\(--(app-)?font-size-/);
-    expect(heading).toMatch(/font-family:\s*var\(--font-sans\)/);
+    expect(heading).toMatch(/font-family:\s*var\(--font-body\)/);
   });
 
   it("keeps the system switcher's token size from a `font: inherit` reset", () => {
@@ -145,7 +145,7 @@ describe("viewer chrome typography (issue #112)", () => {
     const focus = declarationsFor(shellCss, ".app-rail-search input:focus-visible").join(
       "\n",
     );
-    expect(focus).toMatch(/outline:\s*var\(--focus-ring-width\)/);
+    expect(focus).toMatch(/outline:\s*2px solid var\(--border-focus\)/);
     expect(focus).not.toMatch(/outline:\s*0\b/);
   });
 });

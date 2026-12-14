@@ -22,9 +22,9 @@ export default function BillingBody() {
     <div className="dsv-card" style={{ maxWidth: 560, margin: "0 auto" }}>
       <div
         className="dsv-screen-subnav dsv-inline"
-        style={{ padding: "var(--space-2) var(--space-3)", marginBottom: "var(--space-4)", borderRadius: "var(--radius-md)" }}
+        style={{ padding: "0.5rem 0.75rem", marginBottom: "1rem", borderRadius: "var(--radius-surface)" }}
       >
-        <h3 style={{ margin: 0, fontSize: "var(--font-size-sm)" }}>INV-2026-041</h3>
+        <h3 style={{ margin: 0, fontSize: "var(--text-sm)" }}>INV-2026-041</h3>
         <span className="dsv-badge dsv-badge--warning">Due {dueStamp}</span>
         <span style={{ flex: 1 }} />
         <Button size="sm" variant="ghost">
@@ -53,7 +53,7 @@ export default function BillingBody() {
           </tbody>
         </table>
       </div>
-      <dl className="dsv-datalist" style={{ gridTemplateColumns: "1fr max-content", marginTop: "var(--space-4)" }}>
+      <dl className="dsv-datalist" style={{ gridTemplateColumns: "1fr max-content", marginTop: "1rem" }}>
         <dt>Subtotal</dt>
         <dd>₺{intMoney.format(264)}</dd>
         <dt>VAT 20%</dt>
@@ -65,7 +65,7 @@ export default function BillingBody() {
           <strong>₺{intMoney.format(316.8)}</strong>
         </dd>
       </dl>
-      <div className="dsv-inline" style={{ marginTop: "var(--space-5)" }}>
+      <div className="dsv-inline" style={{ marginTop: "1.25rem" }}>
         <Button>Pay now</Button>
         <Button variant="outline">Download PDF</Button>
       </div>

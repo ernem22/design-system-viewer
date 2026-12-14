@@ -4,59 +4,68 @@
  * override below is adapted to a static subnav directly. */
 .dsv-setting-row .dsv-slider { flex: 1 1 140px; }
 
-.dsv-banner--on-dark .dsv-btn--on-dark-solid { background: var(--color-surface); color: var(--color-text); border-color: transparent; }
+.dsv-banner--on-dark .dsv-btn--on-dark-solid { background: var(--bg-surface); color: var(--fg-default); border-color: transparent; }
 
 /* The banner is --color-surface-inverse, so its ghost button needs the
    inverse text token, not --color-on-accent (which tracks the accent fill,
    not this surface) and not the plain ghost rule's --color-text-secondary.
    Scoped to outrank gallery.css's `.dsv-btn--ghost` (same one-class weight,
    but that sheet loads later). */
-.dsv-banner--on-dark .dsv-btn--on-dark-ghost { color: var(--color-text-inverse); border: var(--border-width-thin) solid color-mix(in srgb, var(--color-text-inverse) 50%, transparent); }
+.dsv-banner--on-dark .dsv-btn--on-dark-ghost { color: var(--fg-inverse); border: var(--border-width) solid color-mix(in srgb, var(--fg-inverse) 50%, transparent); }
 
-.dsv-banner--on-dark .dsv-btn--on-dark-ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--color-text-inverse) 12%, transparent); color: var(--color-text-inverse); }
+.dsv-banner--on-dark .dsv-btn--on-dark-ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--fg-inverse) 12%, transparent); color: var(--fg-inverse); }
 
-.dsv-kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); }
+.dsv-kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
 
-.dsv-kanban-col { min-width: 0; background: var(--color-surface-sunken); border-radius: var(--radius-lg); padding: var(--space-3); }
+.dsv-kanban-col { min-width: 0; background: var(--bg-sunken); border-radius: var(--radius-overlay); padding: 0.75rem; }
 
-.dsv-kanban-col h4 { margin: 0 0 var(--space-3); font-size: var(--heading-label); text-transform: uppercase; letter-spacing: var(--letter-spacing-wide); color: var(--color-text-muted); }
+.dsv-kanban-col h4 { margin: 0 0 0.75rem; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--fg-muted); }
 
-.dsv-kanban-card { background: var(--color-surface); border: var(--border-width-thin) solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-3); margin-bottom: var(--space-2); box-shadow: var(--shadow-xs); font-size: var(--font-size-sm); transition: box-shadow var(--motion-hover), transform var(--motion-hover), border-color var(--motion-hover); }
+.dsv-kanban-card { background: var(--bg-surface); border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-surface); padding: 0.75rem; margin-bottom: 0.5rem; box-shadow: var(--shadow-control); font-size: var(--text-sm); transition: box-shadow var(--duration-fast) var(--ease-default), transform var(--duration-fast) var(--ease-default), border-color var(--duration-fast) var(--ease-default); }
 
 /* Cards are not draggable here, so the hover is a quiet surface change rather than the lift an actionable card would promise. */
-.dsv-kanban-card:hover { box-shadow: var(--shadow-sm); border-color: var(--color-border-strong); }
+.dsv-kanban-card:hover { box-shadow: var(--shadow-control); border-color: var(--border-strong); }
 
-.dsv-tag--success { background: var(--color-success-subtle); color: var(--color-success-text); border-color: var(--color-success-border); }
+.dsv-tag--success { background: var(--success-surface); color: var(--success-text); border-color: var(--success-border); }
 
-.dsv-tag--info { background: var(--color-info-subtle); color: var(--color-info-text); border-color: var(--color-info-border); }
+.dsv-tag--info { background: var(--info-surface); color: var(--info-text); border-color: var(--info-border); }
 
-.dsv-chat { display: flex; flex-direction: column; gap: var(--space-3); }
+.dsv-chat { display: flex; flex-direction: column; gap: 0.75rem; }
 
 /* Inline spans ignore the spinner's width/height, so a block box is what makes it render as a circle. */
 .dsv-chat .dsv-spinner { display: inline-block; vertical-align: middle; }
 
-.dsv-bubble { max-width: 70%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); font-size: var(--font-size-sm); line-height: var(--line-height-normal); overflow-wrap: anywhere; }
+.dsv-bubble { max-width: 70%; padding: 0.5rem 0.75rem; border-radius: var(--radius-overlay); font-size: var(--text-sm); line-height: var(--leading-normal); overflow-wrap: anywhere; }
 
-.dsv-bubble--them { background: var(--color-surface-sunken); color: var(--color-text); align-self: flex-start; border-bottom-left-radius: var(--radius-sm); border: var(--border-width-thin) solid var(--color-border-subtle); }
+.dsv-bubble--them { background: var(--bg-sunken); color: var(--fg-default); align-self: flex-start; border-bottom-left-radius: var(--radius-control); border: var(--border-width) solid var(--border-subtle); }
 
-.dsv-bubble--me { background: var(--color-accent); color: var(--color-on-accent); align-self: flex-end; border-bottom-right-radius: var(--radius-sm); box-shadow: var(--shadow-xs); }
+.dsv-bubble--me { background: var(--accent-solid); color: var(--accent-on-solid); align-self: flex-end; border-bottom-right-radius: var(--radius-control); box-shadow: var(--shadow-control); }
 
-.dsv-screen-subnav { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-surface); border-bottom: var(--border-width-thin) solid var(--color-divider); }
+.dsv-screen-subnav { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--bg-surface); border-bottom: var(--border-width) solid var(--border-subtle); }
 
 /* No .dsv-screen-frame wrapper in app (see header) — the subnav is
    static exactly as it rendered inside preview's frame. */
 .dsv-screen-subnav { position: static; }
 
-.dsv-feature-card { border-radius: var(--radius-2xl); }
+.dsv-feature-card { border-radius: var(--radius-overlay); }
 
 /* Product-screen specimen fixes. */
+.dsv-stat {
+  background: var(--card-bg);
+  color: var(--card-fg);
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: var(--card-backdrop);
+  backdrop-filter: var(--card-backdrop);
+}
 .dsv-stat .v { font-variant-numeric: tabular-nums; }
 
 /* Stat deltas are coloured by sentiment, not by arrow direction: a falling
    error rate is good news even though its caret points down. */
-.dsv-stat .d.positive { color: var(--color-success-text); background: var(--color-success-subtle); }
+.dsv-stat .d.positive { color: var(--success-text); background: var(--success-surface); }
 
-.dsv-stat .d.negative { color: var(--color-danger-text); background: var(--color-danger-subtle); }
+.dsv-stat .d.negative { color: var(--danger-text); background: var(--danger-surface); }
 
 .dsv-analytics .dsv-datalist { grid-template-columns: 1fr max-content; }
 
@@ -64,126 +73,127 @@
 
 .dsv-analytics .dsv-num { text-align: right; font-variant-numeric: tabular-nums; }
 
-.dsv-display--serif { font-family: var(--font-serif); }
+.dsv-display--serif { font-family: var(--font-heading); }
 
-.dsv-file-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.dsv-file-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-bottom: var(--border-width) solid var(--border-subtle); }
 
 .dsv-file-row:last-child { border-bottom: 0; }
 
-.dsv-file-row:hover { background: var(--color-hover-overlay); }
+.dsv-file-row:hover { background: var(--bg-interactive); }
 
-.dsv-badge--on-dark { background: color-mix(in srgb, var(--color-neutral-50) 18%, transparent); color: var(--color-neutral-50); border-color: color-mix(in srgb, var(--color-neutral-50) 35%, transparent); }
+.dsv-badge--on-dark { background: color-mix(in srgb, var(--accent-on-solid) 18%, transparent); color: var(--accent-on-solid); border-color: color-mix(in srgb, var(--accent-on-solid) 35%, transparent); }
 
-.dsv-inbox { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 0; border: var(--border-width-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); overflow: hidden; min-height: 320px; }
+.dsv-inbox { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 0; border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-overlay); overflow: hidden; min-height: 320px; }
 
-.dsv-setting-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.dsv-setting-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
 .dsv-setting-row > :last-child { min-width: 0; max-width: 100%; }
 
 .dsv-hero-panel {
-  background: var(--gradient-hero); border-radius: var(--media-radius-xl);
-  padding: var(--section-space-lg) var(--composition-gutter) var(--section-space-md);
-  color: var(--color-neutral-50); text-align: center; position: relative; overflow: clip; isolation: isolate;
-  border: var(--border-width-thin) solid color-mix(in srgb, var(--color-neutral-50) 22%, transparent);
-  box-shadow: var(--shadow-lg), var(--glow-md);
+  box-sizing: border-box; max-width: 100%;
+  background: var(--accent-solid); border-radius: var(--radius-overlay);
+  padding: var(--space-section) var(--space-gap) var(--space-section);
+  color: var(--accent-on-solid); text-align: center; position: relative; overflow: clip; isolation: isolate;
+  border: var(--border-width) solid color-mix(in srgb, var(--accent-on-solid) 22%, transparent);
+  box-shadow: var(--shadow-popover), var(--shadow-surface);
 }
 
 .dsv-hero-panel > * { position: relative; z-index: 1; }
 
 .dsv-hero-grid {
   position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
-  background-image: linear-gradient(color-mix(in srgb, var(--color-neutral-50) 14%, transparent) var(--border-width-thin), transparent var(--border-width-thin)),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-neutral-50) 14%, transparent) var(--border-width-thin), transparent var(--border-width-thin));
-  background-size: var(--space-7) var(--space-7);
-  mask-image: radial-gradient(ellipse 80% 90% at 50% 10%, var(--color-neutral-1000) 30%, transparent 75%);
+  background-image: linear-gradient(color-mix(in srgb, var(--accent-on-solid) 14%, transparent) var(--border-width), transparent var(--border-width)),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-on-solid) 14%, transparent) var(--border-width), transparent var(--border-width));
+  background-size: 1.75rem 1.75rem;
+  mask-image: radial-gradient(ellipse 80% 90% at 50% 10%, var(--fg-default) 30%, transparent 75%);
 }
 
-.dsv-hero-orb { position: absolute; z-index: 0; border-radius: var(--radius-full); pointer-events: none; filter: blur(var(--blur-xl)); }
+.dsv-hero-orb { position: absolute; z-index: 0; border-radius: 9999px; pointer-events: none; filter: blur(16px); }
 
 .dsv-hero-orb--a {
-  width: var(--space-80); height: var(--space-80); top: -120px; left: -80px; opacity: 0.55;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-neutral-50) 65%, transparent), transparent 65%);
+  width: 20rem; height: 20rem; top: -120px; left: -80px; opacity: 0.55;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-on-solid) 65%, transparent), transparent 65%);
 }
 
 .dsv-hero-orb--b {
   width: 380px; height: 380px; bottom: -180px; right: -100px; opacity: 0.45;
-  background: radial-gradient(circle, var(--color-accent-secondary), transparent 65%);
+  background: radial-gradient(circle, var(--info-solid), transparent 65%);
 }
 
-.dsv-hero-panel .dsv-display { color: var(--color-neutral-50); text-wrap: balance; }
+.dsv-hero-panel .dsv-display { color: var(--accent-on-solid); text-wrap: balance; }
 
 /* Container units size the display from the device frame, not the browser viewport, so Phone really previews a phone. */
-.dsv-hero-panel .dsv-display--dlg { font-size: clamp(var(--font-size-4xl), 11cqi, var(--font-size-display-lg)); }
+.dsv-hero-panel .dsv-display--dlg { font-size: clamp(var(--text-3xl), 11cqi, var(--text-3xl)); }
 
 /* Radix ToggleGroup type="single" reports selection via aria-checked/data-state, not aria-pressed. */
-.dsv-segmented button[aria-checked="true"], .dsv-segmented button[data-state="on"] { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-xs); }
+.dsv-segmented button[aria-checked="true"], .dsv-segmented button[data-state="on"] { background: var(--bg-surface); color: var(--fg-default); box-shadow: var(--shadow-control); }
 
-.dsv-hero-panel .dsv-lede { color: color-mix(in srgb, var(--color-neutral-50) 88%, transparent); text-wrap: pretty; }
+.dsv-hero-panel .dsv-lede { color: color-mix(in srgb, var(--accent-on-solid) 88%, transparent); text-wrap: pretty; }
 
 /* Scoped to outrank the base solid button (which would paint accent over the hero's surface fill). */
 .dsv-hero-panel .dsv-hero-cta {
-  background: var(--color-surface); color: var(--color-text);
-  box-shadow: var(--glow-md); transition: box-shadow var(--motion-page), transform var(--motion-page);
+  background: var(--bg-surface); color: var(--fg-default);
+  box-shadow: var(--shadow-surface); transition: box-shadow var(--duration-overlay) var(--ease-default), transform var(--duration-overlay) var(--ease-default);
 }
 
 .dsv-hero-panel .dsv-hero-cta:hover:not(:disabled) {
-  background: var(--color-surface); color: var(--color-text);
-  box-shadow: var(--glow-lg); transform: translateY(calc(-1 * var(--motion-distance-xs)));
+  background: var(--bg-surface); color: var(--fg-default);
+  box-shadow: var(--shadow-popover); transform: translateY(calc(-1 * 2px));
 }
 
 .dsv-hero-panel .dsv-hero-cta:active:not(:disabled) {
-  background: var(--color-surface); color: var(--color-text);
-  transform: scale(var(--motion-scale-active));
+  background: var(--bg-surface); color: var(--fg-default);
+  transform: scale(0.97);
 }
 
 .dsv-hero-panel .dsv-hero-ghost {
-  background: color-mix(in srgb, var(--color-neutral-50) 12%, transparent); border-color: color-mix(in srgb, var(--color-neutral-50) 50%, transparent); color: var(--color-neutral-50);
-  -webkit-backdrop-filter: blur(var(--blur-md)); backdrop-filter: blur(var(--blur-md));
+  background: color-mix(in srgb, var(--accent-on-solid) 12%, transparent); border-color: color-mix(in srgb, var(--accent-on-solid) 50%, transparent); color: var(--accent-on-solid);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 
-.dsv-hero-panel .dsv-hero-ghost:hover { background: color-mix(in srgb, var(--color-neutral-50) 22%, transparent); color: var(--color-neutral-50); }
+.dsv-hero-panel .dsv-hero-ghost:hover { background: color-mix(in srgb, var(--accent-on-solid) 22%, transparent); color: var(--accent-on-solid); }
 
-.dsv-pulse-dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-full); background: var(--color-neutral-50); flex: none; animation: dsv-blink 1.6s var(--ease-in-out) infinite; }
+.dsv-pulse-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--accent-on-solid); flex: none; animation: dsv-blink 1.6s var(--ease-default) infinite; }
 
-.dsv-badge--on-dark .dsv-pulse-dot { background: var(--color-neutral-50); }
+.dsv-badge--on-dark .dsv-pulse-dot { background: var(--accent-on-solid); }
 
 .dsv-hero-stats {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4); margin-top: var(--space-6);
-  font-size: var(--font-size-sm); color: color-mix(in srgb, var(--color-neutral-50) 88%, transparent);
+  gap: 0.5rem 1rem; margin-top: 1.5rem;
+  font-size: var(--text-sm); color: color-mix(in srgb, var(--accent-on-solid) 88%, transparent);
 }
 
-.dsv-hero-stats strong { color: var(--color-neutral-50); font-weight: var(--font-weight-semibold); }
+.dsv-hero-stats strong { color: var(--accent-on-solid); font-weight: 600; }
 
-.dsv-hero-stats-sep { width: var(--space-1); height: var(--space-1); border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-neutral-50) 50%, transparent); flex: none; }
+.dsv-hero-stats-sep { width: 0.25rem; height: 0.25rem; border-radius: 9999px; background: color-mix(in srgb, var(--accent-on-solid) 50%, transparent); flex: none; }
 
 .dsv-hero-img {
-  position: relative; border-radius: var(--radius-2xl); overflow: hidden;
-  background: var(--color-surface-sunken);
-  border: var(--border-width-thin) solid var(--color-border-subtle);
-  box-shadow: var(--shadow-lg);
-  aspect-ratio: var(--media-aspect-wide); min-height: 180px;
+  position: relative; border-radius: var(--radius-overlay); overflow: hidden;
+  background: var(--bg-sunken);
+  border: var(--border-width) solid var(--border-subtle);
+  box-shadow: var(--shadow-popover);
+  aspect-ratio: 16 / 9; min-height: 180px;
 }
 
 .dsv-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .dsv-hero-img::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--color-neutral-1000) 45%, transparent), transparent 55%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--fg-default) 45%, transparent), transparent 55%);
 }
 
 .dsv-hero-img-cap {
-  position: absolute; z-index: 1; left: var(--space-4); right: var(--space-4); bottom: var(--space-4);
-  display: flex; align-items: center; gap: var(--space-3);
-  color: var(--color-neutral-50); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);
-  text-shadow: 0 var(--border-width-thin) var(--blur-md) color-mix(in srgb, var(--color-neutral-1000) 40%, transparent);
+  position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--bg-subtle); font-size: var(--text-sm); font-weight: 500;
+  text-shadow: 0 var(--border-width) 8px color-mix(in srgb, var(--fg-default) 40%, transparent);
 }
 
 .dsv-feature-ico {
-  width: var(--size-icon-xl); height: var(--size-icon-xl); border-radius: var(--radius-md);
+  width: 32px; height: 32px; border-radius: var(--radius-surface);
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--color-accent-subtle); color: var(--color-accent-text);
-  border: var(--border-width-thin) solid var(--color-accent-border);
+  background: var(--accent-subtle); color: var(--accent-text);
+  border: var(--border-width) solid var(--accent-border);
 }
 
 /* Ported from preview's responsive rules for the same classes, rewritten as

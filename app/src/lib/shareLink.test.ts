@@ -24,8 +24,8 @@ function bundledCss(slug: string): { name: string; css: string } {
 }
 
 describe("shareLink round-trip (issue #337)", () => {
-  it("round-trips perp-ultra-v2's CSS token-for-token within the embed limit", async () => {
-    const { name, css } = bundledCss("perp-ultra-v2");
+  it("round-trips hydrogen-swiss's CSS token-for-token within the embed limit", async () => {
+    const { name, css } = bundledCss("hydrogen-swiss");
     const encoded = await encode({ name, css });
     expect(encoded.length).toBeLessThanOrEqual(SHARE_EMBED_LIMIT);
     expect(encoded.length).toBeLessThanOrEqual(7000);

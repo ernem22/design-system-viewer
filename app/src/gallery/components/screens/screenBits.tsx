@@ -2,8 +2,8 @@ import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import * as Separator from "@radix-ui/react-separator";
 import { contrastRatio } from "../../../../../src/core/contrast.js";
 
-const INK_WHITE = "var(--color-white)";
-const INK_BLACK = "var(--color-neutral-1000)";
+const INK_WHITE = "var(--bg-surface)";
+const INK_BLACK = "var(--fg-default)";
 
 // Avatar fills come from the inspected system's chart tokens, so white is not
 // safe for every palette (chart-2..4 and chart-8 fail AA against white). The
@@ -126,7 +126,7 @@ export function Avat({
   decorative?: boolean;
 }) {
   const chartIndex = avatarChartIndex(name);
-  const fill = `var(--color-chart-${chartIndex})`;
+  const fill = `var(--chart-${((chartIndex - 1) % 6) + 1})`;
   const rev = useSyncExternalStore(subscribeRevision, getRevision, getRevision);
   const ink = useMemo(() => measureInk(fill, rev), [fill, rev]);
   return (
@@ -147,9 +147,9 @@ export function Avat({
 
 export function ScreenSep({ children }: { children: ReactNode }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
       <Separator.Root className="dsv-sep" style={{ flex: 1, margin: 0 }} />
-      <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+      <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
         {children}
       </span>
       <Separator.Root className="dsv-sep" style={{ flex: 1, margin: 0 }} />

@@ -8,19 +8,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-surface);
-  border-bottom: var(--border-width-thin) solid var(--color-divider);
-  color: var(--color-text);
-  font-family: var(--font-sans);
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-surface);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  color: var(--fg-default);
+  font-family: var(--font-body);
   font-size: var(--app-font-size-sm);
 }
 
 .app-shared-banner-text {
   flex: 1 1 auto;
   min-width: 0;
-  font-weight: var(--font-weight-semibold);
+  font-weight: 600;
 }
 
 .app-shared-banner-name {
@@ -36,24 +36,24 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
 }
 
 .app-shared-banner-btn {
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-md);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-surface);
   background: none;
-  border: var(--border-width-thin) solid transparent;
-  color: var(--color-text-secondary);
-  font-family: var(--font-sans);
+  border: var(--border-width) solid transparent;
+  color: var(--fg-muted);
+  font-family: var(--font-body);
   font-size: var(--app-font-size-sm);
   cursor: pointer;
   transition: transform var(--app-duration-fast) var(--app-ease-out);
 }
 
 .app-shared-banner-btn:hover {
-  background: var(--color-hover-overlay);
-  color: var(--color-text);
+  background: var(--bg-interactive);
+  color: var(--fg-default);
 }
 
 .app-shared-banner-btn:active:not(:disabled) {
@@ -61,35 +61,35 @@
 }
 
 .app-shared-banner-btn:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .app-shared-banner-btn--primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: var(--accent-on-solid);
 }
 
 .app-shared-banner-btn--primary:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: var(--color-on-accent);
+  background: var(--accent-solid-hover);
+  border-color: var(--accent-solid-hover);
+  color: var(--accent-on-solid);
 }
 
 .app-shared-banner-btn--primary:active:not(:disabled) {
-  background: var(--color-accent-active);
-  border-color: var(--color-accent-active);
+  background: var(--accent-solid-hover);
+  border-color: var(--accent-solid-hover);
 }
 
 .app-shared-banner-btn--secondary {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  color: var(--color-text);
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--fg-default);
 }
 
 .app-shared-banner-btn--secondary:hover {
-  background: var(--color-hover-overlay);
+  background: var(--bg-interactive);
 }
 
 @media (prefers-reduced-motion: reduce) {

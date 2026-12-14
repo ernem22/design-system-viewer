@@ -299,13 +299,13 @@ describe("CompareRail coverage badge below 100% only (#325)", () => {
     expect(el.textContent).not.toContain("100%");
     const pills = [...el.querySelectorAll(".cmp-pct")];
     expect(pills).toHaveLength(1);
-    expect(pills[0].textContent).toBe("32%");
-    expect(pills[0].getAttribute("title")).toContain("432");
+    expect(pills[0].textContent).toBe("52%");
+    expect(pills[0].getAttribute("title")).toContain("263");
     // The pill sits on the figma catalogue row, not on the complete row.
     const figmaRow = [...el.querySelectorAll(".cmp-rail-systems .cmp-chip")].find((c) =>
       c.textContent?.includes("Figma"),
     )!;
-    expect(figmaRow.querySelector(".cmp-pct")?.textContent).toBe("32%");
+    expect(figmaRow.querySelector(".cmp-pct")?.textContent).toBe("52%");
     const fullRow = [...el.querySelectorAll(".cmp-rail-systems .cmp-chip")].find((c) =>
       c.textContent?.includes("Perp Ultra v2"),
     )!;

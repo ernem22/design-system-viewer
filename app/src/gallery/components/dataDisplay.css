@@ -1,10 +1,15 @@
 /* Data display section — ported from preview/src/styles/components.css. */
-.dsv-check--static { width: var(--size-icon-md); height: var(--size-icon-md); }
+.dsv-check--static { width: 20px; height: 20px; }
 
 .dsv-check--static[data-state="unchecked"] svg { visibility: hidden; }
 
 .dsv-neutral-chip {
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  font-size: var(--font-size-xs); font-family: var(--font-mono);
-  color: var(--color-text-secondary);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: var(--text-xs); font-family: var(--font-mono);
+  color: var(--fg-muted);
+}
+
+.dsv-table input[type="checkbox"] {
+  accent-color: var(--accent-solid);
+  cursor: pointer;
 }

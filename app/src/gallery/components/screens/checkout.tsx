@@ -34,13 +34,13 @@ export default function CheckoutBody() {
       style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-        gap: "var(--space-5)",
+        gap: "1.25rem",
         maxWidth: 720,
         margin: "0 auto",
       }}
     >
       <div className="dsv-card" style={{ minWidth: 0 }}>
-        <h3 style={{ margin: "0 0 var(--space-4)", fontSize: "var(--font-size-lg)" }}>Payment</h3>
+        <h3 style={{ margin: "0 0 1rem", fontSize: "var(--text-lg)" }}>Payment</h3>
         <div className="dsv-stack">
           <Field label="Name on card" id={`${id}c-name`}>
             <input
@@ -63,7 +63,7 @@ export default function CheckoutBody() {
               aria-invalid={invalid || undefined}
             />
           </Field>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--space-3)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "0.75rem" }}>
             <Field label="Expiry" id={`${id}c-exp`}>
               <input
                 id={`${id}c-exp`}
@@ -87,7 +87,7 @@ export default function CheckoutBody() {
               />
             </Field>
           </div>
-          <p className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+          <p className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
             Shipping to 221B Baker Street, London NW1 6XE
           </p>
           <label className="dsv-control-label">
@@ -104,9 +104,9 @@ export default function CheckoutBody() {
         <div className="dsv-card">
           <div
             style={{
-              fontSize: "var(--font-size-sm)",
-              fontWeight: "var(--font-weight-medium)",
-              marginBottom: "var(--space-3)",
+              fontSize: "var(--text-sm)",
+              fontWeight: "500",
+              marginBottom: "0.75rem",
             }}
           >
             Order summary
@@ -122,17 +122,17 @@ export default function CheckoutBody() {
           <Separator.Root className="dsv-sep" />
           <div
             className="dsv-inline"
-            style={{ justifyContent: "space-between", fontWeight: "var(--font-weight-semibold)" }}
+            style={{ justifyContent: "space-between", fontWeight: "600" }}
           >
             <span>Total</span>
             <span>₺302.40</span>
           </div>
-          <Button type="submit" size="lg" disabled={processing} style={{ width: "100%", marginTop: "var(--space-4)" }}>
+          <Button type="submit" size="lg" disabled={processing} style={{ width: "100%", marginTop: "1rem" }}>
             {processing ? "Processing…" : "Pay"}
           </Button>
           <p
             className="dsv-muted"
-            style={{ fontSize: "var(--font-size-xs)", textAlign: "center", marginTop: "var(--space-2)" }}
+            style={{ fontSize: "var(--text-xs)", textAlign: "center", marginTop: "0.5rem" }}
           >
             Secure with 256-bit SSL
           </p>

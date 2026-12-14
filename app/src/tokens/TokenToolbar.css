@@ -3,14 +3,14 @@
 .tok-toolbar {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
 .tok-search {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 0.75rem;
 }
 
 .tok-filter-wrap {
@@ -21,25 +21,25 @@
 
 .tok-search-ico {
   position: absolute;
-  left: var(--space-3);
-  color: var(--color-text-muted);
+  left: 0.75rem;
+  color: var(--fg-muted);
   pointer-events: none;
 }
 
 .tok-filter {
-  height: var(--space-8);
-  padding-left: var(--space-8);
-  padding-right: var(--space-8);
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-md);
-  background: var(--color-input-bg);
-  color: var(--color-input-text);
-  font-size: var(--font-size-sm);
+  height: 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-surface);
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font-size: var(--text-sm);
   min-width: 220px;
 }
 
 .tok-filter::placeholder {
-  color: var(--color-input-placeholder);
+  color: var(--input-placeholder);
 }
 
 /* Only the custom × clears the filter; hide the native search cancel so the
@@ -49,33 +49,33 @@
 }
 
 .tok-filter:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-filter-clear {
   position: absolute;
-  right: var(--space-2);
+  right: 0.5rem;
   border: none;
   background: none;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
+  color: var(--fg-muted);
+  font-size: var(--text-lg);
   cursor: pointer;
   line-height: 1;
-  padding: 0 var(--space-1);
+  padding: 0 0.25rem;
 }
 
 .tok-filter-clear:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-inline {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -83,11 +83,11 @@
 .tok-check {
   appearance: none;
   margin: 0;
-  width: var(--space-4);
-  height: var(--space-4);
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-input-bg);
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,37 +96,37 @@
 }
 
 .tok-check[data-state="checked"] {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
 }
 
 .tok-check:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-check-indicator {
   display: flex;
-  color: var(--color-on-accent);
+  color: var(--accent-on-solid);
 }
 
 .tok-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
   margin-left: auto;
 }
 
 .tok-btn {
-  height: var(--space-8);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
+  color: var(--fg-default);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
   /* No double-tap zoom delay on touch: the button fires on the first tap. */
@@ -134,7 +134,7 @@
 }
 
 .tok-btn:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--border-strong);
 }
 
 .tok-btn:disabled {
@@ -143,17 +143,17 @@
 }
 
 .tok-btn:disabled:hover {
-  border-color: var(--color-border);
+  border-color: var(--border-default);
 }
 
 .tok-btn:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-btn[data-state="on"] {
-  background: var(--color-accent-subtle);
-  border-color: var(--color-accent-border);
+  background: var(--accent-subtle);
+  border-color: var(--accent-border);
 }
 
 /* Segmented Gallery/Schema view switch (issue #312): a bordered container
@@ -165,23 +165,23 @@
 .tok-view-switch {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  margin-inline-end: var(--space-2);
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
+  margin-inline-end: 0.5rem;
 }
 
 .tok-view-item {
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--color-text-muted);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  padding: var(--space-1) var(--space-3);
+  color: var(--fg-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
   cursor: pointer;
   white-space: nowrap;
   /* No double-tap zoom delay on touch: the item fires on the first tap. */
@@ -189,34 +189,34 @@
 }
 
 .tok-view-item:hover {
-  color: var(--color-text);
+  color: var(--fg-default);
 }
 
 .tok-view-item[data-state="on"] {
-  background: var(--color-accent-subtle);
-  color: var(--color-text);
+  background: var(--accent-subtle);
+  color: var(--fg-default);
 }
 
 .tok-view-item:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 /* --color-danger is a fill token: on --color-surface-raised it fell below AA
    (perp-ultra-v2 2.84:1). The danger text token on its designed -subtle
    surface is the same pairing #88 used for the gallery's error text. */
 .tok-btn-danger {
-  color: var(--color-danger-text);
-  background: var(--color-danger-subtle);
+  color: var(--danger-text);
+  background: var(--danger-surface);
 }
 
 .tok-menu {
   min-width: 200px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-overlay);
-  padding: var(--space-1);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
+  padding: 0.25rem;
+  box-shadow: var(--shadow-surface);
   z-index: var(--z-modal);
   /* long previews (missing list, warnings) must scroll, not overflow */
   max-height: 90vh;
@@ -226,29 +226,29 @@
 .tok-menu-item {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  color: var(--fg-default);
   cursor: pointer;
 }
 
 .tok-menu-item code {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
 }
 
 .tok-menu-item[data-highlighted] {
-  background: var(--color-accent-subtle);
+  background: var(--accent-subtle);
 }
 
 .tok-dialog-overlay {
   position: fixed;
   inset: 0;
-  background: var(--color-scrim);
+  background: var(--bg-scrim);
   z-index: var(--z-overlay);
   /* Wheel/touch chains must stop at the modal, not scroll the page behind. */
   overscroll-behavior: contain;
@@ -260,15 +260,15 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: min(420px, 92vw);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-overlay);
+  background: var(--bg-surface);
   /* Head / scrolling body / fixed foot. The frame clips (never scrolls), so
      the title and the actions stay put while only the middle scrolls. */
   padding: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-surface);
   z-index: var(--z-modal);
   max-height: 90vh;
   overflow: clip;
@@ -277,7 +277,7 @@
 
 .tok-dialog-head {
   flex: none;
-  padding: var(--space-5) var(--space-5) 0;
+  padding: 1.25rem 1.25rem 0;
 }
 
 .tok-dialog-body {
@@ -285,60 +285,60 @@
   flex-direction: column;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-3) var(--space-5);
+  padding: 0.75rem 1.25rem;
   overscroll-behavior: contain;
 }
 
 .tok-dialog-title {
-  margin: 0 0 var(--space-1);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
+  margin: 0 0 0.25rem;
+  font-size: var(--text-base);
+  font-weight: 600;
 }
 
 /* The close affordance sits outside the scrolling body, pinned to the
    frame's top-right corner. */
 .tok-dialog-close {
   position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  width: var(--space-7);
-  height: var(--space-7);
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
+  color: var(--fg-muted);
+  font-size: var(--text-lg);
   line-height: 1;
   cursor: pointer;
 }
 
 .tok-dialog-close:hover {
-  background: var(--color-hover-overlay);
-  color: var(--color-text);
+  background: var(--bg-interactive);
+  color: var(--fg-default);
 }
 
 .tok-dialog-close:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-dialog-desc {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  margin: 0 0 1rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
 }
 
 .tok-dialog-actions {
   flex: none;
   display: flex;
   justify-content: flex-end;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-5) var(--space-5);
-  border-top: 1px solid var(--color-border-subtle);
-  background: var(--color-surface-overlay);
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
 }
 
 /* Shared dialog language: wide layout, name/css fields, live preview and
@@ -352,95 +352,95 @@
 .tok-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  margin-bottom: var(--space-3);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
 }
 
 .tok-input,
 .tok-textarea {
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-md);
-  background: var(--color-input-bg);
-  color: var(--color-input-text);
-  font-size: var(--font-size-sm);
-  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-surface);
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font-size: var(--text-sm);
+  padding: 0.5rem 0.75rem;
   width: 100%;
   box-sizing: border-box;
 }
 
 .tok-textarea {
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
+  font-size: var(--text-xs);
   resize: vertical;
 }
 
 .tok-input:focus-visible,
 .tok-textarea:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .tok-dialog-meta {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  margin: 0 0 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
 }
 
 .tok-dialog-error {
-  margin: 0 0 var(--space-3);
-  font-size: var(--font-size-sm);
-  color: var(--color-danger);
+  margin: 0 0 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--danger-solid);
 }
 
 .tok-btn-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: var(--accent-on-solid);
 }
 
 .tok-dialog-preview {
-  margin: 0 0 var(--space-3);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  margin: 0 0 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
 }
 
 .tok-dialog-preview .ok {
-  color: var(--color-success-text);
+  color: var(--success-text);
 }
 
 .tok-dialog-preview .warn {
-  color: var(--color-warning-text);
+  color: var(--warning-text);
 }
 
 .tok-dialog-preview details {
-  margin-top: var(--space-2);
+  margin-top: 0.5rem;
 }
 
 .tok-dialog-preview summary {
   cursor: pointer;
-  font-weight: var(--font-weight-medium);
+  font-weight: 500;
 }
 
 .tok-dialog-preview code {
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  color: var(--color-warning-text);
-  margin-inline-end: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--warning-text);
+  margin-inline-end: 0.5rem;
 }
 
 .tok-dialog-row {
   display: flex;
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
   flex-wrap: wrap;
 }
 
 .tok-dialog-grp {
-  margin-top: var(--space-2);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-secondary);
+  margin-top: 0.5rem;
+  font-weight: 500;
+  color: var(--fg-muted);
 }
 
 .tok-source {
@@ -456,39 +456,39 @@
 .tok-segment {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
   margin-inline-end: auto;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
 }
 
 .tok-seg {
   display: inline-flex;
   padding: 2px;
   gap: 2px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
 }
 
 .tok-seg-item {
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  padding: var(--space-1) var(--space-2);
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+  padding: 0.25rem 0.5rem;
   cursor: pointer;
 }
 
 .tok-seg-item[data-state="on"] {
-  background: var(--color-accent-subtle);
-  color: var(--color-text);
+  background: var(--accent-subtle);
+  color: var(--fg-default);
 }
 
 .tok-seg-item:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 /* Narrow viewport (issue #311): the toolbar wraps onto as many lines as
@@ -500,14 +500,14 @@
 @media (max-width: 600px) {
   .tok-toolbar {
     flex-wrap: wrap;
-    row-gap: var(--space-2);
+    row-gap: 0.5rem;
   }
 
   .tok-search {
     flex: 1 1 100%;
     flex-wrap: wrap;
     min-width: 0;
-    row-gap: var(--space-2);
+    row-gap: 0.5rem;
   }
 
   .tok-filter-wrap {
@@ -525,6 +525,6 @@
     margin-left: 0;
     flex-wrap: wrap;
     min-width: 0;
-    row-gap: var(--space-2);
+    row-gap: 0.5rem;
   }
 }

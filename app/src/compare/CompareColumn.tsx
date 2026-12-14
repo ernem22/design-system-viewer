@@ -2,6 +2,7 @@ import { Suspense, useState } from "react";
 import type { CSSProperties } from "react";
 import { CompareIdPrefixContext, InCompareContext, PortalContainerContext } from "../gallery/ui.tsx";
 import { REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
+import { isDarkTokenMap } from "../../../src/core/compiler.js";
 import type { ComparableOption } from "./registry.tsx";
 
 /** One column = one CSS-variable scope. Radix `*.Portal` content (selects,
@@ -47,17 +48,17 @@ export function CompareColumn({
       </InCompareContext.Provider>
     </CompareIdPrefixContext.Provider>
   );
-  // Re-substitute the head role inside this column's scope. `--heading-column`
-  // is aliased to `--font-size-lg` at :root, so it computes once there (18px)
-  // and every column inherits that fixed px; declaring it on this element makes
-  // it re-resolve against this column's own type scale (issue #117). Kept
-  // inline, not in compare.css, so no stylesheet redeclares a heading role.
-  const columnStyle = { ...style, "--heading-column": "var(--font-size-lg)" } as CSSProperties;
+  const styleMap = new Map<string, string>();
+  for (const [k, v] of Object.entries(style as Record<string, unknown>)) {
+    if (k.startsWith("--") && typeof v === "string") styleMap.set(k, v);
+  }
+  const colorScheme = isDarkTokenMap(styleMap) ? "dark" : "light";
+  const columnStyle = { ...style, colorScheme } as CSSProperties;
 
   return (
     <section className="cmp-col" style={columnStyle}>
       <h3 className="cmp-col-head">
-        <span className="cmp-swatch" aria-hidden="true" style={{ background: "var(--color-accent)" }} />
+        <span className="cmp-swatch" aria-hidden="true" style={{ background: "var(--accent-solid)" }} />
         {name}
         {reference && <span className="cmp-ref-marker">Reference</span>}
         {pct != null && pct < 100 && (

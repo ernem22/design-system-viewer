@@ -20,13 +20,10 @@ export const KIND_LABELS: Record<TokenGroupKind, string> = {
   shadow: "Shadow",
   motion: "Motion",
   number: "Number",
+  component: "Components",
   raw: "Other",
 };
 
-/** Gallery + rail group order: the palette first, component/raw groups last.
-   Stored systems (e.g. perp-ultra-v2) keep component groups first, so the
-   view sorts by kind once in the `groups` memo instead of following stored
-   order. */
 const KIND_ORDER: readonly TokenGroupKind[] = [
   "color",
   "type",
@@ -34,6 +31,7 @@ const KIND_ORDER: readonly TokenGroupKind[] = [
   "shadow",
   "motion",
   "number",
+  "component",
   "raw",
 ];
 
@@ -44,7 +42,8 @@ const KIND_RANK: Record<TokenGroupKind, number> = {
   shadow: 3,
   motion: 4,
   number: 5,
-  raw: 6,
+  component: 6,
+  raw: 7,
 };
 
 export interface CoverageGroup {

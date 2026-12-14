@@ -1,82 +1,82 @@
 /* Product patterns section — ported from preview/src/styles/components.css. */
-.dsv-well { background: var(--color-surface-sunken); box-shadow: var(--shadow-inner); border-radius: var(--radius-md); padding: var(--space-4); }
+.dsv-well { background: var(--bg-sunken); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08); border-radius: var(--radius-surface); padding: 1rem; }
 
-.dsv-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-0-5); max-width: 320px; }
+.dsv-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.125rem; max-width: 320px; }
 
 /* The token pair lives on the base class: a bare <button> otherwise keeps the
    UA buttonface background + buttontext colour, which stop tracking the dark
    variant the moment a selected/range token paints a themed background. */
-.dsv-cal-day { aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; font-size: var(--font-size-sm); color: var(--color-text); background: var(--color-surface); border-radius: var(--radius-md); cursor: pointer; border: var(--border-width-thin) solid transparent; }
+.dsv-cal-day { aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; font-size: var(--text-sm); color: var(--fg-default); background: var(--bg-surface); border-radius: var(--radius-surface); cursor: pointer; border: var(--border-width) solid transparent; }
 
-.dsv-cal-day:hover { background: var(--color-hover-overlay); }
+.dsv-cal-day:hover { background: var(--bg-interactive); }
 
-.dsv-cal-day:active { background: var(--color-active-overlay); }
+.dsv-cal-day:active { background: var(--bg-interactive-hover); }
 
-.dsv-cal-day.is-today { border-color: var(--color-accent); }
+.dsv-cal-day.is-today { border-color: var(--accent-solid); }
 
-.dsv-cal-day.is-range { background: var(--color-accent-subtle); border-radius: var(--radius-none); }
+.dsv-cal-day.is-range { background: var(--accent-subtle); border-radius: 0px; }
 
-.dsv-cal-day.is-selected { background: var(--color-selected); border-color: var(--color-accent-border); font-weight: var(--font-weight-semibold); }
+.dsv-cal-day.is-selected { background: var(--accent-subtle); border-color: var(--accent-border); font-weight: 600; }
 
-.dsv-cal-head { font-size: var(--font-size-xs); color: var(--color-text-muted); text-align: center; padding: var(--space-1) 0; }
+.dsv-cal-head { font-size: var(--text-xs); color: var(--fg-muted); text-align: center; padding: 0.25rem 0; }
 
-.dsv-stepper { display: inline-flex; align-items: center; border: var(--input-border-width) solid var(--color-border); border-radius: var(--input-radius); overflow: hidden; background: var(--color-surface); }
+.dsv-stepper { display: inline-flex; align-items: center; border: var(--border-width) solid var(--border-default); border-radius: var(--input-radius); overflow: hidden; background: var(--bg-surface); }
 /* The input inside has no border of its own and overflow:hidden clips its
    outline, so the container carries the focus cue instead. */
 .dsv-stepper:focus-within {
-  border-color: var(--color-accent-border);
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  border-color: var(--accent-border);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
-.dsv-stepper button { width: var(--input-height-md); height: var(--input-height-md); background: none; border: none; font-size: var(--font-size-lg); cursor: pointer; color: var(--color-input-text); }
+.dsv-stepper button { width: var(--control-h-md); height: var(--control-h-md); background: none; border: none; font-size: var(--text-lg); cursor: pointer; color: var(--input-fg); }
 
-.dsv-stepper button:hover { background: var(--color-hover-overlay); }
+.dsv-stepper button:hover { background: var(--bg-interactive); }
 
-.dsv-stepper button:active { background: var(--color-active-overlay); }
+.dsv-stepper button:active { background: var(--bg-interactive-hover); }
 
-.dsv-stepper input { width: var(--space-16); text-align: center; border: none; background: transparent; font: inherit; color: var(--color-text); }
+.dsv-stepper input { width: 4rem; text-align: center; border: none; background: transparent; font: inherit; color: var(--fg-default); }
 
-.dsv-rating { display: inline-flex; gap: var(--space-0-5); }
+.dsv-rating { display: inline-flex; gap: 0.125rem; }
 
 /* Empty stars are the control's boundary, not decoration: --color-border-strong
    sits under 3:1 on the surface, so use the muted text token instead. */
-.dsv-rating button { background: none; border: none; cursor: pointer; color: var(--color-text-muted); padding: var(--space-0-5); border-radius: var(--radius-sm); transition: transform var(--motion-hover), color var(--motion-hover); }
+.dsv-rating button { background: none; border: none; cursor: pointer; color: var(--fg-muted); padding: 0.125rem; border-radius: var(--radius-control); transition: transform var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default); }
 
-.dsv-rating button:hover { transform: scale(1.15); color: var(--color-warning); }
+.dsv-rating button:hover { transform: scale(1.15); color: var(--warning-solid); }
 
-.dsv-rating button.is-on { color: var(--color-warning); }
+.dsv-rating button.is-on { color: var(--warning-solid); }
 
 .dsv-rating button.is-on svg { fill: currentColor; }
 
-.dsv-tree { list-style: none; margin: 0; padding: 0; font-size: var(--font-size-sm); }
+.dsv-tree { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
 
-.dsv-tree ul { list-style: none; margin: 0; padding-left: var(--space-5); border-left: var(--border-width-thin) solid var(--color-border-subtle); margin-left: var(--space-2); }
+.dsv-tree ul { list-style: none; margin: 0; padding-left: 1.25rem; border-left: var(--border-width) solid var(--border-subtle); margin-left: 0.5rem; }
 
-.dsv-tree-row { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); cursor: pointer; }
+.dsv-tree-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-surface); cursor: pointer; }
 
-.dsv-tree-row:hover { background: var(--color-hover-overlay); }
+.dsv-tree-row:hover { background: var(--bg-interactive); }
 
-.dsv-tree-row:active { background: var(--color-active-overlay); }
+.dsv-tree-row:active { background: var(--bg-interactive-hover); }
 
-.dsv-tree-row.is-selected { background: var(--color-selected); }
+.dsv-tree-row.is-selected { background: var(--accent-subtle); }
 
-.dsv-dropzone { border: var(--border-width-thick) dashed var(--color-border-strong); border-radius: var(--radius-lg); padding: var(--space-8); text-align: center; color: var(--color-text-muted); background: var(--color-surface); cursor: pointer; transition: border-color var(--motion-hover), background var(--motion-hover), color var(--motion-hover), transform var(--motion-hover); }
+.dsv-dropzone { border: var(--border-width-strong) dashed var(--border-strong); border-radius: var(--radius-overlay); padding: 2rem; text-align: center; color: var(--fg-muted); background: var(--bg-surface); cursor: pointer; transition: border-color var(--duration-fast) var(--ease-default), background var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default), transform var(--duration-fast) var(--ease-default); }
 
-.dsv-dropzone:hover { border-color: var(--color-accent-border); color: var(--color-text); }
+.dsv-dropzone:hover { border-color: var(--accent-border); color: var(--fg-default); }
 
-.dsv-dropzone.is-over { border-color: var(--color-accent); background: var(--color-accent-subtle); color: var(--color-accent-text); }
+.dsv-dropzone.is-over { border-color: var(--accent-solid); background: var(--accent-subtle); color: var(--accent-text); }
 
-.dsv-dropzone.is-done { border-style: solid; border-color: var(--color-success-border); }
+.dsv-dropzone.is-done { border-style: solid; border-color: var(--success-border); }
 
-.dsv-chart-bar { background: var(--color-accent-muted); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.dsv-chart-bar { background: var(--accent-subtle-hover); border-radius: var(--radius-control) var(--radius-control) 0 0; }
 
-.dsv-chart-bar--hot { background: var(--color-accent); }
+.dsv-chart-bar--hot { background: var(--accent-solid); }
 
-.dsv-kbd-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+.dsv-kbd-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 
-.dsv-kbd-table td { padding: var(--space-2) var(--space-3); border-bottom: var(--border-width-thin) solid var(--color-border-subtle); }
+.dsv-kbd-table td { padding: 0.5rem 0.75rem; border-bottom: var(--border-width) solid var(--border-subtle); }
 
-.dsv-tree-row > svg:first-child { transition: transform var(--duration-fast) var(--ease-out); }
+.dsv-tree-row > svg:first-child { transition: transform var(--duration-fast) var(--ease-default); }
 
 .dsv-tree-row.is-open > svg:first-child { transform: rotate(90deg); }

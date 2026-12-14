@@ -132,7 +132,7 @@ export default function NavExtrasBody() {
       </Demo>
 
       <Demo title="Footer links">
-        <div className="dsv-inline" style={{ gap: "var(--space-4)", fontSize: "var(--font-size-sm)" }}>
+        <div className="dsv-inline" style={{ gap: "1rem", fontSize: "var(--text-sm)" }}>
           <a className="dsv-link" href="#nav-extras">
             Docs
           </a>
@@ -142,7 +142,7 @@ export default function NavExtrasBody() {
           <a className="dsv-link" href="#nav-extras">
             Status
           </a>
-          <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+          <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
             © 2026 Acme
           </span>
         </div>

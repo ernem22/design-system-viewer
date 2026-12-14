@@ -26,7 +26,7 @@ export default function TeamBody() {
   const [error, setError] = useState<string>();
   return (
     <div style={{ maxWidth: 640, margin: "0 auto" }}>
-      <div className="dsv-inline" style={{ justifyContent: "space-between", marginBottom: "var(--space-4)" }}>
+      <div className="dsv-inline" style={{ justifyContent: "space-between", marginBottom: "1rem" }}>
         <div
           className="dsv-avatar-group"
           role="group"
@@ -81,7 +81,7 @@ export default function TeamBody() {
                     }}
                   />
                 </Field>
-                <div className="dsv-modal-actions" style={{ marginTop: "var(--space-5)" }}>
+                <div className="dsv-modal-actions" style={{ marginTop: "1.25rem" }}>
                   <Dialog.Close asChild>
                     <Button variant="ghost">Cancel</Button>
                   </Dialog.Close>

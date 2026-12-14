@@ -78,14 +78,14 @@ describe("inspector read state (unified edit model)", () => {
     expect(el.querySelector(".tok-inspector-name")?.textContent).toBe(selected.name);
     expect(el.querySelector(".tok-inspector-value")?.textContent).toBe(selected.value);
     expect(button(el, "Edit"), "Edit action renders").not.toBeUndefined();
-    expect(button(el, "Copy `--name: value;`"), "Copy renders").not.toBeUndefined();
+    expect(button(el, "Copy declaration"), "Copy renders").not.toBeUndefined();
     expect(el.querySelector(".tok-edit-form"), "no form in read state").toBeNull();
   });
 
   it("keeps the existing Copy button", async () => {
     const copyToken = vi.fn();
     const el = await renderProps(viewFor({ copyToken } as Partial<TokensViewModel>), () => {});
-    await click(button(el, "Copy `--name: value;`"));
+    await click(button(el, "Copy declaration"));
     expect(copyToken).toHaveBeenCalledWith(selected);
   });
 

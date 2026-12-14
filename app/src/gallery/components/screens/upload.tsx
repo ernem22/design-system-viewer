@@ -29,47 +29,47 @@ export default function UploadBody() {
         />
         <div
           style={{
-            border: "var(--border-width-thick) dashed var(--color-border-strong)",
-            borderRadius: "var(--radius-lg)",
-            padding: "var(--space-8)",
+            border: "var(--border-width-strong) dashed var(--border-strong)",
+            borderRadius: "var(--radius-overlay)",
+            padding: "2rem",
             textAlign: "center",
-            color: "var(--color-text-muted)",
+            color: "var(--fg-muted)",
           }}
         >
           <span
             className="glyph"
             style={{
               display: "inline-flex",
-              width: "var(--space-12)",
-              height: "var(--space-12)",
-              borderRadius: "var(--radius-full)",
-              background: "var(--color-surface-sunken)",
+              width: "3rem",
+              height: "3rem",
+              borderRadius: "9999px",
+              background: "var(--bg-sunken)",
               alignItems: "center",
               justifyContent: "center",
-              marginBottom: "var(--space-3)",
+              marginBottom: "0.75rem",
             }}
           >
             <Icon name="plus" size={20} />
           </span>
-          <div style={{ fontSize: "var(--font-size-sm)", marginBottom: "var(--space-3)" }}>
+          <div style={{ fontSize: "var(--text-sm)", marginBottom: "0.75rem" }}>
             Drag files here or choose them below.
           </div>
           <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
             Browse files
           </Button>
         </div>
-        <div className="dsv-stack" style={{ marginTop: "var(--space-4)", gap: "var(--space-3)" }}>
+        <div className="dsv-stack" style={{ marginTop: "1rem", gap: "0.75rem" }}>
           {files.map(([name, size, pct]) => (
             <div key={name}>
               <div
                 className="dsv-inline"
-                style={{ justifyContent: "space-between", fontSize: "var(--font-size-sm)" }}
+                style={{ justifyContent: "space-between", fontSize: "var(--text-sm)" }}
               >
                 <span className="dsv-inline">
                   <Icon name="file" size={14} /> {name}
                 </span>
-                <span className="dsv-inline" style={{ gap: "var(--space-2)" }}>
-                  <span className="dsv-muted" style={{ fontSize: "var(--font-size-xs)" }}>
+                <span className="dsv-inline" style={{ gap: "0.5rem" }}>
+                  <span className="dsv-muted" style={{ fontSize: "var(--text-xs)" }}>
                     {pct === 100 ? size : `${pct}%`}
                   </span>
                   {pct < 100 && (
@@ -88,13 +88,13 @@ export default function UploadBody() {
                 className="dsv-progress"
                 value={pct}
                 aria-label={`Upload progress for ${name}`}
-                style={{ width: "100%", marginTop: "var(--space-1)" }}
+                style={{ width: "100%", marginTop: "0.25rem" }}
               >
                 <Progress.Indicator
                   className="dsv-progress-indicator"
                   style={{
                     transform: `scaleX(${pct / 100})`,
-                    background: pct === 100 ? "var(--color-success)" : "var(--color-accent)",
+                    background: pct === 100 ? "var(--success-solid)" : "var(--accent-solid)",
                   }}
                 />
               </Progress.Root>

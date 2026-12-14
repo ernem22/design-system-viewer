@@ -34,6 +34,20 @@ const isColorValue = (v: string) => /^(#|rgb|hsl|oklch|color\(|color-mix)/i.test
 const shortValue = (v: string, max = 30) => (v.length > max ? v.slice(0, max - 1) + "…" : v);
 const hexOf = (v: string) => (/^#[0-9a-f]{6}$/i.test(v.trim()) ? v.trim() : "#888888");
 
+function resolveChain(name: string, valueOf: (n: string) => string): string {
+  let cur = valueOf(name);
+  const seen = new Set<string>([name]);
+  for (let i = 0; i < 8 && cur; i++) {
+    const m = cur.trim().match(/^var\(\s*(--[A-Za-z0-9_-]+)\s*\)$/);
+    if (!m || seen.has(m[1])) break;
+    seen.add(m[1]);
+    const next = valueOf(m[1]);
+    if (!next) break;
+    cur = next;
+  }
+  return cur;
+}
+
 function TokenSwatch({ value }: { value: string }) {
   if (!value || !isColorValue(value)) return null;
   return <span className="dsv-token-swatch" style={{ background: value }} aria-hidden="true" />;
@@ -99,8 +113,8 @@ function SwapPicker({
         {shown.length === 0 && <div className="dsv-token-picker-empty dsv-muted">No matches</div>}
         {shown.map((t) => (
           <button key={t.name} type="button" className="dsv-token-picker-item" onClick={() => onPick(t.name)}>
-            <TokenSwatch value={valueOf(t.name)} />
-            <span className="dsv-token-picker-name">{t.name}</span>
+            <TokenSwatch value={resolveChain(t.name, valueOf)} />
+            <span className="dsv-token-picker-name" title={t.name}>{t.name}</span>
             <span className="dsv-token-picker-group dsv-muted">{t.group}</span>
           </button>
         ))}
@@ -207,11 +221,12 @@ function TokenRow({
   // resolved value; a value edit on the swapped-away target does not override
   // the redirect, while the source still resolves through the value-edit layer.
   const value = valueOf(swappedTo ?? name);
+  const swatchValue = resolveChain(swappedTo ?? name, valueOf);
 
   return (
     <div className="dsv-token-row">
       <div className="dsv-token-row-main">
-        <TokenSwatch value={value} />
+        <TokenSwatch value={swatchValue} />
         <code className="dsv-token-row-name">{name}</code>
         {swappedTo ? (
           <span className="dsv-token-row-swap">

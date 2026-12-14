@@ -28,9 +28,9 @@ export default function TableBody() {
         className="dsv-toolbar"
         style={{
           border: "none",
-          borderBottom: "var(--border-width-thin) solid var(--color-divider)",
+          borderBottom: "var(--border-width) solid var(--border-subtle)",
           borderRadius: 0,
-          padding: "var(--space-3)",
+          padding: "0.75rem",
         }}
       >
         <div
@@ -71,7 +71,7 @@ export default function TableBody() {
                   <input id={`${id}t-amt`} className="dsv-input" placeholder="₺" />
                 </Field>
               </div>
-              <div className="dsv-modal-actions" style={{ marginTop: "var(--space-5)" }}>
+              <div className="dsv-modal-actions" style={{ marginTop: "1.25rem" }}>
                 <Dialog.Close asChild>
                   <Button variant="ghost">Cancel</Button>
                 </Dialog.Close>

@@ -16,7 +16,7 @@ vi.mock("../lib/cssImport.ts", () => ({
 const JSON_EXPORT = JSON.stringify({
   name: "Aurora",
   slug: "aurora",
-  css: "--color-bg: #0a0a0f;\n--color-text: #f0f0f3;",
+  css: "--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;",
 });
 
 let root: Root | null = null;
@@ -79,19 +79,19 @@ describe("ImportSheet sources", () => {
     await openUrlRow();
     expect(urlField()).not.toBeNull();
     expect(document.querySelector('textarea[aria-label="System JSON"]')).toBeNull();
-    await click(button("Paste JSON export"));
+    await click(button("Paste JSON / DNA"));
     expect(document.querySelector('textarea[aria-label="System JSON"]')).not.toBeNull();
     expect(urlField()).toBeNull();
   });
 
   it("imports JSON through its row", async () => {
     await renderSheet();
-    await click(button("Paste JSON export"));
+    await click(button("Paste JSON / DNA"));
     await act(async () =>
       setValue(document.querySelector<HTMLTextAreaElement>('textarea[aria-label="System JSON"]')!, JSON_EXPORT),
     );
     await click(button("Use this JSON"));
-    expect(textPane()!.value).toBe("--color-bg: #0a0a0f;\n--color-text: #f0f0f3;");
+    expect(textPane()!.value).toBe("--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;");
     expect(document.querySelector(".app-import-source")?.textContent).toContain("Aurora");
   });
 
@@ -103,10 +103,10 @@ describe("ImportSheet sources", () => {
     expect(schema.open).toBe(true);
 
     const filter = schema.querySelector<HTMLInputElement>('input[aria-label="Filter tokens by name"]')!;
-    await act(async () => setValue(filter, "--color-bg"));
-    const row = schema.querySelector<HTMLInputElement>('input[aria-label="--color-bg"]')!;
+    await act(async () => setValue(filter, "--bg-canvas"));
+    const row = schema.querySelector<HTMLInputElement>('input[aria-label="--bg-canvas"]')!;
     await act(async () => setValue(row, "#111"));
-    expect(textPane()!.value).toBe("--color-bg: #111;\n");
+    expect(textPane()!.value).toBe("--bg-canvas: #111;\n");
   });
 
   it("lets only the newest URL import write the buffer", async () => {

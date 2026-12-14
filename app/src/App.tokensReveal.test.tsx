@@ -82,8 +82,8 @@ function clickRow(row: HTMLElement): void {
 
 beforeEach(() => {
   localStorage.clear();
-  localStorage.setItem("dsv.app.systems", JSON.stringify([system]));
-  localStorage.setItem("dsv.app.active", system.slug);
+  localStorage.setItem("dsv.app.systems.v2", JSON.stringify([system]));
+  localStorage.setItem("dsv.app.active.v2", system.slug);
 });
 
 afterEach(() => {

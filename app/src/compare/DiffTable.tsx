@@ -143,7 +143,9 @@ export function DiffTable({ cols }: { cols: DesignSystem[] }) {
   let total = 0;
   const sections: DiffSection[] = catOrder
     .map((label) => {
-      const names = [...(byCat.get(label) ?? [])].sort();
+      const names = [...(byCat.get(label) ?? [])].sort((a, b) =>
+        a.localeCompare(b, undefined, { numeric: true }),
+      );
       const rows = names
         .map((name) => {
           const vals = valueMaps.map((m) => m.get(name));
@@ -260,7 +262,7 @@ export function DiffTable({ cols }: { cols: DesignSystem[] }) {
                   {cats.length > 1 && (
                     <span
                       className="dsv-muted"
-                      style={{ marginLeft: "var(--space-2)", fontSize: "var(--font-size-xs)" }}
+                      style={{ marginLeft: "0.5rem", fontSize: "var(--text-xs)" }}
                       title={cats.join(" · ")}
                     >
                       {cats.join(" · ")}
@@ -296,7 +298,7 @@ export function DiffTable({ cols }: { cols: DesignSystem[] }) {
         ))}
       </table>
       {!sections.length && (
-        <p className="dsv-muted" style={{ padding: "var(--space-4)" }}>
+        <p className="dsv-muted" style={{ padding: "1rem" }}>
           {filter === "different"
             ? "No differences — selected systems match on these tokens."
             : filter === "missing"

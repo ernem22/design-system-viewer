@@ -64,7 +64,7 @@ describe("systemCoveragePercent correctness", () => {
   it("computes the exact schema percentage", () => {
     const sys = system("aurora", 22);
     expect(systemCoveragePercent(sys)).toBe(expectedPct(sys));
-    expect(systemCoveragePercent(sys)).toBe(5);
+    expect(systemCoveragePercent(sys)).toBe(8);
   });
 
   it("stays correct after a mutation that keeps slug but changes CSS", () => {
@@ -74,8 +74,8 @@ describe("systemCoveragePercent correctness", () => {
     const p2 = systemCoveragePercent(after);
     expect(p1).toBe(expectedPct(before));
     expect(p2).toBe(expectedPct(after));
-    expect(p1).toBe(5);
-    expect(p2).toBe(10);
+    expect(p1).toBe(8);
+    expect(p2).toBe(17);
   });
 
   it("does not serve a stale pct after a same-length edit in the middle", () => {
@@ -97,9 +97,9 @@ describe("systemCoveragePercent correctness", () => {
     expect(at).toBeLessThan(after.css.length - 64);
 
     const p1 = systemCoveragePercent(before);
-    expect(p1).toBe(21);
+    expect(p1).toBe(expectedPct(before));
     expect(systemCoveragePercent(after)).toBe(expectedPct(after));
-    expect(systemCoveragePercent(after)).toBe(20);
+    expect(systemCoveragePercent(after)).toBeLessThan(p1!);
   });
 
   it("does not confuse two systems with identical CSS", () => {
@@ -145,10 +145,10 @@ describe("pctCache bounded LRU", () => {
     const after = parseSpy.calls;
 
     // `warm` survives: no re-parse.
-    expect(systemCoveragePercent(warm)).toBe(5);
+    expect(systemCoveragePercent(warm)).toBe(8);
     expect(parseSpy.calls).toBe(after);
     // `cold` was evicted: its next lookup re-parses.
-    expect(systemCoveragePercent(cold)).toBe(5);
+    expect(systemCoveragePercent(cold)).toBe(8);
     expect(parseSpy.calls).toBe(after + 1);
   });
 });
@@ -267,7 +267,7 @@ describe("useSystems rename + duplicate", () => {
     {
       slug: "perp-ultra-v2",
       name: "Perp Ultra v2",
-      css: ":root { --color-bg: #000; }",
+      css: ":root { --bg-canvas: #000; }",
       groups: [],
       createdAt: "2026-01-01T00:00:00.000Z",
       updatedAt: "2026-01-01T00:00:00.000Z",
@@ -275,7 +275,7 @@ describe("useSystems rename + duplicate", () => {
     {
       slug: "aurora",
       name: "Aurora",
-      css: ":root { --color-bg: #fff; }",
+      css: ":root { --bg-canvas: #fff; }",
       groups: [],
       createdAt: "2026-01-01T00:00:00.000Z",
       updatedAt: "2026-01-01T00:00:00.000Z",
@@ -288,7 +288,7 @@ describe("useSystems rename + duplicate", () => {
   }
 
   async function mountSeeded(): Promise<void> {
-    localStorage.setItem("dsv.app.systems", JSON.stringify(SEED));
+    localStorage.setItem("dsv.app.systems.v2", JSON.stringify(SEED));
     const { createRoot } = await import("react-dom/client");
     host = document.createElement("div");
     document.body.appendChild(host);
@@ -300,7 +300,7 @@ describe("useSystems rename + duplicate", () => {
   }
 
   function stored(): DesignSystem[] {
-    return JSON.parse(localStorage.getItem("dsv.app.systems") as string) as DesignSystem[];
+    return JSON.parse(localStorage.getItem("dsv.app.systems.v2") as string) as DesignSystem[];
   }
 
   beforeEach(() => {
@@ -355,7 +355,7 @@ describe("useSystems rename + duplicate", () => {
 
     expect(dup!.name).toBe("Perp Ultra v2 copy");
     expect(dup!.slug).toBe("perp-ultra-v2-copy");
-    expect(dup!.css).toBe(":root { --color-bg: #000; }");
+    expect(dup!.css).toBe(":root { --bg-canvas: #000; }");
     expect(current!.activeSlug, "the copy becomes active").toBe(dup!.slug);
     expect(stored().map((s) => s.slug)).toContain("perp-ultra-v2-copy");
 

@@ -112,6 +112,11 @@ export function useCompareView(systems: DesignSystem[]) {
     setPicked((cur) => (cur.includes(slug) ? cur.filter((s) => s !== slug) : [...cur, slug].slice(-MAX_COLUMNS)));
   };
 
+  const setReference = (slug: string) => {
+    userPickedRef.current = true;
+    setPicked((cur) => (cur.includes(slug) ? [slug, ...cur.filter((s) => s !== slug)] : cur));
+  };
+
   // One CSS-variable map per system — CompareColumn spreads this as inline
   // `style` so `var(--x)` inside that column resolves to its own tokens
   // instead of the page's :root (which only ever holds one active system).
@@ -134,6 +139,7 @@ export function useCompareView(systems: DesignSystem[]) {
   return {
     picked,
     toggle,
+    setReference,
     mode,
     setMode,
     componentId,

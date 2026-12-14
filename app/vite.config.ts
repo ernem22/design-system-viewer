@@ -29,7 +29,11 @@ function bundledSystems(): string {
     .map((f) => {
       const data = JSON.parse(readFileSync(join(SYSTEMS_DIR, f), 'utf8'))
       const rebuilt = buildSystem({ name: data.name, slug: data.slug, createdAt: data.createdAt, css: data.css })
-      return { ...rebuilt, updatedAt: data.updatedAt || rebuilt.updatedAt }
+      return {
+        ...rebuilt,
+        updatedAt: data.updatedAt || rebuilt.updatedAt,
+        ...(data.dna ? { dna: data.dna } : {}),
+      }
     })
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
   return JSON.stringify(systems)

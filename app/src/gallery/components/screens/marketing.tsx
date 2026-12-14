@@ -15,7 +15,7 @@ const LOGOS = ["ACME", "GLOBEX", "INITECH", "UMBRELLA"];
 export default function MarketingBody() {
   return (
     <div>
-      <div className="dsv-hero-panel" style={{ marginBottom: "var(--section-space-md)" }}>
+      <div className="dsv-hero-panel" style={{ marginBottom: "var(--space-section)" }}>
         <span className="dsv-hero-orb dsv-hero-orb--a" aria-hidden="true" />
         <span className="dsv-hero-orb dsv-hero-orb--b" aria-hidden="true" />
         <span className="dsv-hero-grid" aria-hidden="true" />
@@ -23,15 +23,15 @@ export default function MarketingBody() {
           <span className="dsv-pulse-dot" aria-hidden="true" />
           New · v2.0 — compare mode
         </span>
-        <h3 className="dsv-display dsv-display--dlg" style={{ margin: "var(--space-4) 0 var(--space-3)" }}>
+        <h3 className="dsv-display dsv-display--dlg" style={{ margin: "1rem 0 0.75rem" }}>
           Design systems,
           <br />
           visualized
         </h3>
-        <p className="dsv-lede" style={{ margin: "0 auto var(--space-6)", maxWidth: "var(--text-measure-md)" }}>
+        <p className="dsv-lede" style={{ margin: "0 auto 1.5rem", maxWidth: "65ch" }}>
           Paste tokens, get a gallery, a live preview and a diff. One shareable link per view.
         </p>
-        <div className="dsv-inline" style={{ justifyContent: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
+        <div className="dsv-inline" style={{ justifyContent: "center", gap: "0.75rem", flexWrap: "wrap" }}>
           <Button size="lg" className="dsv-hero-cta">
             Start free <Icon name="chevronRight" size={16} />
           </Button>
@@ -53,7 +53,7 @@ export default function MarketingBody() {
           </span>
         </div>
       </div>
-      <div className="dsv-hero-img" style={{ marginBottom: "var(--space-8)" }}>
+      <div className="dsv-hero-img" style={{ marginBottom: "2rem" }}>
         <div className="dsv-illus" role="img" aria-label="Product preview">
           <div className="dsv-illus-bar" aria-hidden="true">
             <span className="dsv-illus-dot" />
@@ -80,8 +80,8 @@ export default function MarketingBody() {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-          gap: "var(--space-4)",
-          marginBottom: "var(--space-8)",
+          gap: "1rem",
+          marginBottom: "2rem",
         }}
       >
         {FEATURES.map(([ic, h, b]) => (
@@ -89,10 +89,10 @@ export default function MarketingBody() {
             <span className="dsv-feature-ico">
               <Icon name={ic} size={18} />
             </span>
-            <div style={{ fontWeight: "var(--font-weight-semibold)", marginTop: "var(--space-3)" }}>
+            <div style={{ fontWeight: "600", marginTop: "0.75rem" }}>
               {h}
             </div>
-            <div className="dsv-muted" style={{ fontSize: "var(--font-size-sm)", marginTop: "var(--space-1)" }}>
+            <div className="dsv-muted" style={{ fontSize: "var(--text-sm)", marginTop: "0.25rem" }}>
               {b}
             </div>
           </div>
@@ -102,9 +102,9 @@ export default function MarketingBody() {
         className="dsv-inline"
         style={{
           justifyContent: "center",
-          gap: "var(--space-6)",
+          gap: "1.5rem",
           flexWrap: "wrap",
-          marginBottom: "var(--space-8)",
+          marginBottom: "2rem",
         }}
         role="list"
         aria-label="Trusted by"
@@ -115,21 +115,21 @@ export default function MarketingBody() {
             role="listitem"
             className="dsv-muted"
             style={{
-              fontSize: "var(--font-size-xs)",
-              fontWeight: "var(--font-weight-bold)",
-              letterSpacing: "var(--letter-spacing-wider)",
+              fontSize: "var(--text-xs)",
+              fontWeight: "700",
+              letterSpacing: "var(--label-tracking)",
             }}
           >
             {w}
           </span>
         ))}
       </div>
-      <blockquote className="dsv-quote" style={{ marginBottom: "var(--space-8)" }}>
+      <blockquote className="dsv-quote" style={{ marginBottom: "2rem" }}>
         “We finally see every token in context.”
         <cite>
-          <span className="dsv-inline" style={{ gap: "var(--space-2)", marginTop: "var(--space-2)" }}>
+          <span className="dsv-inline" style={{ gap: "0.5rem", marginTop: "0.5rem" }}>
             <span className="dsv-avatar dsv-avatar--sm">
-              <span className="dsv-avatar-fallback" style={{ fontSize: "var(--font-size-xs)" }}>
+              <span className="dsv-avatar-fallback" style={{ fontSize: "var(--text-xs)" }}>
                 PL
               </span>
             </span>
@@ -139,10 +139,10 @@ export default function MarketingBody() {
       </blockquote>
       <div
         className="dsv-banner dsv-banner--on-dark"
-        style={{ justifyContent: "center", flexWrap: "wrap", gap: "var(--space-3)" }}
+        style={{ justifyContent: "center", flexWrap: "wrap", gap: "0.75rem" }}
       >
         <span>Ready when you are</span>
-        <Button size="sm" className="dsv-btn--on-dark-solid" style={{ marginLeft: "var(--space-3)" }}>
+        <Button size="sm" className="dsv-btn--on-dark-solid" style={{ marginLeft: "0.75rem" }}>
           Get started
         </Button>
         <Button size="sm" variant="ghost" className="dsv-btn--on-dark-ghost">

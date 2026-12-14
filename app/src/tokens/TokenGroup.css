@@ -5,37 +5,32 @@
 .tok-gallery {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: 2rem;
 }
 
 .tok-group {
   scroll-margin-top: var(--app-rail-landing-offset);
-  /* Issue #279: skip rendering for off-screen groups. Every row stays in the
-     DOM, so find-in-page, #anchor links and scrollspy keep working; the 500px
-     placeholder sits near the measured mean group height (~431px). */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
 }
 
 .tok-group > h2 {
   display: flex;
   align-items: baseline;
-  gap: var(--space-2);
-  font-size: var(--heading-section);
-  font-weight: var(--font-weight-semibold);
-  margin: 0 0 var(--space-3);
+  gap: 0.5rem;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  margin: 0 0 0.75rem;
 }
 
 .tok-group > h2 span {
   font-size: var(--app-font-size-sm);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-text-muted);
+  font-weight: 400;
+  color: var(--fg-muted);
 }
 
 .tok-tablewrap {
   overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
 }
 
 .tok-raw {
@@ -45,8 +40,8 @@
 }
 
 .tok-raw td {
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
 }
 
@@ -59,11 +54,11 @@
 }
 
 .tok-raw tbody tr[data-token]:hover {
-  background: var(--color-hover-overlay);
+  background: var(--bg-interactive);
 }
 
 .tok-raw tbody tr[aria-selected="true"] {
-  background: var(--color-accent-subtle);
+  background: var(--accent-subtle);
 }
 
 .tok-raw td:first-child {
@@ -72,21 +67,21 @@
 }
 
 .tok-missing {
-  margin-top: var(--space-2);
+  margin-top: 0.5rem;
   font-size: var(--app-font-size-sm);
-  color: var(--color-text-secondary);
+  color: var(--fg-muted);
 }
 
 .tok-missing code {
   font-family: var(--font-mono);
   font-size: var(--app-font-size-xs);
-  color: var(--color-warning-text);
-  margin-inline-end: var(--space-2);
+  color: var(--warning-text);
+  margin-inline-end: 0.5rem;
 }
 
 .tok-empty {
-  padding: var(--space-8);
+  padding: 2rem;
   text-align: center;
-  color: var(--color-text-muted);
+  color: var(--fg-muted);
   font-size: var(--app-font-size-sm);
 }

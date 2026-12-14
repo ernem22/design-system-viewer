@@ -27,9 +27,10 @@ const STEPS: Step[] = [
     title: "Add a system",
     body: (
       <>
-        Paste <code>--token: value;</code> lines, upload a <code>.css</code> file,
-        fetch from a URL, or <b>Fill with schema</b>. Nothing is written until you
-        save.
+        Paste <code>--token: value;</code> CSS or a <code>dsv-dna-v2</code> JSON
+        (use <b>Copy AI Prompt</b> to generate one with any LLM), upload a{" "}
+        <code>.css</code>/<code>.json</code> file, fetch from a URL, or{" "}
+        <b>Fill missing from schema</b>. Nothing is written until you save.
       </>
     ),
   },
@@ -48,9 +49,9 @@ const STEPS: Step[] = [
       <>
         All {SECTION_COUNT} sections ({SCREEN_COUNT} screens) render with{" "}
         <b>your tokens</b> via <code>var(--token)</code>. <b>Preview only reads the
-        canonical schema names</b> (<code>--color-accent</code>,{" "}
-        <code>--space-4</code>, …) — a differently-named token shows in the gallery
-        but does nothing here.
+        canonical v2 schema names</b> (<code>--accent-solid</code>,{" "}
+        <code>--card-bg</code>, <code>--btn-radius</code>, …) — a differently-named
+        token shows in the gallery but does nothing here.
       </>
     ),
   },

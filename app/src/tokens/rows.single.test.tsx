@@ -48,18 +48,18 @@ afterEach(() => {
 
 // A kind with a visual demo and a kind with none (the old rawTable path).
 const demoGroup: VisibleGroup = {
-  group: { id: "spacing", label: "Spacing", kind: "length", tokens: [] },
-  tokens: [{ name: "--space-1", value: "0.25rem" }],
+  group: { id: "semantic-elevation", label: "Tier 2 / Elevation & Material", kind: "shadow", tokens: [] },
+  tokens: [{ name: "--shadow-surface", value: "3px 3px 0px var(--border-strong)" }],
   missing: [],
 };
 const flatGroup: VisibleGroup = {
-  group: { id: "component-button", label: "Component / Button", kind: "raw", tokens: [] },
-  tokens: [{ name: "--button-height-md", value: "2.5rem" }],
+  group: { id: "component-button", label: "Tier 3 / Button", kind: "raw", tokens: [] },
+  tokens: [{ name: "--btn-radius", value: "var(--radius-control)" }],
   missing: [],
 };
 const colorGroup: VisibleGroup = {
-  group: { id: "color", label: "Color", kind: "color", tokens: [] },
-  tokens: [{ name: "--color-brand-500", value: "#ff0000" }],
+  group: { id: "semantic-accent", label: "Tier 2 / Accent", kind: "color", tokens: [] },
+  tokens: [{ name: "--accent-solid", value: "#d9381e" }],
   missing: [],
 };
 
@@ -172,6 +172,6 @@ describe("token row column contract (issue #118)", () => {
 
   it("draws the value at one muted emphasis, not full-strength in flat rows", () => {
     const value = declarationsFor(".tok-row-value").join("\n");
-    expect(value).toMatch(/color:\s*var\(--color-text-muted\)/);
+    expect(value).toMatch(/color:\s*var\(--fg-muted\)/);
   });
 });
