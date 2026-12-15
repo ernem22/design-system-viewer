@@ -5,13 +5,12 @@ import type { Root } from "react-dom/client";
 import { ImportSheet } from "./ImportSheet.tsx";
 import { fetchCss } from "../lib/cssImport.ts";
 
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
 vi.mock("../lib/cssImport.ts", () => ({
   fetchCss: vi.fn(),
   readCssFile: vi.fn(),
 }));
-
-// Every source feeds the same buffer; the race guard lets only the newest
-// import write it, and a manual edit supersedes an in-flight import.
 
 const JSON_EXPORT = JSON.stringify({
   name: "Aurora",
@@ -56,11 +55,22 @@ function button(label: string): HTMLButtonElement | undefined {
   );
 }
 
+function tab(label: string): HTMLButtonElement | undefined {
+  return [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
+    (b) => b.textContent?.trim() === label,
+  );
+}
+
 async function click(el: HTMLElement | undefined): Promise<void> {
   await act(async () => el!.click());
 }
 
+async function openCssTab(): Promise<void> {
+  await click(tab("Import CSS"));
+}
+
 async function openUrlRow(): Promise<void> {
+  await openCssTab();
   await click(button("From URL"));
 }
 
@@ -73,30 +83,28 @@ afterEach(() => {
 });
 
 describe("ImportSheet sources", () => {
-  it("opens one source row at a time, and only when asked", async () => {
+  it("toggles the URL row cleanly and has no duplicate Paste JSON textarea", async () => {
     await renderSheet();
+    await openCssTab();
     expect(document.querySelector(".app-import-inline")).toBeNull();
-    await openUrlRow();
+    expect(button("Paste JSON / DNA")).toBeUndefined();
+    await click(button("From URL"));
     expect(urlField()).not.toBeNull();
-    expect(document.querySelector('textarea[aria-label="System JSON"]')).toBeNull();
-    await click(button("Paste JSON / DNA"));
-    expect(document.querySelector('textarea[aria-label="System JSON"]')).not.toBeNull();
+    await click(button("From URL"));
     expect(urlField()).toBeNull();
   });
 
-  it("imports JSON through its row", async () => {
+  it("imports a JSON export directly through the single CSS textarea", async () => {
     await renderSheet();
-    await click(button("Paste JSON / DNA"));
-    await act(async () =>
-      setValue(document.querySelector<HTMLTextAreaElement>('textarea[aria-label="System JSON"]')!, JSON_EXPORT),
-    );
-    await click(button("Use this JSON"));
+    await openCssTab();
+    await act(async () => setValue(textPane()!, JSON_EXPORT));
     expect(textPane()!.value).toBe("--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;");
     expect(document.querySelector(".app-import-source")?.textContent).toContain("Aurora");
   });
 
   it("expands the schema helper and edits the same buffer", async () => {
     await renderSheet();
+    await openCssTab();
     const schema = document.querySelector<HTMLDetailsElement>(".app-import-schema")!;
     expect(schema.open).toBe(false);
     await click(schema.querySelector("summary")!);
@@ -118,11 +126,15 @@ describe("ImportSheet sources", () => {
     await openUrlRow();
 
     await act(async () => setValue(urlField()!, "https://one.example/slow.css"));
-    await act(async () => urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+    await act(async () =>
+      urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+    );
     expect(pending).toHaveLength(1);
 
     await act(async () => setValue(urlField()!, "https://two.example/fast.css"));
-    await act(async () => urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+    await act(async () =>
+      urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+    );
     expect(pending).toHaveLength(2);
 
     await act(async () => pending[1]("--newer: 1;"));
@@ -139,9 +151,13 @@ describe("ImportSheet sources", () => {
     await openUrlRow();
 
     await act(async () => setValue(urlField()!, "https://one.example/slow.css"));
-    await act(async () => urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+    await act(async () =>
+      urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+    );
     await act(async () => setValue(urlField()!, "https://two.example/fast.css"));
-    await act(async () => urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+    await act(async () =>
+      urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+    );
 
     const fetch = button("Fetching…")!;
     expect(fetch.disabled).toBe(true);
@@ -158,7 +174,9 @@ describe("ImportSheet sources", () => {
     await renderSheet();
     await openUrlRow();
     await act(async () => setValue(urlField()!, "https://slow.example/tokens.css"));
-    await act(async () => urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+    await act(async () =>
+      urlField()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })),
+    );
 
     await act(async () => setValue(textPane()!, "--manual: 1;"));
     await act(async () => pending[0]("--fetched: 1;"));

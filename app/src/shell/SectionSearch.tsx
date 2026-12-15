@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "../lib/icons.tsx";
 
 export interface SectionSearchProps {
@@ -8,6 +8,8 @@ export interface SectionSearchProps {
   ariaLabel?: string;
   /** Form name for the input (autofill/name hygiene, issue #224). */
   name?: string;
+  /** True only for the visible tab's rail so `/` focuses the active search. */
+  active?: boolean;
 }
 
 /** Narrows the rail's visible rows by label (see Rail's `searching` prop —
@@ -20,8 +22,33 @@ export function SectionSearch({
   placeholder = "Search…",
   ariaLabel = "Search components",
   name,
+  active = true,
 }: SectionSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    if (!active) return;
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = document.activeElement as HTMLElement | null;
+      if (
+        el &&
+        (el.tagName === "INPUT" ||
+          el.tagName === "TEXTAREA" ||
+          el.tagName === "SELECT" ||
+          el.isContentEditable)
+      ) {
+        return;
+      }
+      if (!inputRef.current) return;
+      e.preventDefault();
+      inputRef.current.focus();
+    };
+    window.addEventListener("keydown", onGlobalKey);
+    return () => window.removeEventListener("keydown", onGlobalKey);
+  }, [active]);
+
   return (
     <div className="app-rail-search">
       <Icon name="search" size={14} />
@@ -31,6 +58,8 @@ export function SectionSearch({
         name={name}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             e.preventDefault();
@@ -41,7 +70,7 @@ export function SectionSearch({
         aria-label={ariaLabel}
         autoComplete="off"
       />
-      {value && (
+      {value ? (
         <button
           type="button"
           onClick={() => {
@@ -52,6 +81,12 @@ export function SectionSearch({
         >
           <Icon name="x" size={13} />
         </button>
+      ) : (
+        !focused && (
+          <kbd className="app-rail-kbd" aria-hidden="true">
+            /
+          </kbd>
+        )
       )}
     </div>
   );

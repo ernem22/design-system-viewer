@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import { Icon } from "../lib/icons.tsx";
 import { RailGroup } from "./RailGroup.tsx";
 import { SectionSearch } from "./SectionSearch.tsx";
 import { useScrollSpy } from "../lib/scrollspy.ts";
@@ -34,6 +35,14 @@ export interface RailProps {
   active?: boolean;
   /** When given, the rail renders its own search field bound to this state. */
   search?: RailSearch;
+  /** Group labels to open on initial load instead of just the first group. */
+  defaultOpenGroups?: string[];
+  /** Optional quick-jump content pinned directly under the search input. */
+  pinnedTop?: ReactNode;
+  /** Optional audit/utility block pinned directly below the group list. */
+  pinnedBottom?: ReactNode;
+  /** Optional footer card pushed to the bottom of the rail when space allows. */
+  footer?: ReactNode;
 }
 
 interface RailItem {
@@ -58,17 +67,28 @@ interface RailItem {
     The frame that scrolls this content is owned once by Shell (RailFrame.tsx);
     this component renders inside it and finds that scroller to auto-reveal the
     active row, so no tab can bring a second scroller. */
-export default function Rail({ groups, searching = false, syncSection = false, active = true, search }: RailProps) {
+export default function Rail({
+  groups,
+  searching = false,
+  syncSection = false,
+  active = true,
+  search,
+  defaultOpenGroups,
+  pinnedTop,
+  pinnedBottom,
+  footer,
+}: RailProps) {
   const labels = useMemo(() => groups.map(([label]) => label), [groups]);
-  // Families default closed; the first one opens on first load (see below).
+  // Families default closed; the first one (or defaultOpenGroups) opens on first load.
   const [openGroups, setOpenGroups] = useState<string[]>([]);
   const initialized = useRef(false);
 
   useEffect(() => {
     if (initialized.current || !labels.length) return;
     initialized.current = true;
-    setOpenGroups([labels[0]]);
-  }, [labels]);
+    const wanted = defaultOpenGroups?.filter((g) => labels.includes(g));
+    setOpenGroups(wanted && wanted.length > 0 ? wanted : [labels[0]]);
+  }, [labels, defaultOpenGroups]);
 
   const linkIds = useMemo(() => groups.flatMap(([, links]) => links.map((l) => l.id)), [groups]);
   const [activeId, refresh] = useScrollSpy(linkIds, active);
@@ -215,8 +235,10 @@ export default function Rail({ groups, searching = false, syncSection = false, a
           placeholder={search.placeholder}
           ariaLabel={search.ariaLabel}
           name={search.name}
+          active={active}
         />
       )}
+      {!searching && pinnedTop && <div className="app-rail-pinned-top">{pinnedTop}</div>}
       {groups.map(([label, links]) => (
         <RailGroup
           key={label}
@@ -236,23 +258,36 @@ export default function Rail({ groups, searching = false, syncSection = false, a
               key={l.id}
               href={`#${l.id}`}
               className="app-rail-link"
-              title={l.label}
+              title={l.title ?? l.label}
               aria-current={l.id === activeId ? "location" : undefined}
               tabIndex={focusedKey === `r:${l.id}` ? 0 : -1}
               data-rail-key={`r:${l.id}`}
               onClick={() => setFocusedKey(`r:${l.id}`)}
             >
+              {l.swatch ? (
+                <span className="app-rail-swatch" style={{ background: l.swatch }} aria-hidden="true" />
+              ) : l.icon ? (
+                <Icon name={l.icon} size={13} className="app-rail-ico" />
+              ) : null}
               <span className="app-rail-label">{l.label}</span>
+              {l.tier && <span className="app-rail-tier">{l.tier}</span>}
+              {l.badge && (
+                <span className={`app-rail-badge app-rail-badge--${l.badgeTone ?? "muted"}`}>
+                  {l.badge}
+                </span>
+              )}
               {l.count != null && <span className="app-rail-item-count">{l.count}</span>}
             </a>
           ))}
         </RailGroup>
       ))}
+      {!searching && pinnedBottom && <div className="app-rail-pinned-bottom">{pinnedBottom}</div>}
       {searching && items.length === 0 && (
         <p className="app-rail-empty">
           {search?.value.trim() ? <>No sections match “{search.value.trim()}”.</> : "No matches."}
         </p>
       )}
+      {footer && <div className="app-rail-footer">{footer}</div>}
     </div>
   );
 }

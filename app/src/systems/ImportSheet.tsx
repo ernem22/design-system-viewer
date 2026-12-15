@@ -98,7 +98,7 @@ const RAW_PRESETS: Array<{ id: string; label: string; meta: string; dna: DesignS
       },
       seeds: {
         neutral: { hue: 45, chroma: 0.014 },
-        accent: "#C85A17",
+        accent: "#B54B0D",
         danger: "#B4233C",
         success: "#1F7A4D",
         warning: "#A86400",
@@ -1662,7 +1662,12 @@ export function ImportSheet({
               )}
               <div className="app-import-actions">
                 <Dialog.Close className="tok-btn">Cancel</Dialog.Close>
-                <button type="button" className="tok-btn tok-btn-primary" onClick={save}>
+                <button
+                  type="button"
+                  className="tok-btn tok-btn-primary"
+                  disabled={effectiveMode === "clone" && !targetSystem}
+                  onClick={save}
+                >
                   {primaryLabel}
                 </button>
               </div>

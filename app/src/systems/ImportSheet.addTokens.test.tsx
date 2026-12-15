@@ -5,8 +5,10 @@ import type { Root } from "react-dom/client";
 import { ImportSheet } from "./ImportSheet.tsx";
 import type { DesignSystem } from "./store.ts";
 
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
 // The second entry point: the same sheet scoped to the active system. No
-// identity, no collision flow — the primary action merges into that system.
+// identity, no tabs, no collision flow — the primary action merges into that system.
 
 const SYSTEM: DesignSystem = {
   slug: "aurora",
@@ -74,11 +76,13 @@ afterEach(() => {
 });
 
 describe("ImportSheet add-to-active", () => {
-  it("is scoped: names the system, hides identity, offers one Add tokens action", async () => {
+  it("is scoped: names the system, hides identity/tabs/empty-hint, offers one Add tokens action", async () => {
     await renderSheet();
     expect(document.querySelector(".app-import-title")?.textContent).toBe("Add tokens — Aurora");
     expect(document.querySelector('input[aria-label="System name"]')).toBeNull();
-    expect(document.querySelector(".app-import-identity")).toBeNull();
+    expect(document.querySelector('[role="tablist"]')).toBeNull();
+    expect(document.querySelector(".app-import-empty")).toBeNull();
+    expect(button("Paste JSON / DNA")).toBeUndefined();
     expect(button("Add tokens")).toBeDefined();
     expect(button("Save system")).toBeUndefined();
     expect(document.querySelector(".app-import-targetnote")?.textContent).toContain("Aurora");

@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { IconName } from "../lib/icons.tsx";
 import type { RailGroups, RailLink } from "../lib/railTypes.ts";
 
 /** One gallery section: anchor id + the demo content it renders. */
@@ -17,6 +18,27 @@ export type EntryOutline = Record<string, RailLink[]>;
 const searchKey = (s: string) => s.trim().toLocaleLowerCase("tr");
 
 const isScreen = (e: GalleryEntry) => e.id.startsWith("screen-");
+
+const SECTION_ICONS: Record<string, IconName> = {
+  forms: "form",
+  form: "shield",
+  "form-validation": "shield",
+  overlays: "layers",
+  navigation: "compass",
+  feedback: "bell",
+  layout: "grid",
+  utilities: "sliders",
+  foundation: "palette",
+  patterns: "sparkles",
+  "data-display": "table",
+  status: "activity",
+  "nav-extras": "compass",
+};
+
+function sectionIcon(id: string): IconName | undefined {
+  if (id.startsWith("screen-")) return "monitor";
+  return SECTION_ICONS[id];
+}
 
 /** Sections that are not Radix components but product patterns (issue-2
  *  Extras port). Shared with Compare, which splits its picker into the same
@@ -46,7 +68,11 @@ export function buildRailGroups(
   const q = searchKey(query);
   const row = (e: GalleryEntry): RailLink => {
     const demos = (outline[e.id] ?? []).length;
-    return demos ? { id: e.id, label: e.label, count: demos } : { id: e.id, label: e.label };
+    const icon = sectionIcon(e.id);
+    const link: RailLink = { id: e.id, label: e.label };
+    if (icon) link.icon = icon;
+    if (demos) link.count = demos;
+    return link;
   };
   const groups: RailGroups = [];
   const push = (label: string, list: GalleryEntry[]) => {

@@ -121,7 +121,7 @@
   padding: 0.875rem 0.875rem 0.625rem;
   border-bottom: 1px solid var(--app-border-subtle);
 }
-.dsv-drawer-head h3 { margin: 0; font-size: var(--app-font-size-sm); font-weight: 600; color: var(--app-fg); }
+.dsv-drawer-head h3 { margin: 0; font-size: var(--app-font-size-base); font-weight: 600; color: var(--app-fg); }
 .dsv-drawer-head p { margin: 0.125rem 0 0; font-size: var(--app-font-size-xs); color: var(--app-fg-muted); }
 
 /* Inspector filter bar */

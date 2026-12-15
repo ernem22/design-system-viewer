@@ -11,7 +11,7 @@
 
 .tok-props-block h3 {
   margin: 0 0 0.5rem;
-  font-size: 10.5px;
+  font-size: var(--app-font-size-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;

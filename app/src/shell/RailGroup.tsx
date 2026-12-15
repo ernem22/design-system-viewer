@@ -76,6 +76,7 @@ export function RailGroup({
           >
             <Icon name="chevronDown" size={11} className="app-rail-group-chevron" />
             <span className="app-rail-group-text">{label}</span>
+            {active && !open && <span className="app-rail-active-dot" aria-hidden="true" />}
             <span className="app-rail-count">{count}</span>
           </button>
         )}

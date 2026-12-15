@@ -168,13 +168,13 @@ export function CompareRail({
                     title={`Remove ${s.name} from the comparison`}
                   >
                     <Checkbox.Root
-                      className="cmp-check"
+                      className="cmp-check cmp-check-remove"
                       checked
                       onCheckedChange={() => toggle(s.slug)}
                       aria-label={`Remove ${s.name} from the comparison`}
                     >
                       <Checkbox.Indicator>
-                        <Icon name="check" size={12} />
+                        <Icon name="x" size={11} />
                       </Checkbox.Indicator>
                     </Checkbox.Root>
                     <RailSystemSwatch bg={sw.bg} accent={sw.accent} />
@@ -202,7 +202,10 @@ export function CompareRail({
           >
             <div className="cmp-rail-systems">
               <div className="cmp-rail-filter">
-                <label htmlFor={systemFilterId}>Filter systems</label>
+                <label htmlFor={systemFilterId} className="app-sr-only">
+                  Filter systems
+                </label>
+                <Icon name="search" size={13} className="cmp-rail-filter-ico" />
                 <input
                   id={systemFilterId}
                   type="search"
@@ -261,7 +264,10 @@ export function CompareRail({
 
         <div className="cmp-rail-picker">
           <div className="cmp-rail-filter" data-disabled={pickerDisabled || undefined}>
-            <label htmlFor={componentFilterId}>Filter components</label>
+            <label htmlFor={componentFilterId} className="app-sr-only">
+              Filter components
+            </label>
+            <Icon name="search" size={13} className="cmp-rail-filter-ico" />
             <input
               id={componentFilterId}
               type="search"

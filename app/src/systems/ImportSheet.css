@@ -13,31 +13,35 @@
 }
 
 /* ── Import sheet ────────────────────────────────────────────────────────
-   One calm surface for both "Add a system" and "Add tokens". Fixed head and
-   foot, a single scrolling body, one primary action. Two classes on purpose:
-   `.tok-dialog` owns the base frame, this file owns the sheet's proportions. */
+   Modern v2 DNA-first Studio dialog for "Add a system" (3 intent tabs) and
+   the scoped "Add tokens" flow. 100% styled with --app-* tokens, no fallbacks. */
 .tok-dialog.app-import-sheet {
-  width: min(calc(48rem - 3rem), 94vw);
+  width: min(44rem, 94vw);
   height: auto;
   max-height: 90vh;
   padding: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: clip;
+  background: var(--app-surface);
+  color: var(--app-fg);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  box-shadow: var(--app-shadow-md);
 }
 
 .app-import-sheet-head {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1.25rem 1.25rem 1rem;
+  padding: 1.125rem 1.25rem 0.875rem;
   border-bottom: 1px solid var(--app-border-subtle);
 }
 
 .app-import-headtext {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
   min-width: 0;
 }
 
@@ -45,7 +49,7 @@
   margin: 0;
   font-size: var(--app-font-size-base);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--app-fg);
 }
 
@@ -80,17 +84,428 @@
   outline-offset: 2px;
 }
 
+/* ── Tabs shell (unscoped modal) ───────────────────────────────────────── */
+.app-import-tabs-root {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  overflow: clip;
+}
+
+.app-import-tablist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0.875rem 1.25rem 0;
+  padding: 0.25rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-subtle);
+}
+
+.app-import-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--app-duration-fast) var(--app-ease-out),
+    color var(--app-duration-fast) var(--app-ease-out);
+}
+
+.app-import-tab:hover {
+  color: var(--app-fg);
+}
+
+.app-import-tab[data-state="active"] {
+  background: var(--app-surface);
+  color: var(--app-fg);
+  border-color: var(--app-border-subtle);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.app-import-tab:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
 .app-import-sheet-body {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   min-height: 0;
-  padding: 1.25rem;
+  padding: 1rem 1.25rem 1.125rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-/* ── Editor: paste-first, with a quiet source line ─────────────────────── */
+.app-import-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.app-import-tabpanel[hidden] {
+  display: none;
+}
+
+.app-import-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.app-import-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.app-import-label {
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  color: var(--app-fg);
+}
+
+.app-import-hint {
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-subtle);
+}
+
+/* ── Quick Starters ────────────────────────────────────────────────────── */
+.app-import-starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.app-import-starter {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition:
+    border-color var(--app-duration-fast) var(--app-ease-out),
+    background var(--app-duration-fast) var(--app-ease-out);
+}
+
+.app-import-starter:hover {
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-hover);
+}
+
+.app-import-starter.is-selected {
+  border-color: var(--app-accent);
+  background: var(--app-accent-subtle);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.app-import-starter:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-import-starter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+
+.app-import-starter-name {
+  font-size: var(--app-font-size-xs);
+  font-weight: 600;
+  color: var(--app-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-import-starter-meta {
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── AI action row & Pill buttons ──────────────────────────────────────── */
+.app-import-airow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.app-import-aiactions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.app-import-pillbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.875rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--app-duration-fast) var(--app-ease-out),
+    border-color var(--app-duration-fast) var(--app-ease-out);
+}
+
+.app-import-pillbtn:hover {
+  background: var(--app-surface-hover);
+  border-color: var(--app-border-strong);
+}
+
+.app-import-pillbtn[aria-expanded="true"] {
+  background: var(--app-accent-subtle);
+  border-color: var(--app-border-strong);
+}
+
+.app-import-pillbtn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-import-promptbtn {
+  background: var(--app-accent);
+  color: var(--app-accent-fg);
+  border-color: var(--app-accent);
+  font-weight: 600;
+}
+
+.app-import-promptbtn:hover {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  opacity: 0.9;
+}
+
+/* ── DNA Preview Card ──────────────────────────────────────────────────── */
+.app-import-dnacard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-subtle);
+}
+
+.app-import-dnacard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.app-import-dnacard-titlewrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.app-import-dnacard-name {
+  font-size: var(--app-font-size-sm);
+  font-weight: 600;
+  color: var(--app-fg);
+}
+
+.app-import-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 0.45rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg-muted);
+  font-size: var(--app-font-size-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.app-import-badge-ok {
+  color: var(--app-status-ok);
+  border-color: var(--app-border-strong);
+}
+
+.app-import-dnacard-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.app-import-minibtn {
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-import-minibtn:hover {
+  color: var(--app-fg);
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-hover);
+}
+
+.app-import-minibtn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-import-palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.app-import-swatchitem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.app-import-swatchbox {
+  display: block;
+  height: 1.75rem;
+  border-radius: var(--app-radius-sm);
+  border: 1px solid var(--app-border-strong);
+}
+
+.app-import-swatchlabel {
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-import-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.app-import-trait {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.45rem;
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+}
+
+.app-import-trait-font {
+  font-family: var(--app-font-sans);
+  color: var(--app-fg);
+}
+
+.app-import-metaphor {
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  border-left: 2px solid var(--app-border-strong);
+  color: var(--app-fg-muted);
+  font-size: var(--app-font-size-xs);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.app-import-compiled {
+  border-top: 1px solid var(--app-border-subtle);
+  padding-top: 0.5rem;
+}
+
+.app-import-compiled-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.app-import-compiled-summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-import-compiled-summary:hover {
+  color: var(--app-fg);
+}
+
+.app-import-compiled-code {
+  margin: 0.5rem 0 0;
+  padding: 0.625rem;
+  max-height: 10rem;
+  overflow: auto;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+  line-height: 1.45;
+}
+
+.app-import-dnaeditor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.app-import-dnaeditor-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── CSS Editor & Source bar ───────────────────────────────────────────── */
 .app-import-editor {
   display: flex;
   flex-direction: column;
@@ -102,47 +517,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 0.375rem;
   min-width: 0;
-}
-
-.app-import-sourcelabel {
-  margin-right: 0.25rem;
-  font-size: var(--app-font-size-xs);
-  color: var(--app-fg-muted);
-}
-
-.app-import-sourcebtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  height: 1.5rem;
-  padding: 0 0.5rem;
-  border: 1px solid transparent;
-  border-radius: var(--app-radius-sm);
-  background: transparent;
-  color: var(--app-fg-muted);
-  font-family: var(--app-font-sans);
-  font-size: var(--app-font-size-xs);
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.app-import-sourcebtn:hover {
-  background: var(--app-surface-hover);
-  color: var(--app-fg);
-}
-
-.app-import-sourcebtn[aria-expanded="true"] {
-  color: var(--app-fg);
-  background: var(--app-accent-subtle);
-  border-color: var(--app-border-strong);
-}
-
-.app-import-sourcebtn:focus-visible {
-  outline: 2px solid var(--app-focus);
-  outline-offset: 2px;
 }
 
 .app-import-source {
@@ -155,7 +531,7 @@
 
 .app-import-source b {
   font-weight: 500;
-  color: var(--app-fg-muted);
+  color: var(--app-fg);
 }
 
 .app-import-inline {
@@ -164,6 +540,7 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.5rem;
+  border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-sm);
   background: var(--app-surface-subtle);
 }
@@ -173,18 +550,10 @@
   min-width: 0;
 }
 
-.app-import-inline-json .tok-textarea {
-  flex: 1 1 100%;
-  min-height: 10rem;
-}
-
-/* Flexible, content-sized paste box: never the whole sheet, never clipped.
-   The min keeps a comfortable editing surface when empty; the max stops a
-   large paste from pushing the summary and footer out of view. */
 .app-import-textarea {
   width: 100%;
-  min-height: 7rem;
-  max-height: 16rem;
+  min-height: 7.5rem;
+  max-height: 15rem;
   padding: 0.75rem;
   border: 1px solid var(--app-border);
   border-radius: var(--app-radius-sm);
@@ -221,42 +590,99 @@
   font-size: var(--app-font-size-xs);
 }
 
-.app-import-editor .tok-dialog-preview .tok-dialog-meta {
-  font-size: var(--app-font-size-xs);
-}
-
+.app-import-editor .tok-dialog-preview .tok-dialog-meta,
 .app-import-editor .tok-dialog-preview code {
   font-size: var(--app-font-size-xs);
 }
 
-.app-import-empty {
+/* ── Import CSS Target Switcher (New vs Merge) ─────────────────────────── */
+.app-import-targetbar {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.5rem;
-  padding: 0.75rem;
-  border: 1px dashed var(--app-border-strong);
-  border-radius: var(--app-radius-sm);
-  background: var(--app-surface);
+  gap: 0.5rem;
 }
 
-.app-import-emptyhint {
-  margin: 0;
-  font-size: var(--app-font-size-xs);
-  color: var(--app-fg-muted);
-}
-
-.app-import-emptyexample {
-  padding: 0.125rem 0.5rem;
+.app-import-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--app-border);
   border-radius: var(--app-radius-sm);
   background: var(--app-surface-subtle);
-  color: var(--app-fg-muted);
-  font-family: var(--app-font-mono);
-  font-size: var(--app-font-size-xs);
 }
 
-.app-import-schema {
+.app-import-segbtn {
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.625rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.app-import-segbtn:hover {
+  color: var(--app-fg);
+}
+
+.app-import-segbtn[aria-checked="true"] {
+  background: var(--app-surface);
+  color: var(--app-fg);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.app-import-segbtn:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-import-select-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 2rem;
+  min-width: 12rem;
+  flex: 1 1 12rem;
+  padding: 0 0.625rem;
   border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-import-select-trigger:hover {
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-subtle);
+}
+
+.app-import-select-trigger:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-import-select-chev {
+  display: inline-flex;
+  color: var(--app-fg-muted);
+}
+
+.app-import-select-content {
+  z-index: 120;
+}
+
+/* ── Schema Fill secondary disclosure ──────────────────────────────────── */
+.app-import-schema {
+  border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-sm);
   background: var(--app-surface);
 }
@@ -265,8 +691,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  font-size: var(--app-font-size-sm);
+  padding: 0.625rem 0.875rem;
+  font-size: var(--app-font-size-xs);
   font-weight: 500;
   color: var(--app-fg-muted);
   cursor: pointer;
@@ -304,86 +730,123 @@
 }
 
 details[open] > .app-import-schemasummary .app-import-disclosureicon,
-details[open] > .app-import-reviewsummary .app-import-disclosureicon {
+details[open] > .app-import-reviewsummary .app-import-disclosureicon,
+details[open] > .app-import-compiled-summary .app-import-disclosureicon {
   transform: rotate(90deg);
 }
 
 .app-import-schemabody {
-  padding: 0.5rem 1rem 1rem;
+  padding: 0.5rem 0.875rem 0.875rem;
   border-top: 1px solid var(--app-border-subtle);
   min-width: 0;
-  max-height: 18rem;
+  max-height: 16rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.app-import-identity {
-  padding-top: 1rem;
+/* ── Clone Tab list ────────────────────────────────────────────────────── */
+.app-import-clonelist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.app-import-clonecard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--app-duration-fast) var(--app-ease-out),
+    background var(--app-duration-fast) var(--app-ease-out);
+}
+
+.app-import-clonecard:hover {
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-hover);
+}
+
+.app-import-clonecard.is-selected {
+  border-color: var(--app-accent);
+  background: var(--app-accent-subtle);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.app-import-clonecard:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-import-clone-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.app-import-clone-name {
+  font-size: var(--app-font-size-sm);
+  font-weight: 600;
+  color: var(--app-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-import-clone-meta {
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-import-empty-clone {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-subtle);
+}
+
+/* ── Footer & Identity ─────────────────────────────────────────────────── */
+.app-import-sheet-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.875rem 1.25rem 1rem;
   border-top: 1px solid var(--app-border-subtle);
+  background: var(--app-surface);
 }
 
 .app-import-identityrow {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.625rem;
 }
 
-.app-import-modes {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border: 1px solid var(--app-border);
-  border-radius: var(--app-radius-sm);
-  background: var(--app-surface-subtle);
-}
-
-.app-import-modebtn {
-  border: 0;
-  border-radius: var(--app-radius-sm);
-  background: none;
-  color: var(--app-fg-muted);
-  font-family: var(--app-font-sans);
+.app-import-namelabel {
+  flex: none;
   font-size: var(--app-font-size-xs);
-  font-weight: 500;
-  padding: 0.25rem 0.75rem;
-  cursor: pointer;
+  font-weight: 600;
+  color: var(--app-fg-muted);
   white-space: nowrap;
-}
-
-.app-import-modebtn:hover {
-  color: var(--app-fg);
-}
-
-.app-import-modebtn[aria-checked="true"] {
-  background: var(--app-surface);
-  color: var(--app-fg);
-  box-shadow: var(--app-shadow-sm);
-}
-
-.app-import-modebtn:focus-visible {
-  outline: 2px solid var(--app-focus);
-  outline-offset: 2px;
 }
 
 .app-import-name {
   flex: 1 1 12rem;
   min-width: 0;
-}
-
-.app-import-target {
-  flex: 0 1 12rem;
-  min-width: 0;
-}
-
-.app-import-sheet-foot {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.75rem 1.25rem 1rem;
-  border-top: 1px solid var(--app-border-subtle);
-  background: var(--app-surface);
 }
 
 .app-import-reviewsummary {
@@ -495,8 +958,8 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
 }
 
 .app-import-targetnote b {
-  font-weight: 500;
-  color: var(--app-fg-muted);
+  font-weight: 600;
+  color: var(--app-fg);
 }
 
 .app-import-actions {
@@ -520,8 +983,17 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
     padding-right: 1rem;
   }
 
-  .app-import-sheet-body {
-    gap: 1rem;
+  .app-import-tablist {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .app-import-starters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-import-palette {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .app-import-sourcebar {
@@ -533,7 +1005,7 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   }
 
   .app-import-identityrow,
-  .app-import-modes,
+  .app-import-targetbar,
   .app-import-footbar,
   .app-import-actions,
   .app-import-reviewcounts,
@@ -543,7 +1015,7 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
   }
 
   .app-import-name,
-  .app-import-target {
+  .app-import-select-trigger {
     flex: 1 1 100%;
   }
 
@@ -553,8 +1025,6 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
     justify-content: flex-end;
   }
 
-  /* Disclosures fold first: their summaries wrap onto their own rows so the
-     counts never squeeze the title, and the fill surface scrolls shorter. */
   .app-import-schemasummary {
     flex-wrap: wrap;
     row-gap: 0.25rem;
@@ -567,11 +1037,6 @@ details[open] > .app-import-reviewsummary .app-import-disclosureicon {
 
   .app-import-schemabody {
     max-height: 14rem;
-  }
-
-  .app-import-empty {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .app-import-textarea {

@@ -8,11 +8,14 @@ import { parseThemes } from "../../../src/core/parse.js";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const SAMPLE_DNA = JSON.stringify({
+const SAMPLE_DNA_OBJ = {
   format: "dsv-dna-v2",
   slug: "studio-paper",
   name: "Studio Paper",
-  mode: "light",
+  mode: "light" as const,
+  thesis: {
+    metaphor: "Warm architectural tracing paper with crisp ink hierarchy.",
+  },
   traits: {
     surface: "flat-tonal",
     ctaStrategy: "accent",
@@ -31,7 +34,9 @@ const SAMPLE_DNA = JSON.stringify({
     body: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
     mono: "'JetBrains Mono', ui-monospace, monospace",
   },
-});
+};
+
+const SAMPLE_DNA = JSON.stringify(SAMPLE_DNA_OBJ);
 
 const roots: Root[] = [];
 afterEach(() => {
@@ -39,57 +44,108 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-describe("ImportSheet DNA JSON import & AI prompt", () => {
-  it("compiles a pasted dsv-dna-v2 JSON into 100% coverage v2 CSS and saves it", async () => {
-    const { createRoot } = await import("react-dom/client");
-    const onAdd = vi.fn();
-    const onToast = vi.fn();
-    const host = document.createElement("div");
-    document.body.appendChild(host);
-    const root = createRoot(host);
-    roots.push(root);
+async function mountSheet(onAdd = vi.fn(), onToast = vi.fn()) {
+  const { createRoot } = await import("react-dom/client");
+  const host = document.createElement("div");
+  document.body.appendChild(host);
+  const root = createRoot(host);
+  roots.push(root);
+  await act(async () => {
+    root.render(
+      <ImportSheet
+        open={true}
+        onOpenChange={() => {}}
+        onAdd={onAdd}
+        systems={[]}
+        onToast={onToast}
+        onSaved={() => {}}
+      />,
+    );
+  });
+  return { onAdd, onToast };
+}
+
+function button(label: string): HTMLButtonElement | undefined {
+  return [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) =>
+    b.textContent?.trim().includes(label),
+  );
+}
+
+describe("ImportSheet DNA & AI tab", () => {
+  it("loads a Quick Starter preset into the visual DNA Preview Card and saves with dna", async () => {
+    const { onAdd } = await mountSheet();
+
+    const starters = [...document.querySelectorAll<HTMLButtonElement>(".app-import-starter")];
+    expect(starters).toHaveLength(4);
+    const warmPaper = starters.find((b) => b.textContent?.includes("Warm Paper"))!;
+    expect(warmPaper).toBeTruthy();
 
     await act(async () => {
-      root.render(
-        <ImportSheet
-          open={true}
-          onOpenChange={() => {}}
-          onAdd={onAdd}
-          systems={[]}
-          onToast={onToast}
-          onSaved={() => {}}
-        />,
-      );
+      warmPaper.click();
     });
 
-    // Verify Copy AI Prompt button exists
-    const buttons = [...document.querySelectorAll("button")];
-    const promptBtn = buttons.find((b) => b.textContent?.includes("Copy AI Prompt"));
-    expect(promptBtn).toBeTruthy();
+    // Visual DNA Preview Card opens with 6-swatch palette, traits, and collapsed CSS disclosure
+    const card = document.querySelector(".app-import-dnacard");
+    expect(card).not.toBeNull();
+    expect(card!.textContent).toContain("Warm Paper");
+    expect(card!.textContent).toContain("Light");
+    expect(card!.textContent).toContain("100%");
+    expect(card!.querySelectorAll(".app-import-swatchitem")).toHaveLength(6);
+    expect(card!.textContent).toContain("flat-tonal");
+    expect(card!.textContent).toContain("Newsreader / IBM Plex Sans");
+    expect(card!.querySelector(".app-import-compiled")?.hasAttribute("open")).toBe(false);
 
-    // Paste DNA JSON into the textarea
-    const textarea = document.querySelector<HTMLTextAreaElement>('textarea[name="import-css"]')!;
+    // System name input auto-filled
+    const nameInput = document.querySelector<HTMLInputElement>('input[aria-label="System name"]')!;
+    expect(nameInput.value).toBe("Warm Paper");
+
+    // Clicking Create system calls onAdd with name, 100% compiled CSS, source, and dna
+    await act(async () => {
+      button("Create system")!.click();
+    });
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    const [savedName, savedCss, savedSource, savedDna] = onAdd.mock.calls[0];
+    expect(savedName).toBe("Warm Paper");
+    const { base } = parseThemes(savedCss);
+    expect(computeCoverage(base.map((t) => t.name)).pct).toBe(100);
+    expect(savedSource).toMatchObject({ kind: "dna" });
+    expect(savedDna).toMatchObject({ format: "dsv-dna-v2", name: "Warm Paper", mode: "light" });
+  });
+
+  it("compiles a pasted fenced dsv-dna-v2 JSON into a visual DNA Preview Card (not raw CSS wall) and saves with dna", async () => {
+    const { onAdd } = await mountSheet();
+
+    expect(button("Copy AI Prompt")).toBeTruthy();
+
+    const textarea = document.querySelector<HTMLTextAreaElement>('textarea[aria-label="DNA JSON"]')!;
     expect(textarea).toBeTruthy();
     const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!;
     await act(async () => {
-      setter.call(textarea, SAMPLE_DNA);
+      setter.call(textarea, "```json\n" + SAMPLE_DNA + "\n```");
       textarea.dispatchEvent(new Event("input", { bubbles: true }));
     });
 
-    // Compiled CSS in textarea should have 100% v2 coverage
-    const compiled = textarea.value;
-    const { base } = parseThemes(compiled);
-    expect(computeCoverage(base.map((t) => t.name)).pct).toBe(100);
+    // Replaced by the visual DNA Preview Card (not a 300-line raw CSS textarea)
+    expect(document.querySelector('textarea[aria-label="DNA JSON"]')).toBeNull();
+    const card = document.querySelector(".app-import-dnacard")!;
+    expect(card).not.toBeNull();
+    expect(card.textContent).toContain("Studio Paper");
+    expect(card.textContent).toContain("100%");
+    expect(card.querySelector(".app-import-metaphor")?.textContent).toContain(
+      "Warm architectural tracing paper",
+    );
+    expect(card.querySelectorAll(".app-import-swatchitem")).toHaveLength(6);
 
-    // Clicking the primary Save/Add button calls onAdd with "Studio Paper" and compiled CSS
-    const submit = document.querySelector<HTMLButtonElement>(".app-import-footer .tok-btn-primary") ??
-      [...document.querySelectorAll("button")].find((b) => b.className.includes("tok-btn-primary"))!;
-    expect(submit).toBeTruthy();
+    // Clicking Create system passes compiled CSS + parsed dna
     await act(async () => {
-      submit.click();
+      button("Create system")!.click();
     });
     expect(onAdd).toHaveBeenCalledTimes(1);
-    expect(onAdd.mock.calls[0][0]).toBe("Studio Paper");
-    expect(onAdd.mock.calls[0][1]).toContain("--bg-canvas:");
+    const [savedName, savedCss, , savedDna] = onAdd.mock.calls[0];
+    expect(savedName).toBe("Studio Paper");
+    expect(savedCss).toContain("--bg-canvas:");
+    const { base } = parseThemes(savedCss);
+    expect(computeCoverage(base.map((t) => t.name)).pct).toBe(100);
+    expect(savedDna).toMatchObject({ format: "dsv-dna-v2", name: "Studio Paper" });
   });
 });

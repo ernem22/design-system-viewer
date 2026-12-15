@@ -4,9 +4,7 @@ import { act } from "react";
 import type { Root } from "react-dom/client";
 import { ImportSheet } from "./ImportSheet.tsx";
 
-// The sheet is one surface: title, subline, one paste buffer, a muted source
-// line, a live summary, a collapsed schema helper, identity (new-system mode)
-// and one primary action. These tests pin the composition and the write gate.
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const JSON_EXPORT = JSON.stringify({
   name: "Aurora",
@@ -55,6 +53,12 @@ function button(label: string, scope: ParentNode = document): HTMLButtonElement 
   );
 }
 
+function tab(label: string): HTMLButtonElement | undefined {
+  return [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
+    (b) => b.textContent?.trim() === label,
+  );
+}
+
 async function click(el: HTMLElement | undefined): Promise<void> {
   await act(async () => el!.click());
 }
@@ -71,19 +75,23 @@ afterEach(() => {
 });
 
 describe("ImportSheet composition", () => {
-  it("is one sheet: title, paste buffer, collapsed schema helper, one primary", async () => {
+  it("renders the 3-tab DNA-first Studio dialog by default", async () => {
     await renderSheet();
     expect(document.querySelector(".app-import-sheet")).not.toBeNull();
     expect(document.querySelector(".app-import-title")?.textContent).toBe("Add a system");
-    expect(document.querySelector(".app-import-sub")?.textContent).toMatch(/nothing is saved/i);
-    expect(textPane()).not.toBeNull();
-    expect(document.querySelector(".app-import-sourcebar")).not.toBeNull();
-    expect(document.querySelector(".app-import-schema")?.hasAttribute("open")).toBe(false);
+    expect(document.querySelector(".app-import-sub")?.textContent).toBe(
+      "Generate with AI, start from a DNA preset, or import CSS.",
+    );
+    expect(document.querySelector('[role="tablist"]')).not.toBeNull();
+    expect(tab("DNA & AI")?.getAttribute("data-state")).toBe("active");
+    expect(tab("Import CSS")).toBeDefined();
+    expect(tab("Clone")).toBeDefined();
     expect(nameField()).not.toBeNull();
-    expect(button("Save system")).toBeDefined();
+    expect(button("Create system")).toBeDefined();
     expect(button("Cancel")).toBeDefined();
-    // No stepper and no second screen.
-    expect(document.querySelector(".app-import-steps")).toBeNull();
+    // Removed legacy clutter
+    expect(document.querySelector(".app-import-empty")).toBeNull();
+    expect(document.querySelector(".app-import-modes")).toBeNull();
   });
 
   it("marks the content aria-modal on its dialog role", async () => {
@@ -94,16 +102,20 @@ describe("ImportSheet composition", () => {
     expect(content.getAttribute("aria-labelledby")).toBeTruthy();
   });
 
-  it("reads a pasted JSON export into the buffer and the name", async () => {
+  it("reads a pasted JSON export into the buffer and the name in Import CSS tab", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
+    expect(document.querySelector(".app-import-empty")).toBeNull();
+    expect(document.querySelector(".app-import-schema")?.hasAttribute("open")).toBe(false);
     await act(async () => setValue(textPane()!, JSON_EXPORT));
     expect(textPane()!.value).toBe("--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;");
     expect(nameField()!.value).toBe("Aurora");
     expect(document.querySelector(".app-import-source")?.textContent).toContain("JSON export");
   });
 
-  it("opens a dropped JSON export with its css and name", async () => {
+  it("opens a dropped JSON export directly in Import CSS with its css and name", async () => {
     await renderSheet(JSON_EXPORT);
+    expect(tab("Import CSS")?.getAttribute("data-state")).toBe("active");
     expect(textPane()!.value).toBe("--bg-canvas: #0a0a0f;\n--fg-default: #f0f0f3;");
     expect(nameField()!.value).toBe("Aurora");
   });
@@ -112,6 +124,7 @@ describe("ImportSheet composition", () => {
 describe("ImportSheet write gate", () => {
   it("writes nothing without a schema token, and says why", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--not-a-schema-token: 1;"));
     await click(button("Save system"));
     expect(added).toHaveLength(0);
@@ -120,6 +133,7 @@ describe("ImportSheet write gate", () => {
 
   it("writes on the primary action with the name in the field", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--bg-canvas: #fff;"));
     await act(async () => setValue(nameField()!, "Probe"));
     await click(button("Save system"));
@@ -130,9 +144,9 @@ describe("ImportSheet write gate", () => {
 
   it("asks before discarding a non-empty buffer", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--bg-canvas: #fff;"));
     await click(button("Cancel"));
-    // The close was intercepted, not performed.
     expect(opened).toHaveLength(0);
     expect(document.querySelector(".app-import-collision")?.textContent).toMatch(/discard this import/i);
 
@@ -147,6 +161,7 @@ describe("ImportSheet write gate", () => {
 
   it("reviews the real diff inline before saving", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--bg-canvas: #fff;\n--accent-solid: #111;"));
     const review = document.querySelector(".app-import-review")!;
     expect(review.textContent).toContain("Added 2");

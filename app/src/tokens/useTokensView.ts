@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { lintTokens, parseTokens } from "../../../src/core/parse.js";
+import { resolveTokenMap } from "../../../src/core/compiler.js";
 import { categorize } from "../../../src/core/taxonomy.js";
 import { coverage } from "../../../src/core/schema.js";
 import { systemTokenMap } from "../systems/store.ts";
 import type { DesignSystem, Token, TokenGroup, TokenGroupKind } from "../systems/store.ts";
+import type { IconName } from "../lib/icons.tsx";
 import type { RailGroups, RailLink } from "../lib/railTypes.ts";
 import type { PushToast } from "../lib/toasts.ts";
 import { readViewUrl } from "../lib/urlState.ts";
@@ -34,6 +36,51 @@ const KIND_ORDER: readonly TokenGroupKind[] = [
   "component",
   "raw",
 ];
+
+const KIND_ICONS: Partial<Record<TokenGroupKind, IconName>> = {
+  type: "type",
+  length: "ruler",
+  shadow: "square",
+  motion: "activity",
+  number: "hash",
+  component: "box",
+};
+
+const COLOR_GROUP_SWATCH_TOKEN: Record<string, string> = {
+  "raw-neutral": "--raw-neutral-9",
+  "raw-accent": "--accent-solid",
+  "raw-status": "--danger-solid",
+  "semantic-surface": "--bg-canvas",
+  "semantic-foreground": "--fg-default",
+  "semantic-fg": "--fg-default",
+  "semantic-accent": "--accent-solid",
+  "semantic-status": "--success-solid",
+  "semantic-border": "--border-strong",
+  "semantic-charts": "--chart-1",
+  "semantic-chart": "--chart-1",
+};
+
+export type TierFilter = "all" | "T1" | "T2" | "T3";
+
+function matchesTier(groupId: string, groupLabel: string, tierFilter: TierFilter): boolean {
+  if (tierFilter === "all") return true;
+  if (tierFilter === "T1") return groupId.startsWith("raw-") || /^Tier\s+1\s*\//.test(groupLabel);
+  if (tierFilter === "T2") return groupId.startsWith("semantic-") || /^Tier\s+2\s*\//.test(groupLabel);
+  if (tierFilter === "T3") return groupId.startsWith("component-") || /^Tier\s+3\s*\//.test(groupLabel);
+  return true;
+}
+
+const TIER_PREFIX_RE = /^Tier\s+([123])\s*\/\s*/;
+
+function formatGroupLabel(raw: string): { label: string; title?: string; tier?: "T1" | "T2" | "T3" } {
+  const m = TIER_PREFIX_RE.exec(raw);
+  if (!m) return { label: raw };
+  return {
+    label: raw.slice(m[0].length),
+    title: raw,
+    tier: `T${m[1]}` as "T1" | "T2" | "T3",
+  };
+}
 
 const KIND_RANK: Record<TokenGroupKind, number> = {
   color: 0,
@@ -100,6 +147,7 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
   // readViewUrl normalises it to null). App's URL effect keeps both in sync
   // while the Tokens tab is active.
   const [filter, setFilter] = useState(() => readViewUrl().f ?? "");
+  const [tierFilter, setTierFilter] = useState<TierFilter>("all");
   const [showMissing, setShowMissing] = useState(true);
   const [schemaMode, setSchemaMode] = useState(() => readViewUrl().tv === "schema");
   const [selectedName, setSelectedName] = useState<string | null>(null);
@@ -115,6 +163,7 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
     prevSlugRef.current = slug;
     if (!prev || prev === slug) return;
     setFilter("");
+    setTierFilter("all");
     setSchemaMode(false);
     setSelectedName(null);
   }, [slug]);
@@ -124,6 +173,7 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
   // so SchemaView, the copy flow and Preview all agree.
   const tokens = useMemo(() => (css ? (parseTokens(css) as Token[]) : []), [css]);
   const valueMap = useMemo(() => tokenValueMap(system), [system]);
+  const resolvedMap = useMemo(() => resolveTokenMap(valueMap) as Map<string, string>, [valueMap]);
 
   // Coverage is always computed live: stored snapshots go stale when the
   // schema grows and then silently break "Show missing" + missing rows.
@@ -163,13 +213,14 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
   const visibleGroups = useMemo<VisibleGroup[]>(() => {
     const out: VisibleGroup[] = [];
     for (const group of groups) {
+      if (!matchesTier(group.id, group.label, tierFilter)) continue;
       const matched = group.tokens.filter((t) => matchTok(t.name));
       if (!matched.length) continue;
       out.push({ group, tokens: matched, missing: missingByCat.get(group.id) ?? [] });
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groups, missingByCat, q]);
+  }, [groups, missingByCat, q, tierFilter]);
 
   // Reference categories the system has *nothing* for yet (old gallery's
   // 0/N sections) — only when showMissing is on.
@@ -196,9 +247,20 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
     if (schemaMode) {
       const links: RailLink[] = [];
       for (const g of cov.groups) {
+        if (!matchesTier(g.id, g.label, tierFilter)) continue;
         const names = g.present.concat(g.missing).filter(matchTok);
         if (!names.length) continue;
-        links.push({ id: schemaAnchor(g.id), label: g.label, count: `${g.present.length}/${g.expected}` });
+        const formatted = formatGroupLabel(g.label);
+        const swatchToken = COLOR_GROUP_SWATCH_TOKEN[g.id];
+        const swatch = swatchToken ? resolvedMap.get(swatchToken) : undefined;
+        links.push({
+          id: schemaAnchor(g.id),
+          label: formatted.label,
+          title: formatted.title,
+          tier: formatted.tier,
+          swatch,
+          count: `${g.present.length}/${g.expected}`,
+        });
       }
       return links.length ? [["Schema", links]] : [];
     }
@@ -207,11 +269,23 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
     for (const { group, tokens: toks } of visibleGroups) {
       const label = KIND_LABELS[group.kind] ?? "Other";
       if (!byKind.has(label)) byKind.set(label, []);
-      byKind.get(label)?.push({ id: groupAnchor(group.id), label: group.label, count: toks.length });
+      const formatted = formatGroupLabel(group.label);
+      const swatchToken = group.kind === "color" ? COLOR_GROUP_SWATCH_TOKEN[group.id] : undefined;
+      const swatch = swatchToken ? resolvedMap.get(swatchToken) : undefined;
+      const icon = swatch ? undefined : KIND_ICONS[group.kind] ?? (group.kind === "color" ? "palette" : undefined);
+      byKind.get(label)?.push({
+        id: groupAnchor(group.id),
+        label: formatted.label,
+        title: formatted.title,
+        tier: formatted.tier,
+        swatch,
+        icon,
+        count: toks.length,
+      });
     }
     return [...byKind.entries()];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schemaMode, cov, visibleGroups, q]);
+  }, [schemaMode, cov, visibleGroups, resolvedMap, q, tierFilter]);
 
   // A schema token with no value still selects: the inspector owns the
   // "Not set" / Add-token state, so selection must not vanish for a missing
@@ -254,6 +328,8 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
   return {
     filter,
     setFilter,
+    tierFilter,
+    setTierFilter,
     showMissing,
     setShowMissing,
     schemaMode,
@@ -262,6 +338,7 @@ export function useTokensView(system: DesignSystem | null, pushToast: PushToast)
     matchTok,
     tokens,
     valueMap,
+    resolvedMap,
     cov,
     warnings,
     visibleGroups,

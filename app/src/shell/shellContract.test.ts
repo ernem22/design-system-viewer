@@ -69,7 +69,7 @@ describe("shell layout contract", () => {
 
   it("owns the rail width as one token and reuses it for the leading nav cell", () => {
     const shell = declarationsFor(".app-shell").join("\n");
-    expect(shell).toMatch(/--app-rail-width:\s*208px/);
+    expect(shell).toMatch(/--app-rail-width:\s*228px/);
     for (const selector of [".app-rail-clip", ".app-rail-inner"]) {
       expect(declarationsFor(selector).join("\n"), selector).toContain(
         "var(--app-rail-width)",

@@ -65,6 +65,7 @@ export function PreviewProps({
   onStudioFocus,
   previewDarkOverride = false,
   onToast,
+  focusStudioSeq = 0,
 }: {
   system: DesignSystem | null;
   active?: boolean;
@@ -74,6 +75,7 @@ export function PreviewProps({
   previewDarkOverride?: boolean;
   onToast?: PushToast;
   onPatch?: (name: string, value: string) => void;
+  focusStudioSeq?: number;
 }) {
   const valueOf = useValueOf(system);
   const inView = useInViewSection(active);
@@ -85,6 +87,10 @@ export function PreviewProps({
   useEffect(() => {
     setPanelMode(selected ? "inspector" : "studio");
   }, [selected]);
+
+  useEffect(() => {
+    if (focusStudioSeq > 0) setPanelMode("studio");
+  }, [focusStudioSeq]);
 
   if (!onUpdateDna) {
     return <ScopePanel valueOf={valueOf} active={active} inView={inView} />;

@@ -11,10 +11,15 @@ export interface StudioFocusState {
 
 export interface StudioBoardProps {
   focus: StudioFocusState | null;
+  revealSeq?: number;
 }
 
-export const StudioBoard = memo(function StudioBoard({ focus }: StudioBoardProps) {
+export const StudioBoard = memo(function StudioBoard({ focus, revealSeq = 0 }: StudioBoardProps) {
   const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    if (revealSeq > 0) setCollapsed(false);
+  }, [revealSeq]);
   const [boardInView, setBoardInView] = useState(true);
   const [motionPlaySeq, setMotionPlaySeq] = useState(0);
   const [motionMoved, setMotionMoved] = useState(false);

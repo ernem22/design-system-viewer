@@ -3,24 +3,35 @@ import { afterEach, describe, expect, it } from "vitest";
 import { act } from "react";
 import type { Root } from "react-dom/client";
 import { ImportSheet } from "./ImportSheet.tsx";
-import type { DesignSystem, SourceProvenance } from "./store.ts";
+import type { DesignSystem, DesignSystemDna, SourceProvenance } from "./store.ts";
 
-function sys(slug: string, name: string, css: string): DesignSystem {
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+function sys(slug: string, name: string, css: string, dna?: DesignSystemDna): DesignSystem {
   return {
     slug,
     name,
     css,
+    dna,
     groups: [],
     createdAt: "2026-01-01T00:00:00.000Z",
     updatedAt: "2026-01-01T00:00:00.000Z",
   };
 }
 
-const SYSTEMS: DesignSystem[] = [sys("aurora", "Aurora", "--bg-canvas: #ffffff;\n--fg-default: #000000;")];
+const SYSTEMS: DesignSystem[] = [
+  sys("aurora", "Aurora", "--bg-canvas: #ffffff;\n--fg-default: #000000;", {
+    format: "dsv-dna-v2",
+    name: "Aurora",
+    mode: "light",
+    traits: { surface: "hairline", corners: "subtle", density: "comfortable" },
+  }),
+];
 
 let root: Root | null = null;
 let host: HTMLDivElement | null = null;
-let added: Array<{ name: string; css: string; source?: SourceProvenance }> = [];
+let added: Array<{ name: string; css: string; source?: SourceProvenance; dna?: DesignSystemDna }> =
+  [];
 let merged: Array<{ slug: string; css: string; source?: SourceProvenance }> = [];
 let replaced: Array<{ slug: string; name: string; css: string; source?: SourceProvenance }> = [];
 let closed = 0;
@@ -36,7 +47,7 @@ async function renderSheet(): Promise<void> {
         open
         systems={SYSTEMS}
         onOpenChange={() => (closed += 1)}
-        onAdd={(name, css, source) => added.push({ name, css, source })}
+        onAdd={(name, css, source, dna) => added.push({ name, css, source, dna })}
         onMerge={(slug, css, source) => merged.push({ slug, css, source })}
         onReplace={(slug, name, css, source) => replaced.push({ slug, name, css, source })}
         onToast={() => {}}
@@ -46,13 +57,9 @@ async function renderSheet(): Promise<void> {
   });
 }
 
-function setValue(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement, value: string): void {
+function setValue(el: HTMLInputElement | HTMLTextAreaElement, value: string): void {
   const proto =
-    el instanceof HTMLTextAreaElement
-      ? HTMLTextAreaElement.prototype
-      : el instanceof HTMLSelectElement
-        ? HTMLSelectElement.prototype
-        : HTMLInputElement.prototype;
+    el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   Object.getOwnPropertyDescriptor(proto, "value")!.set!.call(el, value);
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
@@ -70,13 +77,31 @@ function buttonIn(scope: ParentNode, label: string): HTMLButtonElement | undefin
 }
 
 const button = (label: string) => buttonIn(document, label);
-const mode = (label: string) =>
-  [...document.querySelectorAll<HTMLButtonElement>(".app-import-modebtn")].find(
+const tab = (label: string) =>
+  [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')].find(
     (b) => b.textContent?.trim() === label,
   );
 
 async function click(el: HTMLElement | undefined): Promise<void> {
   await act(async () => el!.click());
+}
+
+/** Open the Radix Select for merge target and pick an option by its text. */
+async function pickMergeTarget(label: string): Promise<void> {
+  const trigger = document.querySelector<HTMLButtonElement>(
+    'button[aria-label="System to merge into"]',
+  )!;
+  await act(async () => {
+    trigger.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 }));
+    trigger.click();
+  });
+  const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(
+    (o) => o.textContent?.trim() === label,
+  )!;
+  await act(async () => {
+    option.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, button: 0 }));
+    option.click();
+  });
 }
 
 afterEach(() => {
@@ -91,13 +116,17 @@ afterEach(() => {
 });
 
 describe("ImportSheet write modes", () => {
-  it("merges into a chosen system and reviews added / overridden / unchanged", async () => {
+  it("merges into a chosen system from Import CSS and reviews added / overridden / unchanged", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--bg-canvas: #111111;\n--accent-solid: #ff0000;"));
-    await click(mode("Merge into"));
-    const select = document.querySelector<HTMLSelectElement>('select[aria-label="System to merge into"]')!;
-    await act(async () => setValue(select, "aurora"));
+    await click(button("Merge into existing"));
+    await pickMergeTarget("Aurora");
 
+    expect(nameField()).toBeNull();
+    expect(document.querySelector(".app-import-targetnote")?.textContent).toContain(
+      "Merging into Aurora",
+    );
     expect(review()?.textContent).toContain("Added 1");
     expect(review()?.textContent).toContain("Overridden 1");
     expect(review()?.textContent).toContain("Unchanged 0");
@@ -112,10 +141,10 @@ describe("ImportSheet write modes", () => {
 
   it("hides the name field and shows merge errors even with a target chosen", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--not-a-schema-token: #111111;"));
-    await click(mode("Merge into"));
-    const select = document.querySelector<HTMLSelectElement>('select[aria-label="System to merge into"]')!;
-    await act(async () => setValue(select, "aurora"));
+    await click(button("Merge into existing"));
+    await pickMergeTarget("Aurora");
 
     expect(nameField()).toBeNull();
     await click(button("Merge system"));
@@ -123,30 +152,34 @@ describe("ImportSheet write modes", () => {
     expect(document.querySelector(".app-import-error")?.textContent).toMatch(/nothing to save/i);
   });
 
-  it("clones a chosen system by seeding the visible buffer", async () => {
+  it("clones a chosen system from the Clone tab with auto-suggested copy name", async () => {
     await renderSheet();
-    await click(mode("Clone from"));
-    const select = document.querySelector<HTMLSelectElement>('select[aria-label="System to clone from"]')!;
-    await act(async () => setValue(select, "aurora"));
-    expect(textPane()!.value).toContain("--bg-canvas: #ffffff;");
+    await click(tab("Clone"));
 
-    const filter = document.querySelector<HTMLInputElement>('input[aria-label="Filter tokens by name"]')!;
-    await act(async () => setValue(filter, "--accent-solid"));
-    const row = document.querySelector<HTMLInputElement>('input[aria-label="--accent-solid"]')!;
-    await act(async () => setValue(row, "#ff0000"));
-    await act(async () => setValue(nameField()!, "Aurora copy"));
+    expect(button("Clone system")?.disabled).toBe(true);
+
+    const card = document.querySelector<HTMLButtonElement>(".app-import-clonecard")!;
+    expect(card).not.toBeNull();
+    expect(card.textContent).toContain("Aurora");
+    expect(card.textContent).toContain("hairline · subtle · comfortable");
+    expect(card.textContent).toContain("Light");
+
+    await click(card);
+    expect(card.getAttribute("aria-pressed")).toBe("true");
+    expect(nameField()!.value).toBe("Aurora copy");
+    expect(button("Clone system")?.disabled).toBe(false);
 
     await click(button("Clone system"));
     expect(added).toHaveLength(1);
     expect(added[0].name).toBe("Aurora copy");
     expect(added[0].css).toContain("--bg-canvas: #ffffff;");
-    expect(added[0].css).toContain("--accent-solid: #ff0000;");
-    expect(added[0].css.match(/--bg-canvas:/g)).toHaveLength(1);
     expect(added[0].source).toMatchObject({ kind: "clone" });
+    expect(added[0].dna).toMatchObject({ name: "Aurora" });
   });
 
   it("records the import source on a plain new-system write", async () => {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--bg-canvas: #123456;"));
     await act(async () => setValue(nameField()!, "Probe"));
     await click(button("Save system"));
@@ -160,6 +193,7 @@ describe("ImportSheet write modes", () => {
 describe("ImportSheet slug-collision resolution", () => {
   async function collide(): Promise<void> {
     await renderSheet();
+    await click(tab("Import CSS"));
     await act(async () => setValue(textPane()!, "--bg-canvas: #111111;"));
     await act(async () => setValue(nameField()!, "Aurora"));
     await click(button("Save system"));

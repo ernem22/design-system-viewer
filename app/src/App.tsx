@@ -32,7 +32,8 @@ import { GallerySection } from "./gallery/ui.tsx";
 import { TokensProps } from "./tokens/TokensProps.tsx";
 import { TokensView } from "./tokens/TokensView.tsx";
 import { download, systemToCss } from "./tokens/export.ts";
-import { useTokensView } from "./tokens/useTokensView.ts";
+import { useTokensView, type TierFilter } from "./tokens/useTokensView.ts";
+import { CONTRAST_SECTION_ID, useContrastRows } from "./tokens/useContrastRows.ts";
 import { useGalleryOutline } from "./lib/galleryOutline.ts";
 import { CompareView } from "./compare/CompareView.tsx";
 import { CompareRail } from "./compare/CompareRail.tsx";
@@ -49,6 +50,13 @@ import "./gallery/gallery.css";
 // useGalleryOutline's effect only needs to re-scan the DOM if this changes.
 const ENTRY_IDS = COMPONENT_ENTRIES.map((e) => e.id);
 const APP_TITLE = "Design System Viewer";
+const PREVIEW_DEFAULT_OPEN = ["Components", "Extras"];
+const TIER_OPTIONS: Array<{ value: TierFilter; label: string }> = [
+  { value: "all", label: "All" },
+  { value: "T1", label: "T1" },
+  { value: "T2", label: "T2" },
+  { value: "T3", label: "T3" },
+];
 
 function App() {
   const {
@@ -301,6 +309,38 @@ function App() {
   // left-rail group nav and its right-rail inspector (lifted to App, passed
   // down as props; no context).
   const tokensView = useTokensView(active, pushToast);
+  const { rows: contrastRows, pairs: contrastPairs } = useContrastRows(
+    tokensView.valueMap,
+    tab === "tokens" && !tokensView.schemaMode,
+  );
+  const contrastPassCount = useMemo(
+    () => contrastRows.filter((r) => r.tone === "yes").length,
+    [contrastRows],
+  );
+  const [revealBoardSeq, setRevealBoardSeq] = useState(0);
+  const [focusStudioSeq, setFocusStudioSeq] = useState(0);
+
+  const previewDnaSwatches = useMemo(() => {
+    const m = tokensView.resolvedMap;
+    return [
+      { label: "Canvas", color: m.get("--bg-canvas") ?? "#ffffff" },
+      { label: "Surface", color: m.get("--bg-surface") ?? "#ffffff" },
+      { label: "Ink", color: m.get("--fg-default") ?? "#111111" },
+      { label: "Accent", color: m.get("--accent-solid") ?? "#18181b" },
+      { label: "Danger", color: m.get("--danger-solid") ?? "#b91c1c" },
+    ];
+  }, [tokensView.resolvedMap]);
+
+  const previewTraitLine = useMemo(() => {
+    const t = active?.dna?.traits;
+    if (!t) return "Raw CSS tokens";
+    const parts = [t.surface, t.corners, t.navStyle].filter(Boolean);
+    return parts.length > 0 ? parts.join(" · ") : "Raw CSS tokens";
+  }, [active]);
+
+  const previewCovPct = tokensView.cov.expected
+    ? Math.round((tokensView.cov.present / tokensView.cov.expected) * 100)
+    : 0;
 
   // Compare tab view model — same lifted-to-App.tsx shape as tokensView,
   // fed its own tab's rail/content/props (see Scope note in issue #1).
@@ -660,6 +700,44 @@ function App() {
       onDismiss={handleSharedDismiss}
     />
   ) : null;
+  const dnaFooter = active ? (
+    <div className="app-rail-dna-card" aria-label="Active DNA">
+      <div className="app-rail-dna-strip" aria-hidden="true">
+        {previewDnaSwatches.map((sw) => (
+          <span
+            key={sw.label}
+            className="app-rail-dna-swatch"
+            style={{ background: sw.color }}
+            title={`${sw.label}: ${sw.color}`}
+          />
+        ))}
+      </div>
+      <div className="app-rail-dna-meta">
+        <span className="app-rail-dna-traits" title={previewTraitLine}>
+          {previewTraitLine}
+        </span>
+        <span
+          className="app-rail-dna-cov"
+          title={`${tokensView.cov.present}/${tokensView.cov.expected} tokens`}
+        >
+          {previewCovPct}%
+        </span>
+        {!propsOpen && (
+          <button
+            type="button"
+            className="app-rail-dna-cta"
+            onClick={() => {
+              revealProps();
+              setFocusStudioSeq((n) => n + 1);
+            }}
+          >
+            Studio →
+          </button>
+        )}
+      </div>
+    </div>
+  ) : undefined;
+
   const tabs: ShellTab[] = [
     {
       id: "tokens",
@@ -686,6 +764,69 @@ function App() {
           searching={tokensView.searching}
           syncSection={sectionSyncArmed && tab === "tokens"}
           active={tab === "tokens"}
+          pinnedTop={
+            active ? (
+              <div className="app-rail-tier-filter" role="group" aria-label="Filter by token tier">
+                {TIER_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    className="app-rail-tier-btn"
+                    aria-pressed={tokensView.tierFilter === opt.value}
+                    onClick={() => tokensView.setTierFilter(opt.value)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            ) : undefined
+          }
+          pinnedBottom={
+            active && !tokensView.schemaMode && (contrastPairs.length > 0 || tokensView.warnings.length > 0) ? (
+              <>
+                <span className="app-rail-audit-head">Audit</span>
+                {contrastPairs.length > 0 && (
+                  <a
+                    href={`#${CONTRAST_SECTION_ID}`}
+                    className="app-rail-link"
+                    title="Jump to WCAG contrast audit"
+                  >
+                    <Icon name="shield" size={13} className="app-rail-ico" />
+                    <span className="app-rail-label">Contrast</span>
+                    {contrastRows.length > 0 && (
+                      <span
+                        className={`app-rail-badge app-rail-badge--${
+                          contrastPassCount === contrastRows.length ? "ok" : "warn"
+                        }`}
+                      >
+                        {contrastPassCount}/{contrastRows.length} AA
+                      </span>
+                    )}
+                  </a>
+                )}
+                {tokensView.warnings.length > 0 && (
+                  <button
+                    type="button"
+                    className="app-rail-link app-rail-audit-btn"
+                    title="Jump to lint warnings"
+                    onClick={() => {
+                      const main = document.querySelector<HTMLElement>(".app-main");
+                      const warns = document.querySelector<HTMLDetailsElement>(".tok-warns");
+                      if (warns) warns.open = true;
+                      main?.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                  >
+                    <Icon name="activity" size={13} className="app-rail-ico" />
+                    <span className="app-rail-label">Warnings</span>
+                    <span className="app-rail-badge app-rail-badge--warn">
+                      {tokensView.warnings.length}
+                    </span>
+                  </button>
+                )}
+              </>
+            ) : undefined
+          }
+          footer={dnaFooter}
         />
       ),
       propsPanel: active && (
@@ -710,7 +851,7 @@ function App() {
           {tab === "preview" && sharedBanner}
           {active ? (
             <div className="dsv-stage-canvas">
-              <StudioBoard focus={studioFocus} />
+              <StudioBoard focus={studioFocus} revealSeq={revealBoardSeq} />
               <PreviewNotes system={active} error={loadError} onRetry={retry} />
               {shownEntries?.size === 0 && <div className="dsv-err">No sections match “{query.trim()}”.</div>}
               {previewOpened &&
@@ -745,6 +886,7 @@ function App() {
           searching={searching}
           syncSection={sectionSyncArmed && tab === "preview"}
           active={tab === "preview"}
+          defaultOpenGroups={PREVIEW_DEFAULT_OPEN}
           search={{
             value: query,
             onChange: setQuery,
@@ -752,6 +894,25 @@ function App() {
             ariaLabel: "Search components",
             name: "q",
           }}
+          pinnedTop={
+            active ? (
+              <button
+                type="button"
+                className="app-rail-specimen-btn"
+                onClick={() => {
+                  setRevealBoardSeq((n) => n + 1);
+                  document.querySelector<HTMLElement>(".app-main")?.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
+                }}
+              >
+                <span className="app-rail-specimen-dot" aria-hidden="true" />
+                <span>Live Specimen</span>
+              </button>
+            ) : undefined
+          }
+          footer={dnaFooter}
         />
       ),
       propsPanel: (
@@ -763,6 +924,7 @@ function App() {
           onStudioFocus={triggerStudioFocus}
           previewDarkOverride={previewDark}
           onToast={pushToast}
+          focusStudioSeq={focusStudioSeq}
         />
       ),
     },
