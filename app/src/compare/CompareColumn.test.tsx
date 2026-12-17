@@ -10,6 +10,7 @@ import type { DesignSystem } from "../systems/store.ts";
 import { usePortalContainer } from "../gallery/ui.tsx";
 import { BASIC_OPTIONS, COMPONENT_OPTIONS, SCREEN_OPTIONS } from "./registry.tsx";
 import type { ComparableOption } from "./registry.tsx";
+import { REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
 
 // Issue #39: the compare-only Basics renderers (Inputs: c-e/c-p/c-n/c-d,
 // LoginCard: lc-e/lc-p) hardcoded element ids, so mounting the same renderer
@@ -335,6 +336,6 @@ describe("CompareColumn coverage badge below 100% only (#325)", () => {
     const badges = [...host.querySelectorAll(".cmp-cov")];
     expect(badges).toHaveLength(1);
     expect(badges[0].textContent).toBe("32%");
-    expect(badges[0].getAttribute("title")).toContain("263");
+    expect(badges[0].getAttribute("title")).toContain(String(REFERENCE_TOKEN_COUNT));
   });
 });

@@ -11,7 +11,7 @@ import { copyLinkToView } from "./lib/copyLink.ts";
 import { decodeSystem, type DecodedSharedSystem } from "./lib/shareLink.ts";
 import { SharedSystemBanner } from "./shell/SharedSystemBanner.tsx";
 import { buildSystem, parseTokens } from "../../src/core/parse.js";
-import { compileDnaTokens, isDarkTokenMap } from "../../src/core/compiler.js";
+import { compileDnaToCss, compileDnaTokens, isDarkTokenMap } from "../../src/core/compiler.js";
 import { isJsonFile, readCssFile, useCssFileDrop } from "./lib/cssImport.ts";
 import { readSystemJson } from "./lib/systemImport.ts";
 import { useGoogleFonts } from "./lib/googleFonts.ts";
@@ -32,6 +32,7 @@ import { GallerySection } from "./gallery/ui.tsx";
 import { TokensProps } from "./tokens/TokensProps.tsx";
 import { TokensView } from "./tokens/TokensView.tsx";
 import { download, systemToCss } from "./tokens/export.ts";
+import { ExportDialog } from "./tokens/ExportDialog.tsx";
 import { useTokensView, type TierFilter } from "./tokens/useTokensView.ts";
 import { CONTRAST_SECTION_ID, useContrastRows } from "./tokens/useContrastRows.ts";
 import { useGalleryOutline } from "./lib/galleryOutline.ts";
@@ -91,16 +92,25 @@ function App() {
   // refresh never re-triggers the banner and later copies carry no stale `s`.
   // A rejection toasts "This shared link is damaged" and the app continues
   // normally, with no banner and nothing saved.
+  // Captured during the first render and released only by a decode that was not
+  // cancelled: StrictMode re-runs this effect after the first run has already
+  // cleared the URL, so re-reading `?s=` there would find nothing.
+  const pendingShareRef = useRef<string | null | undefined>(undefined);
+  if (pendingShareRef.current === undefined) pendingShareRef.current = readSharedParam();
   useEffect(() => {
-    const s = readSharedParam();
+    const s = pendingShareRef.current;
     if (!s) return;
     clearSharedParam();
     let alive = true;
     decodeSystem(s).then(
       (decoded) => {
-        if (alive) setSharedOffer(decoded);
+        if (!alive) return;
+        pendingShareRef.current = null;
+        setSharedOffer(decoded);
       },
       () => {
+        if (!alive) return;
+        pendingShareRef.current = null;
         pushToast("This shared link is damaged", "warn");
       },
     );
@@ -126,7 +136,10 @@ function App() {
   const handleSharedOpen = useCallback(() => {
     if (!sharedOffer) return;
     setSessionSystem(
-      buildSystem({ name: sharedOffer.name, css: sharedOffer.css }) as DesignSystem,
+      {
+        ...(buildSystem({ name: sharedOffer.name, css: sharedOffer.css }) as DesignSystem),
+        ...(sharedOffer.dna ? { dna: sharedOffer.dna } : {}),
+      },
     );
     setSharedOffer(null);
   }, [sharedOffer]);
@@ -141,12 +154,14 @@ function App() {
         return false;
       }
       return (
+        // Same tokens but different DNA is not a twin: its rules would be lost.
+        (!sharedOffer.dna || JSON.stringify(s.dna) === JSON.stringify(sharedOffer.dna)) &&
         theirs.length === sharedOffer.tokens.length &&
         theirs.every((t) => wanted.get(t.name) === t.value)
       );
     });
     if (twin) setActiveSlug(twin.slug);
-    else addSystem(sharedOffer.name, sharedOffer.css);
+    else addSystem(sharedOffer.name, sharedOffer.css, undefined, sharedOffer.dna);
     setSessionSystem(null);
     setSharedOffer(null);
   }, [sharedOffer, systems, addSystem, setActiveSlug]);
@@ -241,6 +256,8 @@ function App() {
   // One import surface, two entry points: the topbar "+" opens it for a new
   // system, the Tokens "Add tokens" opens it scoped to the active system.
   const [importOpen, setImportOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const openExport = useCallback(() => setExportOpen(true), []);
   const [importInitialCss, setImportInitialCss] = useState("");
   const [importScope, setImportScope] = useState<DesignSystem | null>(null);
   const openAdd = useCallback((css = "") => {
@@ -478,9 +495,18 @@ function App() {
   const handleUpdateDna = useCallback(
     (slug: string, nextDna: DesignSystemDna, opts?: { saveNow?: boolean }) => {
       if (nextDna.mode === "dark") setDarkPreview(false);
+      // A session-only shared system can share its slug with a saved one, so
+      // its edits must never reach the store.
+      if (sessionSystem?.slug === slug) {
+        setSessionSystem({
+          ...(buildSystem({ name: sessionSystem.name, slug, css: compileDnaToCss(nextDna) }) as DesignSystem),
+          dna: nextDna,
+        });
+        return;
+      }
       updateSystemDna(slug, nextDna, opts);
     },
-    [updateSystemDna],
+    [sessionSystem, updateSystemDna],
   );
 
   // Transient contextual focus highlight for Live Studio Board (clears after 1.1s).
@@ -664,7 +690,7 @@ function App() {
     // The copied URL embeds the active system (`s`), so a recipient without
     // the sender's localStorage still gets the tokens. Past the embed limit
     // the plain link is copied and the toast says where to share instead.
-    copyLinkToView(active ? { name: active.name, css: active.css } : null).then(
+    copyLinkToView(active ? { name: active.name, css: active.css, dna: active.dna } : null).then(
       (result) => {
         if (result.tooLarge)
           pushToast(
@@ -839,6 +865,7 @@ function App() {
           onPreviewDna={previewSystemDna}
           onStudioFocus={triggerStudioFocus}
           previewDarkOverride={previewDark}
+          onOpenExport={openExport}
         />
       ),
     },
@@ -925,6 +952,7 @@ function App() {
           previewDarkOverride={previewDark}
           onToast={pushToast}
           focusStudioSeq={focusStudioSeq}
+          onOpenExport={openExport}
         />
       ),
     },
@@ -992,6 +1020,7 @@ function App() {
                   onDuplicate={handleDuplicate}
                   onExportCss={handleExportCss}
                   onExportJson={handleExportJson}
+                  onOpenExport={openExport}
                   onDelete={handleDelete}
                 />
               </div>
@@ -1070,6 +1099,7 @@ function App() {
         }}
       />
       {dragging && <DropOverlay />}
+      <ExportDialog open={exportOpen} onOpenChange={setExportOpen} system={active} onToast={pushToast} />
       <Toasts toasts={toasts} queue={toastQueue} />
     </>
   );

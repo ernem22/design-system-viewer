@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import SystemSwitcher from "./SystemSwitcher.tsx";
 import { systemCoveragePercent, type DesignSystem, type TokenGroup, type Token } from "./store.ts";
-import { REFERENCE } from "../../../src/core/schema.js";
+import { REFERENCE, REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
 
 // Issue #36: the switcher re-parsed every system's full CSS on every App
 // re-render (each search keystroke), because `systemCoveragePercent(s)` ran
@@ -130,12 +130,14 @@ describe("SystemSwitcher coverage memo", () => {
   it("renders the header pct and every menu row pct from the memo", async () => {
     const systems = [system("aurora", 22), system("chatgpt", 44)];
     const expected = systems.map((s) => real(s));
-    expect(expected).toEqual([8, 17]);
+    const pct22 = Math.round((22 / REFERENCE_TOKEN_COUNT) * 100);
+    const pct44 = Math.round((44 / REFERENCE_TOKEN_COUNT) * 100);
+    expect(expected).toEqual([pct22, pct44]);
     await render(systems, systems[1]);
 
     // The trigger only shows the active system's badge; the menu rows carry
     // the rest through the same memoized map.
-    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("17%");
+    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe(`${pct44}%`);
   });
 
   it("exposes the full active name through title and aria-label", async () => {
@@ -153,8 +155,10 @@ describe("SystemSwitcher coverage memo", () => {
 
   it("tracks a changed active even while the systems reference is stable", async () => {
     const systems = [system("aurora", 22), system("chatgpt", 44)];
+    const pct22 = Math.round((22 / REFERENCE_TOKEN_COUNT) * 100);
+    const pct44 = Math.round((44 / REFERENCE_TOKEN_COUNT) * 100);
     await render(systems, systems[1]);
-    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("17%");
+    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe(`${pct44}%`);
 
     // `systems` keeps its identity, so `pctMap` is not rebuilt, while the
     // active object is replaced with a different CSS under the same slug. A
@@ -162,7 +166,7 @@ describe("SystemSwitcher coverage memo", () => {
     // the `active` object it was given.
     counters.calls = 0;
     await rerender(systems, system("chatgpt", 22));
-    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe("8%");
+    expect(host!.querySelector(".app-topbar-cov")?.textContent).toBe(`${pct22}%`);
     expect(counters.calls).toBe(1); // only the active header re-evaluated
   });
 });
@@ -240,10 +244,11 @@ describe("system switcher menu cap (issue #334)", () => {
 // titled with the schema size. Two systems, one full and one partial.
 describe("SystemSwitcher coverage badge below 100% only (#325)", () => {
   it("renders no 100% badge and titles the partial badge with the schema size", async () => {
+    const partialPct = Math.round((138 / REFERENCE_TOKEN_COUNT) * 100);
     const full = system("perp-ultra-v2", REFERENCE_NAMES.length);
     expect(real(full)).toBe(100);
     const figma = { ...system("figma", 138), name: "Figma" };
-    expect(real(figma)).toBe(52);
+    expect(real(figma)).toBe(partialPct);
 
     // Active is complete: no pill anywhere in the trigger.
     await render([full, figma], full);
@@ -254,7 +259,7 @@ describe("SystemSwitcher coverage badge below 100% only (#325)", () => {
     await rerender([full, figma], figma);
     expect(host!.textContent).not.toContain("100%");
     const badge = host!.querySelector(".app-topbar-cov")!;
-    expect(badge.textContent).toBe("52%");
-    expect(badge.getAttribute("title")).toContain("263");
+    expect(badge.textContent).toBe(`${partialPct}%`);
+    expect(badge.getAttribute("title")).toContain(String(REFERENCE_TOKEN_COUNT));
   });
 });

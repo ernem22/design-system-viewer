@@ -63,7 +63,7 @@ export const CATEGORIES = [
     id: "semantic-typography",
     label: "Tier 2 / Typography",
     kind: "type",
-    test: starts("font-", "heading-", "label-", "text-", "leading-"),
+    test: starts("font-", "heading-", "display-", "label-", "text-", "leading-", "measure-"),
   },
   {
     id: "semantic-geometry",

@@ -17,7 +17,7 @@ vi.mock("../../../src/core/parse.js", async (importOriginal) => {
   };
 });
 
-import { coverage, REFERENCE } from "../../../src/core/schema.js";
+import { coverage, REFERENCE, REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
 import {
   coveragePercent,
   PCT_CACHE_MAX,
@@ -74,22 +74,27 @@ describe("systemCoveragePercent correctness", () => {
     const p2 = systemCoveragePercent(after);
     expect(p1).toBe(expectedPct(before));
     expect(p2).toBe(expectedPct(after));
-    expect(p1).toBe(8);
-    expect(p2).toBe(17);
+    expect(p1).toBe(Math.round((22 / REFERENCE_TOKEN_COUNT) * 100));
+    expect(p2).toBe(Math.round((44 / REFERENCE_TOKEN_COUNT) * 100));
   });
 
   it("does not serve a stale pct after a same-length edit in the middle", () => {
-    // 89 reference tokens rounds to 21%; dropping one lands on 20%. The
-    // renamed token sits far from both ends, so a length/head/tail key cannot
-    // tell `before` from `after` and would serve the stale 21%.
-    const names = REFERENCE_NAMES.slice(0, 89);
+    // Pick a slice size near 90 where dropping 1 token crosses an integer rounding boundary.
+    let count = 90;
+    while (
+      Math.round((count / REFERENCE_TOKEN_COUNT) * 100) <=
+      Math.round(((count - 1) / REFERENCE_TOKEN_COUNT) * 100)
+    ) {
+      count++;
+    }
+    const names = REFERENCE_NAMES.slice(0, count);
     const mid = Math.floor(names.length / 2);
     const last = names[mid].slice(-1);
     const renamed = `${names[mid].slice(0, -1)}${last === "q" ? "z" : "q"}`;
     const edited = names.slice();
     edited[mid] = renamed;
 
-    const before = system("middle-edit", 89);
+    const before = system("middle-edit", count);
     const after: DesignSystem = { ...before, css: css(edited) };
     expect(after.css.length).toBe(before.css.length);
     const at = after.css.indexOf(renamed);

@@ -8,6 +8,7 @@ import type { ComparableOption } from "./registry.tsx";
 import type { OptionGroup } from "./useCompareView.ts";
 import type { CompareViewModel } from "./useCompareView.ts";
 import type { DesignSystem } from "../systems/store.ts";
+import { REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
 
 // Issue #38: the Compare component picker rendered ~50 buttons across four
 // accordion groups with no filter shot — 27 screens meant scrolling. These
@@ -296,16 +297,17 @@ describe("CompareRail coverage badge below 100% only (#325)", () => {
 
   it("shows a titled 32% pill only on the incomplete system", async () => {
     const el = await renderCoverageRail();
+    const partialPct = `${Math.round((138 / REFERENCE_TOKEN_COUNT) * 100)}%`;
     expect(el.textContent).not.toContain("100%");
     const pills = [...el.querySelectorAll(".cmp-pct")];
     expect(pills).toHaveLength(1);
-    expect(pills[0].textContent).toBe("52%");
-    expect(pills[0].getAttribute("title")).toContain("263");
+    expect(pills[0].textContent).toBe(partialPct);
+    expect(pills[0].getAttribute("title")).toContain(String(REFERENCE_TOKEN_COUNT));
     // The pill sits on the figma catalogue row, not on the complete row.
     const figmaRow = [...el.querySelectorAll(".cmp-rail-systems .cmp-chip")].find((c) =>
       c.textContent?.includes("Figma"),
     )!;
-    expect(figmaRow.querySelector(".cmp-pct")?.textContent).toBe("52%");
+    expect(figmaRow.querySelector(".cmp-pct")?.textContent).toBe(partialPct);
     const fullRow = [...el.querySelectorAll(".cmp-rail-systems .cmp-chip")].find((c) =>
       c.textContent?.includes("Perp Ultra v2"),
     )!;

@@ -5,12 +5,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // only the bundled catalogue opened some other system. Loading with a valid
 // `?s=` now shows the SharedSystemBanner; Dismiss consumes the one-shot
 // param. RED on the parent commit, where shareLink.ts does not exist.
-vi.mock("./gallery/components/index.ts", () => ({ COMPONENT_ENTRIES: [] }));
+vi.mock("./gallery/components/index.ts", () => ({
+  COMPONENT_ENTRIES: [],
+  preloadGalleryBodies: () => {},
+}));
 
-import { act } from "react";
+import { act, StrictMode } from "react";
 import type { Root } from "react-dom/client";
 import App from "./App.tsx";
 import { encodeSystem } from "./lib/shareLink.ts";
+import { compileDnaToCss } from "../../src/core/compiler.js";
 import type { DesignSystem } from "./systems/store.ts";
 
 const seeded = {
@@ -147,6 +151,72 @@ describe("shared-system link (issue #337)", () => {
     expect(reloaded.querySelector(".app-shared-banner")).toBeNull();
     expect(new URLSearchParams(window.location.search).has("s")).toBe(false);
     expect(reloaded.textContent).toContain("Shared Three");
+  });
+
+  it("keeps the DNA and .dark tokens through Add to my systems", async () => {
+    const dna = {
+      format: "dsv-dna-v2",
+      name: "Shared DNA",
+      mode: "light" as const,
+      sector: "fintech",
+      guidelines: ["Keep hairlines thin."],
+      forbid: ["Shouting headlines."],
+    };
+    const encoded = await encodeSystem({ name: "Shared DNA", css: compileDnaToCss(dna), dna });
+    window.history.replaceState(null, "", `/?s=${encoded}`);
+
+    const el = await mountApp();
+    const banner = await waitForBanner(el);
+    expect(banner).not.toBeNull();
+    await clickButton(banner!, "Add to my systems");
+
+    const stored = JSON.parse(localStorage.getItem("dsv.app.systems.v2") ?? "[]") as DesignSystem[];
+    const added = stored.find((s) => s.name === "Shared DNA");
+    expect(added?.dna).toEqual(dna);
+    expect(added?.css).toContain(".dark {");
+    expect(added?.themes?.dark?.length).toBeGreaterThan(0);
+  });
+
+  // StrictMode runs the decode effect, cancels it, and runs it again. Reading
+  // `?s=` inside the effect lost the link: the first run had already cleared it.
+  it("decodes a v2 DNA link under StrictMode and opens it with the DNA active", async () => {
+    const dna = {
+      format: "dsv-dna-v2",
+      name: "Strict DNA",
+      mode: "light" as const,
+      guidelines: ["Survive the double mount."],
+    };
+    const css = compileDnaToCss(dna);
+    expect(css).toContain(".dark {");
+    const encoded = await encodeSystem({ name: "Strict DNA", css, dna });
+    window.history.replaceState(null, "", `/?tab=preview&s=${encoded}`);
+
+    const { createRoot } = await import("react-dom/client");
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    await act(async () => {
+      root!.render(
+        <StrictMode>
+          <App />
+        </StrictMode>,
+      );
+    });
+
+    const banner = await waitForBanner(host);
+    expect(banner).not.toBeNull();
+    expect(banner!.textContent).toContain("Strict DNA");
+    expect(new URLSearchParams(window.location.search).has("s")).toBe(false);
+
+    await clickButton(banner!, "Open (not saved)");
+
+    const el = host;
+    await vi.waitFor(async () => {
+      await act(async () => {});
+      expect(el.querySelector(".stu-rule-text")?.textContent).toBe("Survive the double mount.");
+    });
+    const stored = JSON.parse(localStorage.getItem("dsv.app.systems.v2") ?? "[]") as unknown[];
+    expect(stored).toHaveLength(1);
   });
 
   it("reports refused values in the banner without fetching them", async () => {

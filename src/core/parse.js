@@ -7,6 +7,7 @@ import {
   parseColorToSrgb,
   resolveTokenMap,
 } from "./compiler.js";
+import { compositeOverHex, evaluateContract, parseColorRgba } from "./contrast.js";
 
 /** Drop markdown code fences a user may have pasted around the block. */
 const stripFences = (css) => String(css).replace(/```[a-z]*\n?|```/gi, "");
@@ -108,16 +109,6 @@ const TIER3_PREFIX = /^--(btn|card|input|control-track|control-checked|control-i
 const V1_LEGACY_TOKENS = /^--(glow-|gradient-glow|color-brand-|color-neutral-|composition-)/;
 const ZOMBIE_MS = /\b[1-9]ms\b/i;
 
-const CONTRAST_CHECKS = [
-  ["--fg-default", "--bg-canvas"],
-  ["--fg-default", "--bg-surface"],
-  ["--fg-muted", "--bg-canvas"],
-  ["--fg-muted", "--bg-surface"],
-  ["--btn-primary-fg", "--btn-primary-bg"],
-  ["--nav-fg", "--nav-bg"],
-  ["--accent-on-solid", "--accent-solid"],
-];
-
 /**
  * Syntax + semantic/anti-slop checks — never blocks a save.
  * @param {{name:string,value:string}[]} tokens
@@ -199,33 +190,37 @@ export function lintTokens(tokens) {
   const resolved = resolveTokenMap(rawMap);
 
   // Rule 1: WCAG AA contrast (< 4.5:1)
-  for (const [fgName, bgName] of CONTRAST_CHECKS) {
-    const fgVal = resolved.get(fgName);
-    const bgVal = resolved.get(bgName);
-    if (!fgVal || !bgVal) continue;
-    const ratio = contrastRatio(fgVal, bgVal);
-    if (ratio !== null && ratio < 4.5) {
-      out.push({
-        name: fgName,
-        value: `${fgVal} on ${bgVal}`,
-        msg: `low WCAG AA contrast (${ratio.toFixed(2)}:1 < 4.5:1) against ${bgName}`,
-      });
-    }
+  for (const r of evaluateContract(resolved, { onlyLint: true })) {
+    if (r.passWcag) continue;
+    out.push({
+      name: r.fg,
+      value: `${resolved.get(r.fg)} on ${resolved.get(r.bg)}`,
+      msg: `low WCAG AA contrast (${r.wcag.toFixed(2)}:1 < ${r.minWcag}:1) against ${r.bg}`,
+    });
   }
 
-  // Rule 2: Low surface separation (monochrome mud risk)
+  // Rule 2: Low card separation (monochrome mud risk). The card is what actually sits
+  // on the canvas: --card-bg, composited over the canvas, falling back to --bg-surface
+  // for stylesheets without a component tier. A fully transparent card is a
+  // deliberate whitespace layout and is not a surface at all.
   const canvasVal = resolved.get("--bg-canvas");
-  const surfaceVal = resolved.get("--bg-surface");
+  const cardBgName = resolved.has("--card-bg") ? "--card-bg" : "--bg-surface";
+  const cardBgVal = resolved.get(cardBgName);
   const cardShadow = resolved.get("--card-shadow");
   const cardBorder = resolved.get("--card-border");
-  if (canvasVal && surfaceVal && parseColorToSrgb(canvasVal) && parseColorToSrgb(surfaceVal)) {
-    const dL = Math.abs(hexToOklch(canvasVal).L - hexToOklch(surfaceVal).L);
+  const canvasRgba = parseColorRgba(canvasVal);
+  const cardRgba = parseColorRgba(cardBgVal);
+  if (canvasRgba && canvasRgba[3] === 1 && cardRgba && cardRgba[3] > 0) {
+    const effectiveCard = compositeOverHex(cardRgba, canvasRgba);
+    const dL = Math.abs(hexToOklch(canvasVal).L - hexToOklch(effectiveCard).L);
     const noShadow = !cardShadow || cardShadow.trim() === "none";
-    const borderRatio = cardBorder ? (contrastRatio(cardBorder, surfaceVal) ?? 0) : 0;
-    if (dL < 0.025 && noShadow && borderRatio < 1.35) {
+    const borderRatio = cardBorder ? (contrastRatio(cardBorder, effectiveCard) ?? 0) : 0;
+    // 1.15 is deliberate: modern hairline borders sit around 1.18–1.25:1 and already
+    // separate a card; only borders fainter than that count as "weak".
+    if (dL < 0.025 && noShadow && borderRatio < 1.15) {
       out.push({
-        name: "--bg-surface",
-        value: surfaceVal,
+        name: cardBgName,
+        value: cardBgVal,
         msg: `low surface separation from --bg-canvas (|ΔL|=${dL.toFixed(3)}, no shadow, weak border)`,
       });
     }
@@ -268,7 +263,104 @@ export function lintTokens(tokens) {
     });
   }
 
+  // Rule 6: Universal display leading law (display headlines must be tighter than body text)
+  const displayLeadingVal = resolved.get("--display-leading");
+  if (displayLeadingVal) {
+    const num = parseFloat(displayLeadingVal);
+    if (Number.isFinite(num) && num > 1.25) {
+      out.push({
+        name: "--display-leading",
+        value: displayLeadingVal,
+        msg: "loose display leading (> 1.25); keep display headlines tighter than body text (1.00–1.18)",
+      });
+    }
+  }
+
+  // Rule 7: Muddy diffuse card shadow (non-inset blur >= 24px without glass backdrop)
+  if (cardShadow && cardShadow.trim() !== "none" && (!cardBackdrop || !/blur\(/i.test(cardBackdrop))) {
+    const hasMuddyDiffuse = splitShadowLayers(cardShadow).some((layer) => {
+      if (/\binset\b/i.test(layer) || isTransparentLayer(layer)) return false;
+      return extractShadowBlurPx(layer) >= 24;
+    });
+    if (hasMuddyDiffuse) {
+      out.push({
+        name: "--card-shadow",
+        value: cardShadow,
+        msg: "muddy diffuse card shadow (blur >= 24px); prefer hairline borders, tonal ΔL, or inset specular highlights",
+      });
+    }
+  }
+
   return out;
+}
+
+/**
+ * Split `str` on `separator` characters that sit outside any parentheses.
+ * @param {string} str
+ * @param {RegExp} separator single-character matcher
+ * @returns {string[]}
+ */
+function splitTopLevel(str, separator) {
+  const parts = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of String(str)) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    if (depth === 0 && separator.test(ch)) {
+      parts.push(cur);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  parts.push(cur);
+  return parts.map((p) => p.trim()).filter(Boolean);
+}
+
+/** @param {string} str a `box-shadow` value */
+function splitShadowLayers(str) {
+  return splitTopLevel(str, /,/);
+}
+
+/** True when the layer's own colour is fully transparent (colours mixed inside color-mix() don't count). */
+function isTransparentLayer(layer) {
+  const own = splitTopLevel(layer, /\s/)
+    .filter((tok) => !/^color-mix\(/i.test(tok))
+    .join(" ");
+  return (
+    /(^|\s)transparent(\s|$)/i.test(own) ||
+    /(?:rgba|hsla)\(\s*(?:[^,()]+,\s*){3}0(?:\.0+)?%?\s*\)/i.test(own) ||
+    /\/\s*0(?:\.0+)?%?\s*\)/.test(own)
+  );
+}
+
+const SHADOW_LENGTH = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(px|rem|em)$/i;
+const toPx = (m) => parseFloat(m[1]) * (m[2].toLowerCase() === "px" ? 1 : 16);
+
+/**
+ * Extract the 3rd CSS shadow length (blur radius) in px from a single box-shadow layer.
+ * Handles unitless `0` offsets, color-first layers, and `rem`/`em` blur values. A math
+ * function occupies a length slot even when it cannot be evaluated, so a later spread
+ * value is never mistaken for the blur.
+ * @param {string} layer
+ * @returns {number}
+ */
+function extractShadowBlurPx(layer) {
+  const lengths = [];
+  for (const tok of splitTopLevel(layer, /\s/)) {
+    if (/^[+-]?0(?:\.0+)?$/.test(tok)) {
+      lengths.push(0);
+    } else if (/^(?:calc|min|max|clamp)\(/i.test(tok)) {
+      const single = tok.match(/^calc\(\s*([^()\s]+)\s*\)$/i);
+      const m = single?.[1].match(SHADOW_LENGTH);
+      lengths.push(m ? toPx(m) : 0);
+    } else {
+      const m = tok.match(SHADOW_LENGTH);
+      if (m) lengths.push(toPx(m));
+    }
+  }
+  return lengths.length >= 3 ? lengths[2] : 0;
 }
 
 function wrapWithRoot(css) {

@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import type { Root } from "react-dom/client";
-import { REFERENCE } from "../../../src/core/schema.js";
+import { REFERENCE, REFERENCE_TOKEN_COUNT } from "../../../src/core/schema.js";
 import { SchemaFill } from "./SchemaFill.tsx";
 
 // Issue #124: the schema is 54 groups / 432 names. Before this surface the
@@ -60,7 +60,9 @@ describe("SchemaFill", () => {
     await renderFill("--bg-canvas: #fff;");
     expect(document.querySelectorAll(".app-fill-group")).toHaveLength(GROUP_COUNT);
     expect(document.querySelectorAll(".app-fill-row")).toHaveLength(0);
-    expect(document.querySelector(".app-fill-summary")?.textContent).toContain(`1/${263}`);
+    expect(document.querySelector(".app-fill-summary")?.textContent).toContain(
+      `1/${REFERENCE_TOKEN_COUNT}`,
+    );
   });
 
   it("opens the groups a filter matches and shows only those rows", async () => {

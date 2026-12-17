@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ImportSheet } from "./ImportSheet.tsx";
 import { computeCoverage } from "../../../src/core/schema.js";
 import { parseThemes } from "../../../src/core/parse.js";
+import { SECTOR_STARTERS } from "../../../src/core/compiler.js";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -77,27 +78,32 @@ describe("ImportSheet DNA & AI tab", () => {
 
     const starters = [...document.querySelectorAll<HTMLButtonElement>(".app-import-starter")];
     expect(starters).toHaveLength(4);
-    const warmPaper = starters.find((b) => b.textContent?.includes("Warm Paper"))!;
-    expect(warmPaper).toBeTruthy();
+    expect(starters.map((b) => b.querySelector(".app-import-starter-name")?.textContent)).toEqual([
+      "Devtools",
+      "Editorial",
+      "Commerce",
+      "Fintech",
+    ]);
+    const editorial = starters.find((b) => b.textContent?.includes("Editorial"))!;
 
     await act(async () => {
-      warmPaper.click();
+      editorial.click();
     });
 
     // Visual DNA Preview Card opens with 6-swatch palette, traits, and collapsed CSS disclosure
     const card = document.querySelector(".app-import-dnacard");
     expect(card).not.toBeNull();
-    expect(card!.textContent).toContain("Warm Paper");
+    expect(card!.textContent).toContain("Editorial");
     expect(card!.textContent).toContain("Light");
     expect(card!.textContent).toContain("100%");
     expect(card!.querySelectorAll(".app-import-swatchitem")).toHaveLength(6);
-    expect(card!.textContent).toContain("flat-tonal");
-    expect(card!.textContent).toContain("Newsreader / IBM Plex Sans");
+    expect(card!.textContent).toContain("hairline");
+    expect(card!.textContent).toContain("Source Serif 4 / Hanken Grotesk");
     expect(card!.querySelector(".app-import-compiled")?.hasAttribute("open")).toBe(false);
 
     // System name input auto-filled
     const nameInput = document.querySelector<HTMLInputElement>('input[aria-label="System name"]')!;
-    expect(nameInput.value).toBe("Warm Paper");
+    expect(nameInput.value).toBe("Editorial");
 
     // Clicking Create system calls onAdd with name, 100% compiled CSS, source, and dna
     await act(async () => {
@@ -105,11 +111,15 @@ describe("ImportSheet DNA & AI tab", () => {
     });
     expect(onAdd).toHaveBeenCalledTimes(1);
     const [savedName, savedCss, savedSource, savedDna] = onAdd.mock.calls[0];
-    expect(savedName).toBe("Warm Paper");
+    expect(savedName).toBe("Editorial");
     const { base } = parseThemes(savedCss);
     expect(computeCoverage(base.map((t) => t.name)).pct).toBe(100);
     expect(savedSource).toMatchObject({ kind: "dna" });
-    expect(savedDna).toMatchObject({ format: "dsv-dna-v2", name: "Warm Paper", mode: "light" });
+    expect(savedDna).toMatchObject({ format: "dsv-dna-v2", name: "Editorial", mode: "light" });
+    expect(savedDna.sector).toBe("editorial");
+    expect(savedDna.guidelines).toEqual(SECTOR_STARTERS.editorial.dna.guidelines);
+    expect(savedDna.forbid).toEqual(SECTOR_STARTERS.editorial.dna.forbid);
+    expect(savedDna.seeds.neutral.canvasL).toBe(SECTOR_STARTERS.editorial.dna.seeds.neutral.canvasL);
   });
 
   it("compiles a pasted fenced dsv-dna-v2 JSON into a visual DNA Preview Card (not raw CSS wall) and saves with dna", async () => {

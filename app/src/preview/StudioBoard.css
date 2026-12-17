@@ -194,6 +194,7 @@
 /* 1. Nav strip */
 .stu-spec-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-gap);
@@ -207,6 +208,8 @@
 
 .stu-spec-nav-links {
   display: inline-flex;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: center;
   gap: 4px;
 }
@@ -320,11 +323,34 @@
 .stu-spec-heading {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: var(--heading-weight);
-  letter-spacing: var(--heading-tracking);
-  line-height: var(--leading-tight);
+  font-size: clamp(var(--text-xl), 3vw, var(--heading-size));
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
   color: var(--fg-default);
+}
+
+.stu-spec-heading-muted {
+  color: var(--fg-muted);
+}
+
+.stu-spec-proof {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--bg-inverse);
+  color: var(--fg-inverse);
+  border: var(--border-width) solid var(--border-inverse);
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.stu-spec-proof-cite {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  color: var(--fg-inverse-muted);
 }
 
 .stu-spec-body {

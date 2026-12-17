@@ -76,6 +76,9 @@ export default function MarketingBody() {
           <span>Tokens → gallery in one paste</span>
         </span>
       </div>
+      <h4 className="dsv-heading-two-tone">
+        Every token in context. <span>Checked before it ships.</span>
+      </h4>
       <div
         style={{
           display: "grid",
@@ -124,7 +127,7 @@ export default function MarketingBody() {
           </span>
         ))}
       </div>
-      <blockquote className="dsv-quote" style={{ marginBottom: "2rem" }}>
+      <blockquote className="dsv-quote dsv-quote--inverse" style={{ marginBottom: "2rem" }}>
         “We finally see every token in context.”
         <cite>
           <span className="dsv-inline" style={{ gap: "0.5rem", marginTop: "0.5rem" }}>

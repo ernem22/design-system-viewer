@@ -3,6 +3,29 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import type { Root } from "react-dom/client";
 import { loadGoogleFonts, useGoogleFonts, type FontScope } from "./googleFonts.ts";
+import { fontFamiliesIn } from "./fonts.ts";
+
+describe("font family extraction", () => {
+  it("resolves --font-heading through --raw-font-serif", () => {
+    const css = `:root { --raw-font-serif: 'Source Serif 4', Georgia, serif; --font-heading: var(--raw-font-serif); }`;
+    expect(fontFamiliesIn(css)).toEqual(["Source Serif 4"]);
+  });
+
+  it("resolves a --font-* reference to a token outside the font namespace", () => {
+    const css = `:root { --brand-face: Figtree, sans-serif; --font-body: var(--brand-face); }`;
+    expect(fontFamiliesIn(css)).toEqual(["Figtree"]);
+  });
+
+  it("skips OS fonts such as the compiler's Georgia serif slot", () => {
+    const css = `:root {
+      --raw-font-serif: Georgia, 'Times New Roman', serif;
+      --raw-font-sans: 'Figtree', sans-serif;
+      --raw-font-mono: Menlo, monospace;
+      --font-heading: var(--raw-font-sans);
+    }`;
+    expect(fontFamiliesIn(css)).toEqual(["Figtree"]);
+  });
+});
 
 // Issue #40: font links used to be loaded from the union of the active system
 // plus every Compare column. Changing a Compare pick therefore re-diffed the

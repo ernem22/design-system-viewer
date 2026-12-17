@@ -3,12 +3,18 @@ import * as Select from "@radix-ui/react-select";
 import * as Slider from "@radix-ui/react-slider";
 import {
   angularDistance,
-  buildAiPrompt,
+  applySectorStarter,
+  buildSystemAgentPrompt,
   contrastRatio,
+  CANVAS_L_RANGE,
   extractSeedDnaFromSystem,
+  FONT_META,
   hexToOklch,
+  normalizeRuleList,
   parseHex,
   pickOnSolid,
+  SECTOR_IDS,
+  SECTOR_STARTERS,
 } from "../../../src/core/compiler.js";
 import { Icon } from "../lib/icons.tsx";
 import type { PushToast } from "../lib/toasts.ts";
@@ -29,11 +35,14 @@ export interface DnaStudioProps {
   onStudioFocus?: (focus: StudioFocusPayload) => void;
   previewDarkOverride?: boolean;
   onToast: PushToast;
+  /** Opens the multi-format export dialog; the footer button only renders when set. */
+  onOpenExport?: () => void;
 }
 
 const SURFACES = [
   { id: "flat-tonal", label: "Flat", cls: "stu-mat-box--flat" },
   { id: "hairline", label: "Hairline", cls: "stu-mat-box--hairline" },
+  { id: "specular", label: "Specular", cls: "stu-mat-box--specular" },
   { id: "soft-elevated", label: "Soft", cls: "stu-mat-box--soft" },
   { id: "hard-offset", label: "Hard", cls: "stu-mat-box--hard" },
   { id: "glass", label: "Glass", cls: "stu-mat-box--glass" },
@@ -78,6 +87,27 @@ const LABEL_OPTIONS = [
   { id: "editorial", label: "Editorial" },
 ] as const;
 
+const RESTRAINT_OPTIONS = [
+  { id: "monochrome", label: "Mono" },
+  { id: "surgical", label: "Surgical" },
+  { id: "balanced", label: "Balanced" },
+] as const;
+
+const CONTAINMENT_OPTIONS = [
+  { id: "whitespace", label: "Space" },
+  { id: "hairline", label: "Hairline" },
+  { id: "tonal", label: "Tonal" },
+  { id: "bordered", label: "Border" },
+] as const;
+
+const DISPLAY_OPTIONS = [
+  { id: "editorial-light", label: "Light" },
+  { id: "tight-grotesk", label: "Tight" },
+  { id: "architectural", label: "Arch" },
+  { id: "balanced", label: "Bal" },
+  { id: "bold-impact", label: "Bold" },
+] as const;
+
 const HUE_CHIPS = [
   { label: "Paper 45°", hue: 45 },
   { label: "Sage 95°", hue: 95 },
@@ -93,6 +123,12 @@ const HEADING_FONTS = [
   { label: "IBM Plex Sans", value: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif" },
   { label: "IBM Plex Mono", value: "'IBM Plex Mono', ui-monospace, monospace" },
   { label: "JetBrains Mono", value: "'JetBrains Mono', ui-monospace, monospace" },
+  { label: "Source Serif 4 (Serif)", value: "'Source Serif 4', Georgia, serif" },
+  { label: "Playfair Display (Serif)", value: "'Playfair Display', Georgia, serif" },
+  { label: "Inter Tight", value: "'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif" },
+  { label: "Hanken Grotesk", value: "'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif" },
+  { label: "Figtree", value: "'Figtree', -apple-system, BlinkMacSystemFont, sans-serif" },
+  { label: "Outfit", value: "'Outfit', -apple-system, BlinkMacSystemFont, sans-serif" },
 ];
 
 const BODY_FONTS = [
@@ -100,6 +136,12 @@ const BODY_FONTS = [
   { label: "Inter", value: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" },
   { label: "Plus Jakarta Sans", value: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" },
   { label: "Newsreader (Serif)", value: "'Newsreader', Georgia, serif" },
+  { label: "Source Serif 4 (Serif)", value: "'Source Serif 4', Georgia, serif" },
+  { label: "Playfair Display (Serif)", value: "'Playfair Display', Georgia, serif" },
+  { label: "Inter Tight", value: "'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif" },
+  { label: "Hanken Grotesk", value: "'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif" },
+  { label: "Figtree", value: "'Figtree', -apple-system, BlinkMacSystemFont, sans-serif" },
+  { label: "Outfit", value: "'Outfit', -apple-system, BlinkMacSystemFont, sans-serif" },
 ];
 
 const MONO_FONTS = [
@@ -142,6 +184,21 @@ const TRAIT_FOCUS: Record<string, StudioFocusPayload> = {
     zone: "labels",
     label: "Labels",
     tokens: "--label-font · --label-transform",
+  },
+  restraint: {
+    zone: "cta",
+    label: "Chromatic Restraint",
+    tokens: "--btn-secondary-bg · --tabs-indicator · --nav-item-active-bg",
+  },
+  containment: {
+    zone: "surface",
+    label: "Card Containment",
+    tokens: "--card-bg · --card-border · --card-shadow",
+  },
+  displayStyle: {
+    zone: "typography",
+    label: "Display Typography",
+    tokens: "--display-weight · --display-leading · --display-tracking",
   },
 };
 
@@ -233,6 +290,126 @@ function FontSelectField({
   );
 }
 
+// Same shape the Google Fonts loader accepts; anything else would poison its request.
+const FONT_FAMILY_NAME = /^[A-Za-z][A-Za-z0-9 -]*$/;
+
+/** A bare family becomes a role stack; text with a comma is taken as a full stack. */
+function customFontStack(input: string, role: "heading" | "body" | "mono"): string | null {
+  const text = input.trim().replace(/\s+/g, " ");
+  if (!text) return null;
+  if (text.includes(",")) return text;
+  if (!FONT_FAMILY_NAME.test(text)) return null;
+  const cls = (FONT_META as Record<string, { cls: string }>)[text]?.cls ?? "";
+  if (role === "mono" || cls === "mono") return `'${text}', ui-monospace, monospace`;
+  if (cls.startsWith("serif")) return `'${text}', Georgia, serif`;
+  return `'${text}', -apple-system, BlinkMacSystemFont, sans-serif`;
+}
+
+/** Free Google Font family (or full stack) for any role; no network check on purpose. */
+function CustomFontField({ onApply }: { onApply: (role: "heading" | "body" | "mono", stack: string) => void }) {
+  const [text, setText] = useState("");
+  const valid = customFontStack(text, "body") !== null;
+  const apply = (role: "heading" | "body" | "mono") => {
+    const stack = customFontStack(text, role);
+    if (!stack) return;
+    onApply(role, stack);
+    setText("");
+  };
+  return (
+    <div className="stu-field">
+      <span className="stu-field-label">Custom Google Font</span>
+      <div className="stu-rule-add">
+        <input
+          type="text"
+          className="stu-rule-input"
+          aria-label="Custom Google Font family"
+          placeholder="e.g. Fraunces"
+          value={text}
+          spellCheck={false}
+          onChange={(e) => setText(e.target.value)}
+        />
+      </div>
+      <div className="stu-chips" role="group" aria-label="Apply custom font to">
+        {(["heading", "body", "mono"] as const).map((role) => (
+          <button
+            key={role}
+            type="button"
+            className="stu-chip"
+            disabled={!valid}
+            onClick={() => apply(role)}
+          >
+            {`Use as ${role[0].toUpperCase()}${role.slice(1)}`}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RuleListEditor({
+  label,
+  rules,
+  onAdd,
+  onRemove,
+}: {
+  label: string;
+  rules: string[];
+  onAdd: (rule: string) => void;
+  onRemove: (rule: string) => void;
+}) {
+  const [text, setText] = useState("");
+  const submit = () => {
+    if (!text.trim()) return;
+    onAdd(text);
+    setText("");
+  };
+  return (
+    <div className="stu-field">
+      <span className="stu-field-label">{label}</span>
+      {rules.length > 0 && (
+        <ul className="stu-rules" aria-label={label}>
+          {rules.map((rule) => (
+            <li key={rule} className="stu-rule">
+              <span className="stu-rule-text">{rule}</span>
+              <button
+                type="button"
+                className="stu-rule-remove"
+                aria-label={`Remove from ${label}: ${rule}`}
+                onClick={() => onRemove(rule)}
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="stu-rule-add">
+        <input
+          type="text"
+          className="stu-rule-input"
+          aria-label={`New item for ${label}`}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+            e.preventDefault();
+            submit();
+          }}
+        />
+        <button
+          type="button"
+          className="stu-rule-add-btn"
+          aria-label={`Add to ${label}`}
+          disabled={!text.trim()}
+          onClick={submit}
+        >
+          Add
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function normalizeHexOrFallback(value: unknown, fallback: string): string {
   return typeof value === "string" && parseHex(value) ? value : fallback;
 }
@@ -255,6 +432,7 @@ export function DnaStudio({
   onStudioFocus,
   previewDarkOverride = false,
   onToast,
+  onOpenExport,
 }: DnaStudioProps) {
   const slug = system?.slug ?? null;
   const updatedAt = system?.updatedAt ?? null;
@@ -330,7 +508,7 @@ export function DnaStudio({
 
   const traits = draftDna.traits ?? {};
   const seeds = (draftDna.seeds ?? {}) as {
-    neutral?: { hue?: number; chroma?: number };
+    neutral?: { hue?: number; chroma?: number; canvasL?: number };
     accent?: string;
     info?: string;
     success?: string;
@@ -341,6 +519,19 @@ export function DnaStudio({
 
   const neutralHue = typeof seeds.neutral?.hue === "number" ? Math.round(seeds.neutral.hue) : 220;
   const neutralChroma = typeof seeds.neutral?.chroma === "number" ? seeds.neutral.chroma : 0.008;
+  const isDarkBase = draftDna.mode === "dark";
+  const surfaceId = traits.surface ?? "flat-tonal";
+  const [canvasMin, canvasMax] = isDarkBase
+    ? CANVAS_L_RANGE.dark
+    : surfaceId === "specular" || surfaceId === "glass"
+      ? CANVAS_L_RANGE.lightLayered
+      : CANVAS_L_RANGE.light;
+  const hasCanvasL = typeof seeds.neutral?.canvasL === "number";
+  // Unset shows the compiler default; the compiler clamps a stored value the same way.
+  const canvasL = Math.min(
+    canvasMax,
+    Math.max(canvasMin, hasCanvasL ? (seeds.neutral?.canvasL as number) : isDarkBase ? 0.14 : surfaceId === "specular" ? 0.944 : 0.955),
+  );
   const accentHex = normalizeHexOrFallback(seeds.accent, "#2563EB");
   const dangerHex = normalizeHexOrFallback(seeds.danger, "#C62828");
   const infoHex = normalizeHexOrFallback(seeds.info, "#1D56B8");
@@ -397,10 +588,15 @@ export function DnaStudio({
     );
   };
 
-  const setNeutral = (patch: { hue?: number; chroma?: number }, commitNow: boolean) => {
+  const setNeutral = (
+    patch: { hue?: number; chroma?: number; canvasL?: number },
+    commitNow: boolean,
+  ) => {
     applyDraft(
       (prev) => {
-        const prevSeeds = (prev.seeds ?? {}) as { neutral?: { hue?: number; chroma?: number } };
+        const prevSeeds = (prev.seeds ?? {}) as {
+          neutral?: { hue?: number; chroma?: number; canvasL?: number };
+        };
         const curHue = typeof prevSeeds.neutral?.hue === "number" ? prevSeeds.neutral.hue : 220;
         const curChroma =
           typeof prevSeeds.neutral?.chroma === "number" ? prevSeeds.neutral.chroma : 0.008;
@@ -409,8 +605,10 @@ export function DnaStudio({
           seeds: {
             ...prevSeeds,
             neutral: {
+              ...prevSeeds.neutral,
               hue: patch.hue ?? curHue,
               chroma: patch.chroma ?? curChroma,
+              ...(patch.canvasL !== undefined ? { canvasL: patch.canvasL } : {}),
             },
           },
         };
@@ -418,8 +616,32 @@ export function DnaStudio({
       commitNow ? "commit" : "preview",
       {
         zone: "surface",
-        label: patch.hue !== undefined ? "Neutral Hue" : "Neutral Chroma",
+        label:
+          patch.canvasL !== undefined
+            ? "Canvas Lightness"
+            : patch.hue !== undefined
+              ? "Neutral Hue"
+              : "Neutral Chroma",
         tokens: "--bg-canvas · --bg-surface · --border-default",
+      },
+    );
+  };
+
+  // canvasL ranges do not overlap between modes, so a mode switch returns to the default canvas.
+  const setMode = (mode: "light" | "dark") => {
+    applyDraft(
+      (prev) => {
+        if ((prev.mode ?? "light") === mode) return prev;
+        const prevSeeds = (prev.seeds ?? {}) as { neutral?: Record<string, unknown> };
+        if (!prevSeeds.neutral || !("canvasL" in prevSeeds.neutral)) return { ...prev, mode };
+        const { canvasL: _dropped, ...neutral } = prevSeeds.neutral;
+        return { ...prev, mode, seeds: { ...prevSeeds, neutral } };
+      },
+      "commit",
+      {
+        zone: "surface",
+        label: "Base Mode",
+        tokens: "--bg-canvas · --bg-surface · --fg-default",
       },
     );
   };
@@ -472,6 +694,21 @@ export function DnaStudio({
     );
   };
 
+  const applyStarter = (id: string) => {
+    applyDraft((prev) => applySectorStarter(prev, id) as DesignSystemDna, "commit", {
+      zone: "surface",
+      label: `${SECTOR_STARTERS[id as keyof typeof SECTOR_STARTERS].label} starter`,
+      tokens: "--bg-canvas · --accent-solid · --display-size",
+    });
+  };
+
+  const updateRules = (key: "guidelines" | "forbid", edit: (rules: string[]) => string[]) => {
+    applyDraft(
+      (prev) => ({ ...prev, [key]: normalizeRuleList(edit(prev[key] ?? [])) }),
+      "commit",
+    );
+  };
+
   const handleReset = () => {
     if (!initialSnapshot) return;
     applyDraft(() => initialSnapshot, "commit", {
@@ -516,13 +753,7 @@ export function DnaStudio({
               type="button"
               className="stu-seg-btn"
               aria-pressed={(draftDna.mode ?? "light") === "light"}
-              onClick={() =>
-                applyDraft((prev) => ({ ...prev, mode: "light" }), "commit", {
-                  zone: "surface",
-                  label: "Base Mode",
-                  tokens: "--bg-canvas · --bg-surface · --fg-default",
-                })
-              }
+              onClick={() => setMode("light")}
             >
               Light
             </button>
@@ -530,13 +761,7 @@ export function DnaStudio({
               type="button"
               className="stu-seg-btn"
               aria-pressed={draftDna.mode === "dark"}
-              onClick={() =>
-                applyDraft((prev) => ({ ...prev, mode: "dark" }), "commit", {
-                  zone: "surface",
-                  label: "Base Mode",
-                  tokens: "--bg-canvas · --bg-surface · --fg-default",
-                })
-              }
+              onClick={() => setMode("dark")}
             >
               Dark
             </button>
@@ -546,6 +771,28 @@ export function DnaStudio({
               Topbar is previewing .dark override
             </p>
           )}
+        </section>
+
+        <section className="stu-section" aria-label="Quick Starters">
+          <div className="stu-section-head">
+            <h3 className="stu-section-title">Quick Starters (KB Calibrated)</h3>
+          </div>
+          <div className="stu-starters" role="group" aria-label="Sector starters">
+            {SECTOR_IDS.map((id) => {
+              const s = SECTOR_STARTERS[id as keyof typeof SECTOR_STARTERS];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className="stu-starter-btn"
+                  title={`${s.summary}\n${s.calibration}`}
+                  onClick={() => applyStarter(id)}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
         </section>
 
         <section className="stu-section" aria-label="Surface Material">
@@ -608,6 +855,18 @@ export function DnaStudio({
             options={LABEL_OPTIONS}
             onChange={(v) => setTrait("labelStyle", v)}
           />
+          <SegmentedRow
+            label="Restraint"
+            value={traits.restraint ?? "surgical"}
+            options={RESTRAINT_OPTIONS}
+            onChange={(v) => setTrait("restraint", v)}
+          />
+          <SegmentedRow
+            label="Cards"
+            value={traits.containment ?? "hairline"}
+            options={CONTAINMENT_OPTIONS}
+            onChange={(v) => setTrait("containment", v)}
+          />
         </section>
 
         <section className="stu-section" aria-label="Color Seeds">
@@ -664,6 +923,31 @@ export function DnaStudio({
               aria-label="Neutral Chroma"
               onValueChange={([c]) => setNeutral({ chroma: Number(c.toFixed(3)) }, false)}
               onValueCommit={([c]) => setNeutral({ chroma: Number(c.toFixed(3)) }, true)}
+            >
+              <Slider.Track className="stu-slider-track">
+                <Slider.Range className="stu-slider-range" />
+              </Slider.Track>
+              <Slider.Thumb className="stu-slider-thumb" />
+            </Slider.Root>
+          </div>
+
+          <div className="stu-field">
+            <div className="stu-field-label">
+              <span>Canvas Lightness</span>
+              <span className="stu-field-val">
+                {canvasL.toFixed(3)}
+                {hasCanvasL ? "" : " (default)"}
+              </span>
+            </div>
+            <Slider.Root
+              className="stu-slider-root"
+              min={canvasMin}
+              max={canvasMax}
+              step={0.005}
+              value={[canvasL]}
+              aria-label="Canvas Lightness"
+              onValueChange={([l]) => setNeutral({ canvasL: Number(l.toFixed(3)) }, false)}
+              onValueCommit={([l]) => setNeutral({ canvasL: Number(l.toFixed(3)) }, true)}
             >
               <Slider.Track className="stu-slider-track">
                 <Slider.Range className="stu-slider-range" />
@@ -778,6 +1062,34 @@ export function DnaStudio({
             options={monoOpts}
             onChange={(v) => setFont("mono", v)}
           />
+          <CustomFontField onApply={(role, stack) => setFont(role, stack)} />
+          <SegmentedRow
+            label="Display"
+            value={traits.displayStyle ?? "balanced"}
+            options={DISPLAY_OPTIONS}
+            onChange={(v) => setTrait("displayStyle", v)}
+          />
+        </section>
+
+        <section className="stu-section" aria-label="Guidelines and Forbid">
+          <div className="stu-section-head">
+            <h3 className="stu-section-title">Guidelines &amp; Forbid</h3>
+          </div>
+          {/* Keyed by slug so a half-typed rule never lands on another system. */}
+          <RuleListEditor
+            key={`guidelines-${system.slug}`}
+            label="Guidelines"
+            rules={draftDna.guidelines ?? []}
+            onAdd={(rule) => updateRules("guidelines", (list) => [...list, rule])}
+            onRemove={(rule) => updateRules("guidelines", (list) => list.filter((r) => r !== rule))}
+          />
+          <RuleListEditor
+            key={`forbid-${system.slug}`}
+            label="Forbid"
+            rules={draftDna.forbid ?? []}
+            onAdd={(rule) => updateRules("forbid", (list) => [...list, rule])}
+            onRemove={(rule) => updateRules("forbid", (list) => list.filter((r) => r !== rule))}
+          />
         </section>
       </div>
 
@@ -799,10 +1111,21 @@ export function DnaStudio({
         <button
           type="button"
           className="stu-foot-btn"
-          onClick={() => copyText(buildAiPrompt(), "AI Prompt", onToast)}
+          title="Copy a brief telling a coding agent how to build UI with this system"
+          onClick={() => copyText(buildSystemAgentPrompt(draftDna, system), "Agent Brief", onToast)}
         >
-          AI Prompt
+          Agent Brief
         </button>
+        {onOpenExport ? (
+          <button
+            type="button"
+            className="stu-foot-btn"
+            title="Export Tailwind v4, shadcn, DESIGN.md, Figma DTCG or CSS"
+            onClick={onOpenExport}
+          >
+            Export…
+          </button>
+        ) : null}
       </footer>
     </div>
   );

@@ -82,7 +82,7 @@ function segments(name: string): string[] {
 function isDnaJson(value: unknown): value is Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const obj = value as Record<string, unknown>;
-  if (obj.format === "dsv-dna-v2") return true;
+  if (obj.format === "dsv-dna-v2" || obj.format === "dsv-dna-v3") return true;
   return (
     !!obj.traits &&
     typeof obj.traits === "object" &&

@@ -123,7 +123,19 @@
 .dsv-hero-panel .dsv-display { color: var(--accent-on-solid); text-wrap: balance; }
 
 /* Container units size the display from the device frame, not the browser viewport, so Phone really previews a phone. */
-.dsv-hero-panel .dsv-display--dlg { font-size: clamp(var(--text-3xl), 11cqi, var(--text-3xl)); }
+.dsv-hero-panel .dsv-display--dlg { font-size: clamp(var(--text-2xl), 9cqi, var(--display-size)); }
+
+.dsv-heading-two-tone {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: var(--heading-size);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  color: var(--fg-default);
+  text-wrap: balance;
+}
+
+.dsv-heading-two-tone span { color: var(--fg-muted); }
 
 /* Radix ToggleGroup type="single" reports selection via aria-checked/data-state, not aria-pressed. */
 .dsv-segmented button[aria-checked="true"], .dsv-segmented button[data-state="on"] { background: var(--bg-surface); color: var(--fg-default); box-shadow: var(--shadow-control); }
@@ -179,14 +191,22 @@
 
 .dsv-hero-img::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--fg-default) 45%, transparent), transparent 55%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg-inverse) 55%, transparent), transparent 55%);
 }
 
+/* The caption carries its own inverse surface: text and backing flip together,
+   so contrast does not depend on the mode or on what the image shows. */
 .dsv-hero-img-cap {
-  position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: 1rem;
+  position: absolute; z-index: 1; left: 1rem; bottom: 1rem;
+  box-sizing: border-box; max-width: calc(100% - 2rem);
   display: flex; align-items: center; gap: 0.75rem;
-  color: var(--bg-subtle); font-size: var(--text-sm); font-weight: 500;
-  text-shadow: 0 var(--border-width) 8px color-mix(in srgb, var(--fg-default) 40%, transparent);
+  padding: 6px 10px; border-radius: var(--radius-surface);
+  background: var(--bg-inverse); color: var(--fg-inverse);
+  font-size: var(--text-sm); font-weight: 500;
+}
+
+.dsv-hero-img-cap .dsv-badge--on-dark {
+  background: var(--bg-inverse); color: var(--fg-inverse); border-color: var(--fg-inverse);
 }
 
 .dsv-feature-ico {
