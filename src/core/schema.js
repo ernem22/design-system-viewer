@@ -81,7 +81,8 @@ export const REFERENCE = [
     tier: 2,
     tokens: t(
       "--fg-default", "--fg-muted", "--fg-subtle", "--fg-disabled",
-      "--fg-inverse", "--fg-link", "--fg-link-hover",
+      "--fg-inverse", "--fg-inverse-muted", "--fg-inverse-subtle",
+      "--fg-link", "--fg-link-hover",
     ),
   },
   {
@@ -109,7 +110,7 @@ export const REFERENCE = [
     label: "Tier 2 / Borders",
     tier: 2,
     tokens: t(
-      "--border-subtle", "--border-default", "--border-hover", "--border-strong",
+      "--border-subtle", "--border-default", "--border-hover", "--border-strong", "--border-inverse",
       "--border-focus", "--border-width", "--border-width-strong",
     ),
   },
@@ -128,7 +129,8 @@ export const REFERENCE = [
     tier: 2,
     tokens: t(
       "--font-heading", "--font-body", "--font-mono",
-      "--heading-weight", "--heading-tracking",
+      "--heading-size", "--heading-weight", "--heading-tracking",
+      "--display-size", "--display-weight", "--display-leading", "--display-tracking", "--measure-prose",
       "--label-font", "--label-transform", "--label-tracking",
       "--text-xs", "--text-sm", "--text-base", "--text-lg", "--text-xl", "--text-2xl", "--text-3xl",
       "--leading-tight", "--leading-normal", "--leading-relaxed",

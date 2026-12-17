@@ -193,6 +193,7 @@ export function TokensProps({
   onPreviewDna,
   onStudioFocus,
   previewDarkOverride = false,
+  onOpenExport,
 }: {
   view: TokensViewModel;
   onPatch: (name: string, value: string) => void;
@@ -202,6 +203,7 @@ export function TokensProps({
   onPreviewDna?: (nextDna: DesignSystemDna) => void;
   onStudioFocus?: (focus: StudioFocusPayload) => void;
   previewDarkOverride?: boolean;
+  onOpenExport?: () => void;
 }) {
   const { cov, selected, selectedMissing, warnings, tokens, valueMap, copyToken, pushToast } =
     view;
@@ -513,6 +515,7 @@ export function TokensProps({
             onStudioFocus={onStudioFocus}
             previewDarkOverride={previewDarkOverride}
             onToast={pushToast}
+            onOpenExport={onOpenExport}
           />
         ) : (
           inspectorContent

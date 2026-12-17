@@ -5,6 +5,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildSystem } from "../../../src/core/parse.js";
 import {
   buildAiPrompt,
+  buildSystemAgentPrompt,
+  SAFE_OVERRIDE_TOKENS,
+  SECTOR_IDS,
+  SECTOR_STARTERS,
   compileDnaToCss,
   extractSeedDnaFromSystem,
 } from "../../../src/core/compiler.js";
@@ -111,6 +115,57 @@ describe("DnaStudio", () => {
     expect(opts?.saveNow).toBe(true);
   });
 
+  it("writes seeds.neutral.canvasL from the Canvas Lightness slider and keeps hue/chroma", () => {
+    const onUpdateDna = vi.fn();
+    const el = renderNode(
+      <DnaStudio system={makeSystem(true)} onUpdateDna={onUpdateDna} onToast={vi.fn()} />,
+    );
+    const thumb = el.querySelector('[aria-label="Canvas Lightness"] [role="slider"]') as HTMLElement | null;
+    expect(thumb).toBeTruthy();
+    expect(thumb!.getAttribute("aria-valuemin")).toBe("0.93");
+    expect(thumb!.getAttribute("aria-valuemax")).toBe("1");
+    act(() => {
+      thumb!.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    });
+    expect(onUpdateDna).toHaveBeenCalled();
+    const [, nextDna] = onUpdateDna.mock.calls.at(-1)!;
+    expect(nextDna.seeds?.neutral).toEqual({ hue: 42, chroma: 0.015, canvasL: 1 });
+  });
+
+  it("drops canvasL when switching base mode, since the ranges do not overlap", () => {
+    const onUpdateDna = vi.fn();
+    const sys = makeSystem(true);
+    const dna = { ...SAMPLE_DNA, seeds: { ...SAMPLE_DNA.seeds, neutral: { hue: 42, chroma: 0.015, canvasL: 1 } } };
+    const el = renderNode(<DnaStudio system={{ ...sys, dna }} onUpdateDna={onUpdateDna} onToast={vi.fn()} />);
+    const darkBtn = Array.from(el.querySelectorAll('[aria-label="Base mode"] button')).find(
+      (b) => b.textContent === "Dark",
+    ) as HTMLButtonElement;
+    act(() => darkBtn.click());
+    const [, nextDna] = onUpdateDna.mock.calls.at(-1)!;
+    expect(nextDna.mode).toBe("dark");
+    expect(nextDna.seeds?.neutral).toEqual({ hue: 42, chroma: 0.015 });
+  });
+
+  it("applies a free Google Font family to the chosen role", () => {
+    const onUpdateDna = vi.fn();
+    const el = renderNode(
+      <DnaStudio system={makeSystem(true)} onUpdateDna={onUpdateDna} onToast={vi.fn()} />,
+    );
+    const input = el.querySelector('[aria-label="Custom Google Font family"]') as HTMLInputElement;
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+    act(() => {
+      setValue.call(input, "Fraunces");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const useHeading = Array.from(el.querySelectorAll("button")).find(
+      (b) => b.textContent === "Use as Heading",
+    ) as HTMLButtonElement;
+    expect(useHeading.disabled).toBe(false);
+    act(() => useHeading.click());
+    const [, nextDna] = onUpdateDna.mock.calls.at(-1)!;
+    expect(nextDna.typography?.heading).toBe("'Fraunces', Georgia, serif");
+  });
+
   it("initializes DNA from raw CSS when system.dna is absent", () => {
     const onUpdateDna = vi.fn();
     const onToast = vi.fn();
@@ -149,6 +204,92 @@ describe("DnaStudio", () => {
       <DnaStudio system={sys} onUpdateDna={vi.fn()} onToast={vi.fn()} />,
     );
     expect(el.textContent).toContain("< 22°");
+  });
+});
+
+describe("DnaStudio KB starters and open-ended rules", () => {
+  function render() {
+    const onUpdateDna = vi.fn();
+    const onStudioFocus = vi.fn();
+    const el = renderNode(
+      <DnaStudio
+        system={makeSystem(true)}
+        onUpdateDna={onUpdateDna}
+        onStudioFocus={onStudioFocus}
+        onToast={vi.fn()}
+      />,
+    );
+    return { el, onUpdateDna, onStudioFocus };
+  }
+
+  function typeInto(input: HTMLInputElement, value: string) {
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
+      setter.call(input, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
+  it.each(SECTOR_IDS)("applies the %s starter and keeps slug/name", (id) => {
+    const { el, onUpdateDna, onStudioFocus } = render();
+    const { label, dna } = SECTOR_STARTERS[id as keyof typeof SECTOR_STARTERS];
+    const btn = Array.from(el.querySelectorAll<HTMLButtonElement>(".stu-starter-btn")).find(
+      (b) => b.textContent === label,
+    );
+    act(() => btn!.click());
+
+    expect(onUpdateDna).toHaveBeenCalledTimes(1);
+    const [slug, next, opts] = onUpdateDna.mock.calls[0];
+    expect(slug).toBe("studio-test");
+    expect(opts?.saveNow).toBe(true);
+    expect(next).toMatchObject({
+      slug: "studio-test",
+      name: "Studio Test",
+      sector: id,
+      mode: dna.mode,
+      guidelines: dna.guidelines,
+      forbid: dna.forbid,
+    });
+    expect(next.traits).toEqual(dna.traits);
+    expect(next.seeds).toEqual(dna.seeds);
+    expect(next.typography).toEqual(dna.typography);
+    expect(onStudioFocus).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not lock traits after a starter is applied", () => {
+    const { el, onUpdateDna } = render();
+    act(() => el.querySelector<HTMLButtonElement>(".stu-starter-btn")!.click());
+    const glass = Array.from(el.querySelectorAll("button")).find((b) =>
+      b.textContent?.includes("Glass"),
+    );
+    act(() => glass!.click());
+    expect(onUpdateDna.mock.calls.at(-1)![1].traits.surface).toBe("glass");
+  });
+
+  it.each([
+    ["Guidelines", "guidelines", "Başlıkları sola yasla, asla ortalama"],
+    ["Forbid", "forbid", "Kedili 404 illüstrasyonu"],
+  ])("adds (button and Enter) and removes free text in %s", (label, key, text) => {
+    const { el, onUpdateDna } = render();
+    const input = el.querySelector<HTMLInputElement>(`input[aria-label="New item for ${label}"]`)!;
+
+    typeInto(input, `  ${text}  `);
+    act(() => el.querySelector<HTMLButtonElement>(`button[aria-label="Add to ${label}"]`)!.click());
+    expect(onUpdateDna.mock.calls.at(-1)![1][key]).toEqual([text]);
+    expect(input.value).toBe("");
+
+    typeInto(input, "second, via Enter");
+    act(() => {
+      input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    });
+    expect(onUpdateDna.mock.calls.at(-1)![1][key]).toEqual([text, "second, via Enter"]);
+
+    const remove = el.querySelector<HTMLButtonElement>(
+      `button[aria-label="Remove from ${label}: ${text}"]`,
+    );
+    act(() => remove!.click());
+    expect(onUpdateDna.mock.calls.at(-1)![1][key]).toEqual(["second, via Enter"]);
+    expect(onUpdateDna).toHaveBeenCalledTimes(3);
   });
 });
 
@@ -195,12 +336,28 @@ describe("compiler helpers", () => {
     expect(seed.traits.corners).toBe("sharp");
   });
 
-  it("buildAiPrompt includes thesis, banned Tailwind hexes, overrides, and self-check gate", () => {
+  it("buildAiPrompt is brief-first, v3, compiler-grounded and free of anchoring examples", () => {
     const prompt = buildAiPrompt();
-    expect(prompt).toContain('"thesis"');
-    expect(prompt).toContain("#6366F1");
-    expect(prompt).toContain("statistical average SaaS");
-    expect(prompt).toContain('"overrides"');
+    expect(prompt).toContain('"format": "dsv-dna-v3"');
+    expect(prompt).toContain('"metaphor"');
+    expect(prompt).toMatch(/\nBRIEF:\n/);
+    expect(prompt).toContain("DO NOT invent a design system");
+    expect(prompt).toContain("0 = pure achromatic gray");
+    expect(prompt).toContain('"overrides": { "light": {}, "dark": {} }');
+    expect(prompt).toContain("Never override --bg-canvas");
+    for (const tok of SAFE_OVERRIDE_TOKENS) expect(prompt).toContain(tok);
+    expect(prompt).not.toMatch(/Banned hex/i);
     expect(prompt).toContain("Self-Check Gate");
+    for (const anchor of ["Braun", "Risograph", "Swiss", "35–85°", "95–145°", "215–255°", "distinctive `--bg-canvas`"]) {
+      expect(prompt).not.toContain(anchor);
+    }
+  });
+
+  it("buildSystemAgentPrompt describes the active system for a coding agent", () => {
+    const prompt = buildSystemAgentPrompt(SAMPLE_DNA, { name: "Active" });
+    expect(prompt).toContain("# Design system: Active");
+    expect(prompt).toContain("Never reference --raw-*");
+    expect(prompt).toMatch(/--accent-solid: #/);
+    expect(prompt).toBe(buildSystemAgentPrompt(SAMPLE_DNA, { name: "Active" }));
   });
 });

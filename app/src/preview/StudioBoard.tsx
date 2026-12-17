@@ -168,7 +168,14 @@ export const StudioBoard = memo(function StudioBoard({ focus, revealSeq = 0 }: S
                     data-studio-zone="typography"
                     className={`stu-spec-typo ${zonePulse("typography")}`}
                   >
-                    <h3 className="stu-spec-heading">Live Surface &amp; Type</h3>
+                    <h3 className="stu-spec-heading">
+                      {"Live Surface "}
+                      <span className="stu-spec-heading-muted">&amp; Type</span>
+                    </h3>
+                    <blockquote className="stu-spec-proof">
+                      “Every surface reads from one set of tokens.”
+                      <cite className="stu-spec-proof-cite">Proof · inverse surface</cite>
+                    </blockquote>
                     <p className="stu-spec-body">
                       Cards, borders, blur, and type hierarchy update directly from your DNA tokens.
                     </p>

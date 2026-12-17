@@ -13,20 +13,40 @@ const GENERIC_FONT =
  */
 const FAMILY_NAME = /^[A-Za-z][A-Za-z0-9 -]*$/;
 
+// Fonts the OS provides. They often lead a stack (the compiler's serif slot for
+// a sans system) and Google answers 400 for them.
+const SYSTEM_FONT =
+  /^(georgia|times new roman|times|arial|helvetica|helvetica neue|verdana|tahoma|trebuchet ms|courier new|segoe ui|sf pro|sf pro display|sf pro text|sf mono|menlo|monaco|consolas|cambria|garamond|palatino|lucida grande|apple-system)$/i;
+
 /**
- * Distinct, non-generic font-family names named by any --font-* token.
+ * Distinct, loadable font-family names named by any --font-* or --raw-font-*
+ * token. A compiled system keeps its families in --raw-font-* and points
+ * --font-* at them, so a leading var() is resolved one step.
  * Size tokens (--font-size-*, --font-*-display-* sizes) are skipped by name;
  * whatever slips through is rejected by the value check below.
  */
 export function fontFamiliesIn(css: string): string[] {
   if (!css) return [];
-  return [...css.matchAll(/--(font-[\w-]*(?:sans|serif|mono|family|body|heading|display|ui)[\w-]*)\s*:\s*([^;{}]+)/gi)]
+  // Base and .dark may both declare a name, so every value is kept.
+  const values = new Map<string, string[]>();
+  for (const m of css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+)/g)) {
+    values.set(m[1], [...(values.get(m[1]) ?? []), m[2]]);
+  }
+  return [...css.matchAll(/--((?:raw-)?font-[\w-]*(?:sans|serif|mono|family|body|heading|display|ui)[\w-]*)\s*:\s*([^;{}]+)/gi)]
     .filter((m) => !/size/i.test(m[1]))
+    .flatMap((m) => {
+      const ref = m[2].trim().match(/^var\(\s*(--[\w-]+)\s*\)/);
+      return ref ? (values.get(ref[1]) ?? []) : [m[2]];
+    })
     // strip quotes, collapse inner whitespace ("DM   Serif" → "DM Serif"):
     // double spaces would encode as "++" and Google 400s those too
-    .map((m) => m[2].split(",")[0].trim().replace(/^["']|["']$/g, "").replace(/\s+/g, " "))
+    .map((v) => v.split(",")[0].trim().replace(/^["']|["']$/g, "").replace(/\s+/g, " "))
     .filter(
       (f, i, a) =>
-        f && FAMILY_NAME.test(f) && !GENERIC_FONT.test(f) && a.findIndex((x) => x.toLowerCase() === f.toLowerCase()) === i,
+        f &&
+        FAMILY_NAME.test(f) &&
+        !GENERIC_FONT.test(f) &&
+        !SYSTEM_FONT.test(f) &&
+        a.findIndex((x) => x.toLowerCase() === f.toLowerCase()) === i,
     );
 }

@@ -12,6 +12,8 @@ interface SystemMenuProps {
   onDuplicate: (slug: string) => void;
   onExportCss: () => void;
   onExportJson: () => void;
+  /** Opens the multi-format export dialog; the item only renders when set. */
+  onOpenExport?: () => void;
   onDelete: (slug: string) => void;
 }
 
@@ -30,6 +32,7 @@ export function SystemMenu({
   onDuplicate,
   onExportCss,
   onExportJson,
+  onOpenExport,
   onDelete,
 }: SystemMenuProps) {
   const [renameOpen, setRenameOpen] = useState(false);
@@ -82,6 +85,11 @@ export function SystemMenu({
             <DropdownMenu.Item className="sys-menu-item" onSelect={onExportJson}>
               Export JSON<code>full system</code>
             </DropdownMenu.Item>
+            {onOpenExport ? (
+              <DropdownMenu.Item className="sys-menu-item" onSelect={onOpenExport}>
+                Export formats…<code>Tailwind · shadcn · DESIGN.md · Figma</code>
+              </DropdownMenu.Item>
+            ) : null}
             <DropdownMenu.Separator className="sys-menu-separator" />
             <DropdownMenu.Item
               className="sys-menu-item"

@@ -54,7 +54,15 @@ export interface DesignSystemDna {
   traits?: Record<string, string>;
   seeds?: Record<string, unknown>;
   typography?: Record<string, string>;
-  overrides?: { light?: Record<string, string>; dark?: Record<string, string> };
+  overrides?: {
+    common?: Record<string, string>;
+    all?: Record<string, string>;
+    light?: Record<string, string>;
+    dark?: Record<string, string>;
+  };
+  sector?: string;
+  guidelines?: string[];
+  forbid?: string[];
 }
 
 export interface DesignSystem {
@@ -102,6 +110,9 @@ const SEED_DNA: DesignSystemDna = {
     density: "comfortable",
     motion: "crisp",
     labelStyle: "mono-caps",
+    displayStyle: "architectural",
+    restraint: "surgical",
+    containment: "bordered",
   },
   seeds: {
     neutral: { hue: 42, chroma: 0.015 },

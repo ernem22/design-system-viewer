@@ -234,10 +234,10 @@
   outline-offset: 1px;
 }
 
-/* Surface material 5 visual mini-cards */
+/* Surface material 6 visual mini-cards (3×2) */
 .stu-materials {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
 }
 
@@ -285,12 +285,18 @@
 
 .stu-mat-box--flat {
   background: var(--app-surface-hover);
-  border: 1px solid transparent;
+  border: 1px solid var(--app-border);
 }
 
 .stu-mat-box--hairline {
   background: var(--app-surface);
   border: 1px solid var(--app-border-strong);
+}
+
+.stu-mat-box--specular {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  box-shadow: inset 0 1px 0 var(--app-surface-hover), var(--app-shadow-sm);
 }
 
 .stu-mat-box--soft {
@@ -428,6 +434,114 @@
 .stu-chip:focus-visible {
   outline: 2px solid var(--app-focus);
   outline-offset: 1px;
+}
+
+/* Sector starters */
+.stu-starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.stu-starter-btn,
+.stu-rule-add-btn {
+  appearance: none;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stu-starter-btn:hover,
+.stu-rule-add-btn:not(:disabled):hover {
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-hover);
+}
+
+.stu-starter-btn:focus-visible,
+.stu-rule-add-btn:focus-visible,
+.stu-rule-input:focus-visible,
+.stu-rule-remove:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 1px;
+}
+
+.stu-rule-add-btn:disabled {
+  color: var(--app-fg-subtle);
+  cursor: default;
+}
+
+/* Open-ended rule editor */
+.stu-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stu-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 4px 4px 4px 8px;
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-subtle);
+}
+
+.stu-rule-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--app-fg);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.stu-rule-remove {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-fg-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stu-rule-remove:hover {
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
+}
+
+.stu-rule-add {
+  display: flex;
+  gap: 4px;
+}
+
+.stu-rule-input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-xs);
 }
 
 /* Color input row */
@@ -596,7 +710,7 @@
 .stu-footer {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   padding: 10px 12px;
   border-top: 1px solid var(--app-border);

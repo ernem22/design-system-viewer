@@ -1,0 +1,234 @@
+/* Multi-format export dialog (M3). Viewer chrome only: every colour, radius,
+   size and motion value resolves from the --app-* tokens, never from the
+   active system being exported. Stacking uses the shared layer tokens the
+   other shell dialogs (HelpDialog, SystemMenu) sit on. */
+
+.app-export-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--app-scrim);
+  z-index: var(--z-overlay);
+  overscroll-behavior: contain;
+}
+
+.app-export {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52rem;
+  max-width: calc(100vw - 2rem);
+  height: min(44rem, 90vh);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  box-shadow: var(--app-shadow-md);
+  z-index: var(--z-modal);
+  overflow: clip;
+}
+
+.app-export-head {
+  position: relative;
+  padding: 1rem 3rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--app-border-subtle);
+}
+
+.app-export-title {
+  margin: 0;
+  font-size: var(--app-font-size-base);
+  font-weight: 600;
+}
+
+.app-export-desc {
+  margin: 0.25rem 0 0;
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
+}
+
+.app-export-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-fg-muted);
+  font-size: var(--app-font-size-base);
+  cursor: pointer;
+}
+
+.app-export-close:hover {
+  background: var(--app-surface-hover);
+  color: var(--app-fg);
+}
+
+.app-export-tabs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-export-tablist {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem 1.25rem 0;
+  border-bottom: 1px solid var(--app-border-subtle);
+  overflow-x: auto;
+}
+
+.app-export-tab {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--app-fg-muted);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--app-duration-fast) var(--app-ease-out),
+    border-color var(--app-duration-fast) var(--app-ease-out);
+}
+
+.app-export-tab:hover {
+  color: var(--app-fg);
+}
+
+.app-export-tab[data-state="active"] {
+  color: var(--app-fg);
+  border-bottom-color: var(--app-accent);
+}
+
+.app-export-tab:focus-visible,
+.app-export-btn:focus-visible,
+.app-export-close:focus-visible,
+.app-export-code:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-export-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1.25rem;
+  gap: 0.5rem;
+}
+
+.app-export-panel[data-state="inactive"] {
+  display: none;
+}
+
+.app-export-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--app-font-size-xs);
+  color: var(--app-fg-muted);
+}
+
+.app-export-file {
+  font-family: var(--app-font-mono);
+  color: var(--app-fg);
+}
+
+.app-export-size {
+  margin-left: auto;
+  font-family: var(--app-font-mono);
+  color: var(--app-fg-subtle);
+}
+
+.app-export-code {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-subtle);
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-xs);
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.app-export-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+.app-export-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--app-font-size-sm);
+  color: var(--app-fg);
+  cursor: pointer;
+}
+
+.app-export-check[data-inactive] {
+  color: var(--app-fg-subtle);
+  cursor: not-allowed;
+}
+
+.app-export-check input {
+  accent-color: var(--app-accent);
+}
+
+.app-export-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.app-export-btn {
+  height: 2rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-family: var(--app-font-sans);
+  font-size: var(--app-font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.app-export-btn:hover {
+  border-color: var(--app-border-strong);
+  background: var(--app-surface-subtle);
+}
+
+.app-export-btn--primary {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-fg);
+}
+
+.app-export-btn--primary:hover {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-export-tab {
+    transition: none;
+  }
+}

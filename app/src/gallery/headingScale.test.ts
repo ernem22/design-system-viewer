@@ -47,7 +47,7 @@ function remPx(name: string): number {
 }
 
 const HEADINGS: Array<[selector: string, css: string, token: string]> = [
-  [".dsv-section-head h2", galleryCss, "--text-2xl"],
+  [".dsv-section-head h2", galleryCss, "--heading-size"],
   [".tok-group > h2", tokenGroupCss, "--app-font-size-base"],
   [".app-welcome h2", welcomeCss, "--app-heading-section"],
   [".app-error-title", errorCss, "--text-2xl"],

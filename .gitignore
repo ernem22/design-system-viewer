@@ -6,3 +6,7 @@ node_modules/
 
 # Byproduct of running tools/orchestration/lib/reconcile.py directly
 tools/orchestration/lib/__pycache__/
+
+# Local-only strategy & business notes (never commit)
+docs/private/
+

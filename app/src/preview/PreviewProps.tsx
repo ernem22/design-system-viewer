@@ -66,6 +66,7 @@ export function PreviewProps({
   previewDarkOverride = false,
   onToast,
   focusStudioSeq = 0,
+  onOpenExport,
 }: {
   system: DesignSystem | null;
   active?: boolean;
@@ -74,6 +75,7 @@ export function PreviewProps({
   onStudioFocus?: (focus: StudioFocusPayload) => void;
   previewDarkOverride?: boolean;
   onToast?: PushToast;
+  onOpenExport?: () => void;
   onPatch?: (name: string, value: string) => void;
   focusStudioSeq?: number;
 }) {
@@ -125,6 +127,7 @@ export function PreviewProps({
             onStudioFocus={onStudioFocus}
             previewDarkOverride={previewDarkOverride}
             onToast={onToast ?? (() => {})}
+            onOpenExport={onOpenExport}
           />
         ) : (
           <ScopePanel valueOf={valueOf} active={active} inView={inView} />

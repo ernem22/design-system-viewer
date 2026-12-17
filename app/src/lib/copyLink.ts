@@ -1,4 +1,4 @@
-import { encodeSystem, SHARE_EMBED_LIMIT } from "./shareLink.ts";
+import { encodeSystem, SHARE_EMBED_LIMIT, type SharedSystemInput } from "./shareLink.ts";
 
 export interface CopyLinkResult {
   /** True when the copied URL carries the `s` payload. */
@@ -15,7 +15,7 @@ export interface CopyLinkResult {
  *  With no system (or an unencodable one) the bare URL is copied, exactly as
  *  before — the existing verbatim-copy contract is unchanged. */
 export async function copyLinkToView(
-  active?: { name: string; css: string } | null,
+  active?: SharedSystemInput | null,
 ): Promise<CopyLinkResult> {
   const href = window.location.href;
   if (!active?.css) {
@@ -24,7 +24,7 @@ export async function copyLinkToView(
   }
   let encoded: string;
   try {
-    encoded = await encodeSystem({ name: active.name, css: active.css });
+    encoded = await encodeSystem({ name: active.name, css: active.css, dna: active.dna });
   } catch {
     await navigator.clipboard.writeText(href);
     return { shared: false, tooLarge: false };

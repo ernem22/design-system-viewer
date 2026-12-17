@@ -5,11 +5,13 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { coverage } from "../../../src/core/schema.js";
 import { slugify } from "../../../src/core/parse.js";
 import {
+  applySectorStarter,
   buildAiPrompt,
   compileDnaToCss,
   compileDnaTokens,
   isDarkTokenMap,
   resolveTokenMap,
+  SECTOR_STARTERS,
 } from "../../../src/core/compiler.js";
 import type { AppTab } from "../shell/Shell.tsx";
 import type { PushToast } from "../lib/toasts.ts";
@@ -74,157 +76,28 @@ function presetSwatch(dna: DesignSystemDna): { bg: string; accent: string } {
   };
 }
 
-const RAW_PRESETS: Array<{ id: string; label: string; meta: string; dna: DesignSystemDna }> = [
-  {
-    id: "warm-paper",
-    label: "Warm Paper",
-    meta: "Light · Flat tonal",
-    dna: {
-      format: "dsv-dna-v2",
-      slug: "warm-paper",
-      name: "Warm Paper",
-      mode: "light",
-      thesis: {
-        metaphor: "Sun-warmed cotton paper with tactile tonal layers and editorial serif poise.",
-      },
-      traits: {
-        surface: "flat-tonal",
-        ctaStrategy: "accent",
-        navStyle: "surface",
-        corners: "rounded",
-        density: "comfortable",
-        motion: "fluid",
-        labelStyle: "editorial",
-      },
-      seeds: {
-        neutral: { hue: 45, chroma: 0.014 },
-        accent: "#B54B0D",
-        danger: "#B4233C",
-        success: "#1F7A4D",
-        warning: "#A86400",
-        info: "#2457A7",
-      },
-      typography: {
-        heading: "'Newsreader', Georgia, serif",
-        body: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-        mono: "'IBM Plex Mono', ui-monospace, monospace",
-      },
-    },
-  },
-  {
-    id: "obsidian-glass",
-    label: "Obsidian Glass",
-    meta: "Dark · Glass",
-    dna: {
-      format: "dsv-dna-v2",
-      slug: "obsidian-glass",
-      name: "Obsidian Glass",
-      mode: "dark",
-      thesis: {
-        metaphor: "Smoked obsidian glass floating over deep indigo steel with luminous highlights.",
-      },
-      traits: {
-        surface: "glass",
-        ctaStrategy: "accent",
-        navStyle: "canvas",
-        corners: "rounded",
-        density: "comfortable",
-        motion: "fluid",
-        labelStyle: "plain",
-      },
-      seeds: {
-        neutral: { hue: 245, chroma: 0.016 },
-        accent: "#5B7CFA",
-        danger: "#D93B58",
-        success: "#268A5C",
-        warning: "#C47A16",
-        info: "#3A7BD5",
-      },
-      typography: {
-        heading: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-        body: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-        mono: "'JetBrains Mono', ui-monospace, monospace",
-      },
-    },
-  },
-  {
-    id: "swiss-technical",
-    label: "Swiss Technical",
-    meta: "Light · Hard offset",
-    dna: {
-      format: "dsv-dna-v2",
-      slug: "swiss-technical",
-      name: "Swiss Technical",
-      mode: "light",
-      thesis: {
-        metaphor: "Precision Swiss instrument panel with razor corners, offset shadows, and mono labels.",
-      },
-      traits: {
-        surface: "hard-offset",
-        ctaStrategy: "accent",
-        navStyle: "inverse",
-        corners: "sharp",
-        density: "compact",
-        motion: "crisp",
-        labelStyle: "mono-caps",
-      },
-      seeds: {
-        neutral: { hue: 40, chroma: 0.012 },
-        accent: "#D9381E",
-        danger: "#A90E4C",
-        success: "#1B7A43",
-        warning: "#B56800",
-        info: "#1D56B8",
-      },
-      typography: {
-        heading: "'IBM Plex Mono', ui-monospace, monospace",
-        body: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-        mono: "'IBM Plex Mono', ui-monospace, monospace",
-      },
-    },
-  },
-  {
-    id: "editorial-serif",
-    label: "Editorial Serif",
-    meta: "Light · Hairline",
-    dna: {
-      format: "dsv-dna-v2",
-      slug: "editorial-serif",
-      name: "Editorial Serif",
-      mode: "light",
-      thesis: {
-        metaphor: "Botanical print monograph defined by crisp hairline rules and generous breathing room.",
-      },
-      traits: {
-        surface: "hairline",
-        ctaStrategy: "ink",
-        navStyle: "canvas",
-        corners: "subtle",
-        density: "spacious",
-        motion: "none",
-        labelStyle: "editorial",
-      },
-      seeds: {
-        neutral: { hue: 95, chroma: 0.01 },
-        accent: "#2B6A4F",
-        danger: "#A62B38",
-        success: "#1E744B",
-        warning: "#9F6309",
-        info: "#2A5A8C",
-      },
-      typography: {
-        heading: "'Newsreader', Georgia, serif",
-        body: "'Newsreader', Georgia, serif",
-        mono: "'IBM Plex Mono', ui-monospace, monospace",
-      },
-    },
-  },
-];
+const SURFACE_LABELS: Record<string, string> = {
+  "flat-tonal": "Flat tonal",
+  hairline: "Hairline",
+  specular: "Specular",
+};
 
-const DNA_PRESETS: DnaPreset[] = RAW_PRESETS.map((p) => ({
-  ...p,
-  swatch: presetSwatch(p.dna),
-}));
+// Derived from the compiler's sector starters so the sheet and the Studio
+// seed the same DNA.
+const DNA_PRESETS: DnaPreset[] = Object.values(SECTOR_STARTERS).map((starter) => {
+  const dna = applySectorStarter(
+    { format: "dsv-dna-v2", slug: starter.id, name: starter.label },
+    starter.id,
+  ) as DesignSystemDna;
+  const surface = starter.dna.traits.surface;
+  return {
+    id: starter.id,
+    label: starter.label,
+    meta: `${dna.mode === "dark" ? "Dark" : "Light"} · ${SURFACE_LABELS[surface] ?? surface}`,
+    dna,
+    swatch: presetSwatch(dna),
+  };
+});
 
 function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;

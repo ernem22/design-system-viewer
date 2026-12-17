@@ -3,9 +3,9 @@
   "slug": "obsidian-glass",
   "createdAt": "2026-12-14T21:37:55.103Z",
   "updatedAt": "2026-12-14T21:37:55.103Z",
-  "css": ":root {\n  --raw-neutral-1: #050b10;\n  --raw-neutral-2: #0b1218;\n  --raw-neutral-3: #141a20;\n  --raw-neutral-4: #1c2329;\n  --raw-neutral-5: #242b31;\n  --raw-neutral-6: #22292f;\n  --raw-neutral-7: #333a41;\n  --raw-neutral-8: #515960;\n  --raw-neutral-9: #6d767d;\n  --raw-neutral-10: #7f878f;\n  --raw-neutral-11: #a9adb0;\n  --raw-neutral-12: #e9edf1;\n  --raw-accent-1: #050d1e;\n  --raw-accent-2: #08152f;\n  --raw-accent-3: #0b1f48;\n  --raw-accent-4: #0d275e;\n  --raw-accent-5: #133275;\n  --raw-accent-6: #193c88;\n  --raw-accent-7: #2451af;\n  --raw-accent-8: #2e65db;\n  --raw-accent-9: #2563eb;\n  --raw-accent-10: #3877ff;\n  --raw-accent-11: #7da9ff;\n  --raw-accent-12: #dce8ff;\n  --raw-danger-surface: #2f090d;\n  --raw-danger-border: #782831;\n  --raw-danger-solid: #e11d48;\n  --raw-danger-hover: #f73a59;\n  --raw-danger-text: #ff888f;\n  --raw-success-surface: #031e12;\n  --raw-success-border: #17543b;\n  --raw-success-solid: #10b981;\n  --raw-success-text: #59e7ac;\n  --raw-warning-surface: #251400;\n  --raw-warning-border: #633f07;\n  --raw-warning-solid: #d98b00;\n  --raw-warning-text: #ffbc69;\n  --raw-info-surface: #031b29;\n  --raw-info-border: #184d6a;\n  --raw-info-solid: #0ea5e9;\n  --raw-info-text: #84d0ff;\n  --raw-font-serif: 'Newsreader', Georgia, serif;\n  --raw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;\n  --raw-font-mono: 'JetBrains Mono', ui-monospace, monospace;\n  --raw-radius-none: 0px;\n  --raw-radius-xs: 2px;\n  --raw-radius-sm: 4px;\n  --raw-radius-md: 8px;\n  --raw-radius-lg: 12px;\n  --raw-radius-full: 9999px;\n  --raw-space-1: 0.25rem;\n  --raw-space-2: 0.5rem;\n  --raw-space-3: 0.75rem;\n  --raw-space-4: 1rem;\n  --raw-space-5: 1.25rem;\n  --raw-space-6: 1.5rem;\n  --raw-space-8: 2rem;\n  --raw-space-10: 2.5rem;\n  --raw-space-12: 3rem;\n  --raw-space-16: 4rem;\n  --bg-canvas: var(--raw-neutral-1);\n  --bg-subtle: var(--raw-neutral-2);\n  --bg-surface: rgba(22, 26, 36, 0.72);\n  --bg-sunken: var(--raw-neutral-3);\n  --bg-inverse: var(--raw-neutral-12);\n  --bg-inverse-hover: var(--raw-neutral-11);\n  --bg-inverse-subtle: rgba(20, 22, 28, 0.14);\n  --bg-scrim: rgba(0, 0, 0, 0.64);\n  --bg-interactive: var(--raw-neutral-3);\n  --bg-interactive-hover: var(--raw-neutral-4);\n  --bg-interactive-active: var(--raw-neutral-5);\n  --bg-disabled: var(--raw-neutral-3);\n  --fg-default: var(--raw-neutral-12);\n  --fg-muted: var(--raw-neutral-11);\n  --fg-subtle: var(--raw-neutral-10);\n  --fg-disabled: var(--raw-neutral-11);\n  --fg-inverse: var(--raw-neutral-1);\n  --fg-link: var(--raw-accent-11);\n  --fg-link-hover: var(--raw-accent-12);\n  --accent-solid: var(--raw-accent-9);\n  --accent-solid-hover: var(--raw-accent-10);\n  --accent-subtle: var(--raw-accent-2);\n  --accent-subtle-hover: var(--raw-accent-3);\n  --accent-border: var(--raw-accent-6);\n  --accent-text: var(--raw-accent-11);\n  --accent-on-solid: #FFFFFF;\n  --danger-surface: var(--raw-danger-surface);\n  --danger-border: var(--raw-danger-border);\n  --danger-solid: var(--raw-danger-solid);\n  --danger-hover: var(--raw-danger-hover);\n  --danger-text: var(--raw-danger-text);\n  --danger-on-solid: #FFFFFF;\n  --success-surface: var(--raw-success-surface);\n  --success-border: var(--raw-success-border);\n  --success-solid: var(--raw-success-solid);\n  --success-text: var(--raw-success-text);\n  --success-on-solid: #111214;\n  --warning-surface: var(--raw-warning-surface);\n  --warning-border: var(--raw-warning-border);\n  --warning-solid: var(--raw-warning-solid);\n  --warning-text: var(--raw-warning-text);\n  --warning-on-solid: #111214;\n  --info-surface: var(--raw-info-surface);\n  --info-border: var(--raw-info-border);\n  --info-solid: var(--raw-info-solid);\n  --info-text: var(--raw-info-text);\n  --info-on-solid: #111214;\n  --border-subtle: var(--raw-neutral-6);\n  --border-default: var(--raw-neutral-7);\n  --border-hover: var(--raw-neutral-8);\n  --border-strong: var(--raw-neutral-9);\n  --border-focus: var(--raw-accent-8);\n  --border-width: 1px;\n  --border-width-strong: 1.5px;\n  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.12);\n  --shadow-surface: 0 8px 28px rgba(0, 0, 0, 0.36);\n  --shadow-popover: 0 12px 36px rgba(0, 0, 0, 0.48);\n  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.64);\n  --backdrop-surface: blur(14px) saturate(140%);\n  --backdrop-overlay: blur(10px);\n  --focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);\n  --font-heading: var(--raw-font-sans);\n  --font-body: var(--raw-font-sans);\n  --font-mono: var(--raw-font-mono);\n  --heading-weight: 600;\n  --heading-tracking: -0.02em;\n  --label-font: var(--font-body);\n  --label-transform: none;\n  --label-tracking: 0em;\n  --text-xs: 0.75rem;\n  --text-sm: 0.875rem;\n  --text-base: 1rem;\n  --text-lg: 1.125rem;\n  --text-xl: 1.25rem;\n  --text-2xl: 1.5rem;\n  --text-3xl: 1.875rem;\n  --leading-tight: 1.2;\n  --leading-normal: 1.5;\n  --leading-relaxed: 1.7;\n  --radius-control: var(--raw-radius-md);\n  --radius-surface: var(--raw-radius-lg);\n  --radius-overlay: var(--raw-radius-lg);\n  --radius-badge: var(--raw-radius-sm);\n  --control-h-sm: 2rem;\n  --control-h-md: 2.375rem;\n  --control-h-lg: 2.75rem;\n  --control-px-sm: var(--raw-space-3);\n  --control-px-md: var(--raw-space-4);\n  --control-px-lg: var(--raw-space-5);\n  --space-gap: var(--raw-space-3);\n  --space-card: var(--raw-space-5);\n  --space-dialog: var(--raw-space-6);\n  --space-section: var(--raw-space-10);\n  --duration-fast: 140ms;\n  --duration-normal: 220ms;\n  --duration-overlay: 260ms;\n  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-overlay: cubic-bezier(0.16, 1, 0.3, 1);\n  --motion-press-transform: scale(0.98);\n  --motion-hover-transform: translateY(-1px);\n  --chart-1: var(--accent-solid);\n  --chart-2: var(--info-solid);\n  --chart-3: var(--success-solid);\n  --chart-4: var(--warning-solid);\n  --chart-5: var(--danger-solid);\n  --chart-6: #a975e0;\n  --chart-grid: var(--border-subtle);\n  --chart-axis: var(--fg-muted);\n  --z-sticky: 1100;\n  --z-overlay: 1200;\n  --z-modal: 1300;\n  --z-popover: 1400;\n  --z-toast: 1500;\n  --z-tooltip: 1600;\n  --btn-radius: var(--radius-control);\n  --btn-font: var(--font-body);\n  --btn-weight: 500;\n  --btn-primary-bg: var(--accent-solid);\n  --btn-primary-bg-hover: var(--accent-solid-hover);\n  --btn-primary-fg: var(--accent-on-solid);\n  --btn-primary-border: var(--accent-solid);\n  --btn-secondary-bg: var(--accent-subtle);\n  --btn-secondary-bg-hover: var(--accent-subtle-hover);\n  --btn-secondary-fg: var(--accent-text);\n  --btn-secondary-border: var(--accent-border);\n  --btn-primary-shadow: var(--shadow-control);\n  --btn-outline-bg: transparent;\n  --btn-outline-bg-hover: var(--bg-interactive);\n  --btn-outline-fg: var(--fg-default);\n  --btn-outline-border: var(--border-default);\n  --btn-ghost-bg: transparent;\n  --btn-ghost-bg-hover: var(--bg-interactive);\n  --btn-ghost-fg: var(--fg-default);\n  --btn-danger-bg: var(--danger-solid);\n  --btn-danger-bg-hover: var(--danger-hover);\n  --btn-danger-fg: var(--danger-on-solid);\n  --btn-danger-border: var(--danger-solid);\n  --card-bg: var(--bg-surface);\n  --card-fg: var(--fg-default);\n  --card-border: rgba(255, 255, 255, 0.14);\n  --card-border-width: var(--border-width);\n  --card-shadow: var(--shadow-surface);\n  --card-backdrop: var(--backdrop-surface);\n  --card-radius: var(--radius-surface);\n  --card-padding: var(--space-card);\n  --input-bg: var(--bg-surface);\n  --input-bg-hover: var(--bg-subtle);\n  --input-fg: var(--fg-default);\n  --input-placeholder: var(--fg-muted);\n  --input-border: var(--border-default);\n  --input-border-hover: var(--border-hover);\n  --input-border-focus: var(--border-focus);\n  --input-radius: var(--radius-control);\n  --control-track-bg: var(--bg-interactive);\n  --control-track-border: var(--border-default);\n  --control-checked-bg: var(--accent-solid);\n  --control-checked-border: var(--accent-solid);\n  --control-indicator-fg: var(--accent-on-solid);\n  --control-thumb-bg: var(--bg-surface);\n  --control-thumb-border: var(--border-default);\n  --nav-height: 3.75rem;\n  --nav-bg: var(--bg-surface);\n  --nav-fg: var(--fg-default);\n  --nav-border: var(--border-subtle);\n  --nav-item-hover-bg: var(--bg-interactive);\n  --nav-item-active-bg: var(--accent-subtle);\n  --nav-item-active-fg: var(--accent-text);\n  --tabs-list-bg: var(--bg-sunken);\n  --tabs-list-border: var(--border-subtle);\n  --tabs-trigger-fg: var(--fg-muted);\n  --tabs-trigger-active-bg: var(--bg-surface);\n  --tabs-trigger-active-fg: var(--fg-default);\n  --tabs-indicator: var(--accent-solid);\n  --dialog-bg: var(--bg-surface);\n  --dialog-fg: var(--fg-default);\n  --dialog-border: var(--border-default);\n  --dialog-shadow: var(--shadow-modal);\n  --dialog-scrim: var(--bg-scrim);\n  --dialog-backdrop: var(--backdrop-overlay);\n  --dialog-radius: var(--radius-overlay);\n  --dialog-padding: var(--space-dialog);\n  --popover-bg: var(--bg-surface);\n  --popover-fg: var(--fg-default);\n  --popover-border: var(--border-default);\n  --popover-shadow: var(--shadow-popover);\n  --popover-backdrop: var(--backdrop-surface);\n  --popover-radius: var(--radius-overlay);\n  --popover-item-highlighted-bg: var(--accent-subtle);\n  --popover-item-highlighted-fg: var(--accent-text);\n  --tooltip-bg: var(--bg-inverse);\n  --tooltip-fg: var(--fg-inverse);\n  --tooltip-radius: var(--radius-control);\n  --badge-bg: var(--bg-interactive);\n  --badge-fg: var(--fg-default);\n  --badge-border: var(--border-subtle);\n  --badge-accent-bg: var(--accent-subtle);\n  --badge-accent-fg: var(--accent-text);\n  --badge-radius: var(--radius-badge);\n  --badge-font: var(--label-font);\n  --table-header-bg: var(--bg-subtle);\n  --table-header-fg: var(--fg-muted);\n  --table-row-hover: var(--bg-interactive);\n  --table-border: var(--border-subtle);\n}",
-  "tokenCount": 263,
-  "knownCount": 263,
+  "css": ":root {\n  --raw-neutral-1: #050a0f;\n  --raw-neutral-2: #0e141a;\n  --raw-neutral-3: #171d23;\n  --raw-neutral-4: #20272d;\n  --raw-neutral-5: #2a3137;\n  --raw-neutral-6: #1f272d;\n  --raw-neutral-7: #2c343a;\n  --raw-neutral-8: #3d454c;\n  --raw-neutral-9: #6d767d;\n  --raw-neutral-10: #7f878f;\n  --raw-neutral-11: #b1b4b8;\n  --raw-neutral-12: #e9edf1;\n  --raw-accent-1: #060c1e;\n  --raw-accent-2: #0a142f;\n  --raw-accent-3: #0e1e48;\n  --raw-accent-4: #12265d;\n  --raw-accent-5: #193274;\n  --raw-accent-6: #1f3b87;\n  --raw-accent-7: #2c4fae;\n  --raw-accent-8: #3864da;\n  --raw-accent-9: #305fe8;\n  --raw-accent-10: #2652d9;\n  --raw-accent-11: #97b8ff;\n  --raw-accent-12: #dde8ff;\n  --raw-danger-surface: #2f090d;\n  --raw-danger-border: #782831;\n  --raw-danger-solid: #e11d48;\n  --raw-danger-hover: #d1003e;\n  --raw-danger-text: #ff999d;\n  --raw-success-surface: #081d12;\n  --raw-success-border: #26523b;\n  --raw-success-solid: #008351;\n  --raw-success-text: #61c992;\n  --raw-warning-surface: #241404;\n  --raw-warning-border: #613f1b;\n  --raw-warning-solid: #ec9e45;\n  --raw-warning-text: #ffd6ae;\n  --raw-info-surface: #0b1928;\n  --raw-info-border: #2c4a68;\n  --raw-info-solid: #2b74b5;\n  --raw-info-text: #76bcff;\n  --raw-font-serif: Georgia, 'Times New Roman', serif;\n  --raw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;\n  --raw-font-mono: 'JetBrains Mono', ui-monospace, monospace;\n  --raw-radius-none: 0px;\n  --raw-radius-xs: 2px;\n  --raw-radius-sm: 4px;\n  --raw-radius-md: 8px;\n  --raw-radius-lg: 12px;\n  --raw-radius-full: 9999px;\n  --raw-space-1: 0.25rem;\n  --raw-space-2: 0.5rem;\n  --raw-space-3: 0.75rem;\n  --raw-space-4: 1rem;\n  --raw-space-5: 1.25rem;\n  --raw-space-6: 1.5rem;\n  --raw-space-8: 2rem;\n  --raw-space-10: 2.5rem;\n  --raw-space-12: 3rem;\n  --raw-space-16: 4rem;\n  --bg-canvas: var(--raw-neutral-1);\n  --bg-subtle: #0a1016;\n  --bg-surface: rgba(22, 26, 36, 0.72);\n  --bg-sunken: #020509;\n  --bg-inverse: var(--raw-neutral-12);\n  --bg-inverse-hover: var(--raw-neutral-11);\n  --bg-inverse-subtle: rgba(20, 22, 28, 0.14);\n  --bg-scrim: rgba(0, 0, 0, 0.64);\n  --bg-interactive: var(--raw-neutral-3);\n  --bg-interactive-hover: var(--raw-neutral-4);\n  --bg-interactive-active: var(--raw-neutral-5);\n  --bg-disabled: var(--raw-neutral-3);\n  --fg-default: var(--raw-neutral-12);\n  --fg-muted: var(--raw-neutral-11);\n  --fg-subtle: #94979b;\n  --fg-disabled: var(--raw-neutral-11);\n  --fg-inverse: var(--raw-neutral-1);\n  --fg-inverse-muted: #535658;\n  --fg-inverse-subtle: #686c6f;\n  --fg-link: var(--raw-accent-11);\n  --fg-link-hover: var(--raw-accent-12);\n  --accent-solid: var(--raw-accent-9);\n  --accent-solid-hover: var(--raw-accent-10);\n  --accent-subtle: var(--raw-accent-2);\n  --accent-subtle-hover: var(--raw-accent-3);\n  --accent-border: var(--raw-accent-6);\n  --accent-text: var(--raw-accent-11);\n  --accent-on-solid: #FFFFFF;\n  --danger-surface: var(--raw-danger-surface);\n  --danger-border: var(--raw-danger-border);\n  --danger-solid: var(--raw-danger-solid);\n  --danger-hover: var(--raw-danger-hover);\n  --danger-text: var(--raw-danger-text);\n  --danger-on-solid: #FFFFFF;\n  --success-surface: var(--raw-success-surface);\n  --success-border: var(--raw-success-border);\n  --success-solid: var(--raw-success-solid);\n  --success-text: var(--raw-success-text);\n  --success-on-solid: #FFFFFF;\n  --warning-surface: var(--raw-warning-surface);\n  --warning-border: var(--raw-warning-border);\n  --warning-solid: var(--raw-warning-solid);\n  --warning-text: var(--raw-warning-text);\n  --warning-on-solid: #111214;\n  --info-surface: var(--raw-info-surface);\n  --info-border: var(--raw-info-border);\n  --info-solid: var(--raw-info-solid);\n  --info-text: var(--raw-info-text);\n  --info-on-solid: #FFFFFF;\n  --border-subtle: var(--raw-neutral-6);\n  --border-default: var(--raw-neutral-7);\n  --border-hover: var(--raw-neutral-8);\n  --border-strong: var(--raw-neutral-9);\n  --border-inverse: #c5ced7;\n  --border-focus: var(--raw-accent-8);\n  --border-width: 1px;\n  --border-width-strong: 1.5px;\n  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.12);\n  --shadow-surface: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 28px rgba(0, 0, 0, 0.36);\n  --shadow-popover: 0 12px 36px rgba(0, 0, 0, 0.48);\n  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.64);\n  --backdrop-surface: blur(14px) saturate(140%);\n  --backdrop-overlay: blur(10px);\n  --focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--border-focus);\n  --font-heading: var(--raw-font-sans);\n  --font-body: var(--raw-font-sans);\n  --font-mono: var(--raw-font-mono);\n  --display-leading: 1.06;\n  --display-tracking: -0.02em;\n  --heading-tracking: -0.015em;\n  --display-weight: 600;\n  --heading-weight: 600;\n  --heading-size: clamp(1.25rem, 1.0643rem + 0.7619vw, 1.75rem);\n  --display-size: clamp(2rem, 1.6286rem + 1.5238vw, 3rem);\n  --measure-prose: 66ch;\n  --label-font: var(--font-body);\n  --label-transform: none;\n  --label-tracking: 0em;\n  --text-xs: 0.75rem;\n  --text-sm: 0.875rem;\n  --text-base: 1rem;\n  --text-lg: 1.125rem;\n  --text-xl: 1.25rem;\n  --text-2xl: 1.5rem;\n  --text-3xl: 1.875rem;\n  --leading-tight: 1.2;\n  --leading-normal: 1.5;\n  --leading-relaxed: 1.7;\n  --radius-control: var(--raw-radius-md);\n  --radius-surface: var(--raw-radius-lg);\n  --radius-overlay: var(--raw-radius-lg);\n  --radius-badge: var(--raw-radius-sm);\n  --control-h-sm: 2rem;\n  --control-h-md: 2.375rem;\n  --control-h-lg: 2.75rem;\n  --control-px-sm: var(--raw-space-3);\n  --control-px-md: var(--raw-space-4);\n  --control-px-lg: var(--raw-space-5);\n  --space-gap: var(--raw-space-3);\n  --space-card: var(--raw-space-5);\n  --space-dialog: var(--raw-space-6);\n  --space-section: var(--raw-space-10);\n  --duration-fast: 140ms;\n  --duration-normal: 220ms;\n  --duration-overlay: 260ms;\n  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-overlay: cubic-bezier(0.16, 1, 0.3, 1);\n  --motion-press-transform: scale(0.98);\n  --motion-hover-transform: translateY(-1px);\n  --chart-1: var(--accent-solid);\n  --chart-2: var(--info-solid);\n  --chart-3: var(--success-solid);\n  --chart-4: var(--warning-solid);\n  --chart-5: var(--danger-solid);\n  --chart-6: #a975e0;\n  --chart-grid: var(--border-subtle);\n  --chart-axis: var(--fg-muted);\n  --z-sticky: 1100;\n  --z-overlay: 1200;\n  --z-modal: 1300;\n  --z-popover: 1400;\n  --z-toast: 1500;\n  --z-tooltip: 1600;\n  --btn-radius: var(--radius-control);\n  --btn-font: var(--font-body);\n  --btn-weight: 500;\n  --btn-primary-bg: var(--accent-solid);\n  --btn-primary-bg-hover: var(--accent-solid-hover);\n  --btn-primary-fg: var(--accent-on-solid);\n  --btn-primary-border: var(--accent-solid);\n  --btn-secondary-bg: var(--bg-interactive);\n  --btn-secondary-bg-hover: var(--bg-interactive-hover);\n  --btn-secondary-fg: var(--fg-default);\n  --btn-secondary-border: var(--border-default);\n  --btn-primary-shadow: var(--shadow-control);\n  --btn-outline-bg: transparent;\n  --btn-outline-bg-hover: var(--bg-interactive);\n  --btn-outline-fg: var(--fg-default);\n  --btn-outline-border: var(--border-default);\n  --btn-ghost-bg: transparent;\n  --btn-ghost-bg-hover: var(--bg-interactive);\n  --btn-ghost-fg: var(--fg-default);\n  --btn-danger-bg: var(--danger-solid);\n  --btn-danger-bg-hover: var(--danger-hover);\n  --btn-danger-fg: var(--danger-on-solid);\n  --btn-danger-border: var(--danger-solid);\n  --card-fg: var(--fg-default);\n  --card-bg: var(--bg-surface);\n  --card-border: rgba(255, 255, 255, 0.14);\n  --card-shadow: var(--shadow-surface);\n  --card-border-width: var(--border-width);\n  --card-backdrop: var(--backdrop-surface);\n  --card-radius: var(--radius-surface);\n  --card-padding: var(--space-card);\n  --input-bg: var(--bg-surface);\n  --input-bg-hover: var(--bg-subtle);\n  --input-fg: var(--fg-default);\n  --input-placeholder: var(--fg-muted);\n  --input-border: var(--border-default);\n  --input-border-hover: var(--border-hover);\n  --input-border-focus: var(--border-focus);\n  --input-radius: var(--radius-control);\n  --control-track-bg: var(--bg-interactive);\n  --control-track-border: var(--border-default);\n  --control-checked-bg: var(--accent-solid);\n  --control-checked-border: var(--accent-solid);\n  --control-indicator-fg: var(--accent-on-solid);\n  --control-thumb-bg: var(--bg-surface);\n  --control-thumb-border: var(--border-default);\n  --nav-height: 3.75rem;\n  --nav-bg: var(--bg-surface);\n  --nav-fg: var(--fg-default);\n  --nav-border: var(--border-subtle);\n  --nav-item-hover-bg: var(--bg-interactive);\n  --nav-item-active-bg: var(--bg-interactive);\n  --nav-item-active-fg: var(--fg-default);\n  --tabs-list-bg: var(--bg-sunken);\n  --tabs-list-border: var(--border-subtle);\n  --tabs-trigger-fg: var(--fg-muted);\n  --tabs-trigger-active-bg: var(--bg-surface);\n  --tabs-trigger-active-fg: var(--fg-default);\n  --tabs-indicator: var(--fg-default);\n  --dialog-bg: var(--bg-surface);\n  --dialog-fg: var(--fg-default);\n  --dialog-border: var(--border-default);\n  --dialog-shadow: var(--shadow-modal);\n  --dialog-scrim: var(--bg-scrim);\n  --dialog-backdrop: var(--backdrop-overlay);\n  --dialog-radius: var(--radius-overlay);\n  --dialog-padding: var(--space-dialog);\n  --popover-bg: var(--bg-surface);\n  --popover-fg: var(--fg-default);\n  --popover-border: var(--border-default);\n  --popover-shadow: var(--shadow-popover);\n  --popover-backdrop: var(--backdrop-surface);\n  --popover-radius: var(--radius-overlay);\n  --popover-item-highlighted-bg: var(--bg-interactive);\n  --popover-item-highlighted-fg: var(--fg-default);\n  --tooltip-bg: var(--bg-inverse);\n  --tooltip-fg: var(--fg-inverse);\n  --tooltip-radius: var(--radius-control);\n  --badge-bg: var(--bg-interactive);\n  --badge-fg: var(--fg-default);\n  --badge-border: var(--border-subtle);\n  --badge-accent-bg: var(--accent-subtle);\n  --badge-accent-fg: var(--accent-text);\n  --badge-radius: var(--radius-badge);\n  --badge-font: var(--label-font);\n  --table-header-bg: var(--bg-subtle);\n  --table-header-fg: var(--fg-muted);\n  --table-row-hover: var(--bg-interactive);\n  --table-border: var(--border-subtle);\n}",
+  "tokenCount": 272,
+  "knownCount": 272,
   "unmatched": [],
   "groups": [
     {
@@ -15,35 +15,35 @@
       "tokens": [
         {
           "name": "--raw-neutral-1",
-          "value": "#050b10"
+          "value": "#050a0f"
         },
         {
           "name": "--raw-neutral-2",
-          "value": "#0b1218"
+          "value": "#0e141a"
         },
         {
           "name": "--raw-neutral-3",
-          "value": "#141a20"
+          "value": "#171d23"
         },
         {
           "name": "--raw-neutral-4",
-          "value": "#1c2329"
+          "value": "#20272d"
         },
         {
           "name": "--raw-neutral-5",
-          "value": "#242b31"
+          "value": "#2a3137"
         },
         {
           "name": "--raw-neutral-6",
-          "value": "#22292f"
+          "value": "#1f272d"
         },
         {
           "name": "--raw-neutral-7",
-          "value": "#333a41"
+          "value": "#2c343a"
         },
         {
           "name": "--raw-neutral-8",
-          "value": "#515960"
+          "value": "#3d454c"
         },
         {
           "name": "--raw-neutral-9",
@@ -55,7 +55,7 @@
         },
         {
           "name": "--raw-neutral-11",
-          "value": "#a9adb0"
+          "value": "#b1b4b8"
         },
         {
           "name": "--raw-neutral-12",
@@ -70,51 +70,51 @@
       "tokens": [
         {
           "name": "--raw-accent-1",
-          "value": "#050d1e"
+          "value": "#060c1e"
         },
         {
           "name": "--raw-accent-2",
-          "value": "#08152f"
+          "value": "#0a142f"
         },
         {
           "name": "--raw-accent-3",
-          "value": "#0b1f48"
+          "value": "#0e1e48"
         },
         {
           "name": "--raw-accent-4",
-          "value": "#0d275e"
+          "value": "#12265d"
         },
         {
           "name": "--raw-accent-5",
-          "value": "#133275"
+          "value": "#193274"
         },
         {
           "name": "--raw-accent-6",
-          "value": "#193c88"
+          "value": "#1f3b87"
         },
         {
           "name": "--raw-accent-7",
-          "value": "#2451af"
+          "value": "#2c4fae"
         },
         {
           "name": "--raw-accent-8",
-          "value": "#2e65db"
+          "value": "#3864da"
         },
         {
           "name": "--raw-accent-9",
-          "value": "#2563eb"
+          "value": "#305fe8"
         },
         {
           "name": "--raw-accent-10",
-          "value": "#3877ff"
+          "value": "#2652d9"
         },
         {
           "name": "--raw-accent-11",
-          "value": "#7da9ff"
+          "value": "#97b8ff"
         },
         {
           "name": "--raw-accent-12",
-          "value": "#dce8ff"
+          "value": "#dde8ff"
         }
       ]
     },
@@ -137,59 +137,59 @@
         },
         {
           "name": "--raw-danger-hover",
-          "value": "#f73a59"
+          "value": "#d1003e"
         },
         {
           "name": "--raw-danger-text",
-          "value": "#ff888f"
+          "value": "#ff999d"
         },
         {
           "name": "--raw-success-surface",
-          "value": "#031e12"
+          "value": "#081d12"
         },
         {
           "name": "--raw-success-border",
-          "value": "#17543b"
+          "value": "#26523b"
         },
         {
           "name": "--raw-success-solid",
-          "value": "#10b981"
+          "value": "#008351"
         },
         {
           "name": "--raw-success-text",
-          "value": "#59e7ac"
+          "value": "#61c992"
         },
         {
           "name": "--raw-warning-surface",
-          "value": "#251400"
+          "value": "#241404"
         },
         {
           "name": "--raw-warning-border",
-          "value": "#633f07"
+          "value": "#613f1b"
         },
         {
           "name": "--raw-warning-solid",
-          "value": "#d98b00"
+          "value": "#ec9e45"
         },
         {
           "name": "--raw-warning-text",
-          "value": "#ffbc69"
+          "value": "#ffd6ae"
         },
         {
           "name": "--raw-info-surface",
-          "value": "#031b29"
+          "value": "#0b1928"
         },
         {
           "name": "--raw-info-border",
-          "value": "#184d6a"
+          "value": "#2c4a68"
         },
         {
           "name": "--raw-info-solid",
-          "value": "#0ea5e9"
+          "value": "#2b74b5"
         },
         {
           "name": "--raw-info-text",
-          "value": "#84d0ff"
+          "value": "#76bcff"
         }
       ]
     },
@@ -200,7 +200,7 @@
       "tokens": [
         {
           "name": "--raw-font-serif",
-          "value": "'Newsreader', Georgia, serif"
+          "value": "Georgia, 'Times New Roman', serif"
         },
         {
           "name": "--raw-font-sans",
@@ -325,19 +325,19 @@
         },
         {
           "name": "--btn-secondary-bg",
-          "value": "var(--accent-subtle)"
+          "value": "var(--bg-interactive)"
         },
         {
           "name": "--btn-secondary-bg-hover",
-          "value": "var(--accent-subtle-hover)"
+          "value": "var(--bg-interactive-hover)"
         },
         {
           "name": "--btn-secondary-fg",
-          "value": "var(--accent-text)"
+          "value": "var(--fg-default)"
         },
         {
           "name": "--btn-secondary-border",
-          "value": "var(--accent-border)"
+          "value": "var(--border-default)"
         },
         {
           "name": "--btn-primary-shadow",
@@ -395,24 +395,24 @@
       "kind": "component",
       "tokens": [
         {
-          "name": "--card-bg",
-          "value": "var(--bg-surface)"
-        },
-        {
           "name": "--card-fg",
           "value": "var(--fg-default)"
+        },
+        {
+          "name": "--card-bg",
+          "value": "var(--bg-surface)"
         },
         {
           "name": "--card-border",
           "value": "rgba(255, 255, 255, 0.14)"
         },
         {
-          "name": "--card-border-width",
-          "value": "var(--border-width)"
-        },
-        {
           "name": "--card-shadow",
           "value": "var(--shadow-surface)"
+        },
+        {
+          "name": "--card-border-width",
+          "value": "var(--border-width)"
         },
         {
           "name": "--card-backdrop",
@@ -529,11 +529,11 @@
         },
         {
           "name": "--nav-item-active-bg",
-          "value": "var(--accent-subtle)"
+          "value": "var(--bg-interactive)"
         },
         {
           "name": "--nav-item-active-fg",
-          "value": "var(--accent-text)"
+          "value": "var(--fg-default)"
         }
       ]
     },
@@ -564,7 +564,7 @@
         },
         {
           "name": "--tabs-indicator",
-          "value": "var(--accent-solid)"
+          "value": "var(--fg-default)"
         }
       ]
     },
@@ -638,11 +638,11 @@
         },
         {
           "name": "--popover-item-highlighted-bg",
-          "value": "var(--accent-subtle)"
+          "value": "var(--bg-interactive)"
         },
         {
           "name": "--popover-item-highlighted-fg",
-          "value": "var(--accent-text)"
+          "value": "var(--fg-default)"
         }
       ]
     },
@@ -727,7 +727,7 @@
         },
         {
           "name": "--bg-subtle",
-          "value": "var(--raw-neutral-2)"
+          "value": "#0a1016"
         },
         {
           "name": "--bg-surface",
@@ -735,7 +735,7 @@
         },
         {
           "name": "--bg-sunken",
-          "value": "var(--raw-neutral-3)"
+          "value": "#020509"
         },
         {
           "name": "--bg-inverse",
@@ -786,7 +786,7 @@
         },
         {
           "name": "--fg-subtle",
-          "value": "var(--raw-neutral-10)"
+          "value": "#94979b"
         },
         {
           "name": "--fg-disabled",
@@ -795,6 +795,14 @@
         {
           "name": "--fg-inverse",
           "value": "var(--raw-neutral-1)"
+        },
+        {
+          "name": "--fg-inverse-muted",
+          "value": "#535658"
+        },
+        {
+          "name": "--fg-inverse-subtle",
+          "value": "#686c6f"
         },
         {
           "name": "--fg-link",
@@ -888,7 +896,7 @@
         },
         {
           "name": "--success-on-solid",
-          "value": "#111214"
+          "value": "#FFFFFF"
         },
         {
           "name": "--warning-surface",
@@ -928,7 +936,7 @@
         },
         {
           "name": "--info-on-solid",
-          "value": "#111214"
+          "value": "#FFFFFF"
         }
       ]
     },
@@ -952,6 +960,10 @@
         {
           "name": "--border-strong",
           "value": "var(--raw-neutral-9)"
+        },
+        {
+          "name": "--border-inverse",
+          "value": "#c5ced7"
         },
         {
           "name": "--border-focus",
@@ -978,7 +990,7 @@
         },
         {
           "name": "--shadow-surface",
-          "value": "0 8px 28px rgba(0, 0, 0, 0.36)"
+          "value": "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 28px rgba(0, 0, 0, 0.36)"
         },
         {
           "name": "--shadow-popover",
@@ -1020,12 +1032,36 @@
           "value": "var(--raw-font-mono)"
         },
         {
+          "name": "--display-leading",
+          "value": "1.06"
+        },
+        {
+          "name": "--display-tracking",
+          "value": "-0.02em"
+        },
+        {
+          "name": "--heading-tracking",
+          "value": "-0.015em"
+        },
+        {
+          "name": "--display-weight",
+          "value": "600"
+        },
+        {
           "name": "--heading-weight",
           "value": "600"
         },
         {
-          "name": "--heading-tracking",
-          "value": "-0.02em"
+          "name": "--heading-size",
+          "value": "clamp(1.25rem, 1.0643rem + 0.7619vw, 1.75rem)"
+        },
+        {
+          "name": "--display-size",
+          "value": "clamp(2rem, 1.6286rem + 1.5238vw, 3rem)"
+        },
+        {
+          "name": "--measure-prose",
+          "value": "66ch"
         },
         {
           "name": "--label-font",
@@ -1391,13 +1427,15 @@
         "id": "semantic-foreground",
         "label": "Tier 2 / Foreground",
         "tier": 2,
-        "expected": 7,
+        "expected": 9,
         "present": [
           "--fg-default",
           "--fg-muted",
           "--fg-subtle",
           "--fg-disabled",
           "--fg-inverse",
+          "--fg-inverse-muted",
+          "--fg-inverse-subtle",
           "--fg-link",
           "--fg-link-hover"
         ],
@@ -1453,12 +1491,13 @@
         "id": "semantic-border",
         "label": "Tier 2 / Borders",
         "tier": 2,
-        "expected": 7,
+        "expected": 8,
         "present": [
           "--border-subtle",
           "--border-default",
           "--border-hover",
           "--border-strong",
+          "--border-inverse",
           "--border-focus",
           "--border-width",
           "--border-width-strong"
@@ -1485,13 +1524,19 @@
         "id": "semantic-typography",
         "label": "Tier 2 / Typography",
         "tier": 2,
-        "expected": 18,
+        "expected": 24,
         "present": [
           "--font-heading",
           "--font-body",
           "--font-mono",
+          "--heading-size",
           "--heading-weight",
           "--heading-tracking",
+          "--display-size",
+          "--display-weight",
+          "--display-leading",
+          "--display-tracking",
+          "--measure-prose",
           "--label-font",
           "--label-transform",
           "--label-tracking",
@@ -1760,8 +1805,8 @@
       }
     ],
     "extra": [],
-    "expected": 263,
-    "present": 263,
+    "expected": 272,
+    "present": 272,
     "missing": 0,
     "extraCount": 0,
     "pct": 100
@@ -1779,18 +1824,21 @@
       "corners": "rounded",
       "density": "comfortable",
       "motion": "fluid",
-      "labelStyle": "plain"
+      "labelStyle": "plain",
+      "containment": "hairline",
+      "restraint": "surgical",
+      "displayStyle": "balanced"
     },
     "seeds": {
       "neutral": {
         "hue": 245,
         "chroma": 0.018
       },
-      "accent": "#2563EB",
+      "accent": "#2D5BE3",
       "danger": "#E11D48",
-      "info": "#0EA5E9",
-      "success": "#10B981",
-      "warning": "#F59E0B"
+      "info": "#3A82C4",
+      "success": "#2B9A66",
+      "warning": "#C97D1A"
     },
     "typography": {
       "heading": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",

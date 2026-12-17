@@ -26,7 +26,9 @@ export type FontScope = "active" | "compare";
 // independently.
 const familyHref = (f: string): string =>
   "https://fonts.googleapis.com/css2?" +
-  `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@400;500;600;700` +
+  // Weights a static family does not ship are dropped by the css2 API (still 200),
+  // so the full 300–900 range is safe for every family.
+  `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@300;400;500;600;700;800;900` +
   "&display=swap";
 
 // Google matches family names case-sensitively ("inter" 400s, "Inter" 200s),
